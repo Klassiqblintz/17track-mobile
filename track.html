@@ -220,42 +220,40 @@ ul,ol{list-style:none}
 /* --- TIMELINE === */
 .timeline-section{
   padding:0 12px;
-  position:relative;
 }
-/* Each timeline item creates its own vertical line segment */
+/* Each timeline item: dot + content, laid out with flex */
 .timeline-item{
   display:flex;
   padding:0 0 14px 20px;
   position:relative;
-  min-height:72px;
 }
 .timeline-item:last-child{
   padding-bottom:24px;
 }
-/* Vertical line segment — drawn via ::before on each item */
-.timeline-item::before{
+/* Vertical line — each item draws its own segment */
+.timeline-item::after{
   content:'';
   position:absolute;
-  left:6px;
-  top:0;
+  left:4.75px;
+  top:20px;
   bottom:0;
   width:1.5px;
   background:#c0c0c0;
   z-index:0;
 }
 /* The last item has no line below it */
-.timeline-item:last-child::before{
+.timeline-item:last-child::after{
   display:none;
 }
-/* The dot — DIAMOND (◇) shape on each item */
+/* The dot — DIAMOND (◇) on each item */
 .timeline-dot{
-  position:absolute;
-  left:0;
-  top:50%;
-  transform:translateY(-50%) rotate(45deg);
+  position:relative;
+  flex-shrink:0;
   width:11px;height:11px;
+  margin-right:10px;
   background:#fff;
   border:1.5px solid #b0b0b0;
+  transform:rotate(45deg);
   z-index:1;
 }
 /* First/most recent = FILLED black diamond (◆) */
