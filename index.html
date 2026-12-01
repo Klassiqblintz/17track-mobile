@@ -2,67 +2,45 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-<meta name="description" content="17TRACK - Global Package Tracking. Track your parcels across 1000+ carriers in 200+ countries.">
-<meta name="keywords" content="package tracking, parcel tracking, courier tracking, shipping, logistics, DHL, FedEx, UPS, China Post, USPS">
-<title>17TRACK – Global Package Tracking</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='20' font-size='20'>17</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#003A9B">
+<meta name="msapplication-tap-highlight" content="no">
+<title>ALL-IN-ONE PACKAGE TRACKING | 17TRACK</title>
+<meta name="description" content="17TRACK is the most powerful and inclusive package tracking platform. It enables to track over 170+ postal carriers for registered mail, parcel, EMS and multiple express couriers.">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgo=">
 
-<!-- ========== SPRAITES & FONT-FACES ========== -->
 <style>
-/* ========== SPRITE: STATUS ICONS (34x34) ========== */
-[class*=spr-status-],[class^=spr-status-]{
-  width:34px!important;height:34px!important;
-  background-image:url("assets/sprites/status-sprite.png")!important;
-  background-size:cover!important;
-}
-
-/* ========== SPRITE: POST/SHIPPER ICONS (34x34) ========== */
-[class*=spr-post-],[class^=spr-post-]{
-  width:34px!important;height:34px!important;
-  background-image:url("assets/sprites/post-sprite.png")!important;
-  background-size:contain!important;
-}
-
-/* ========== SPRITE: SOCIAL ICONS (18x18) ========== */
-[class*=spr-social-],[class^=spr-social-]{
-  width:18px!important;height:18px!important;
-  background-image:url("assets/sprites/social-sprite.png")!important;
-  background-size:54px 36px!important;
-}
-.spr-social-alipay  { background-position:0 0 }
-.spr-social-facebook { background-position:-18px 0 }
-.spr-social-google   { background-position:-36px 0 }
-.spr-social-qq       { background-position:0 -18px }
-.spr-social-vk       { background-position:-18px -18px }
-.spr-social-wechat   { background-position:-36px -18px }
-
 /* ========== FONT FACES ========== */
 @font-face {
-  font-weight:400;font-style:normal;font-family:'Roboto';
-  src:url('assets/fonts/roboto-regular.woff2') format('woff2'),
-      url('assets/fonts/roboto-regular.woff') format('woff');
-  font-display:swap;
+  font-family: Roboto;
+  font-style: normal;
+  font-weight: 400;
+  src: local('Roboto'), local('Roboto-Regular'),
+       url('https://res.17track.net/asset/fonts/roboto/roboto/CWB0XYA8bzo0kSThX0UTuA.woff2?v=a2647ffe16') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2212,U+2215;
 }
 @font-face {
-  font-weight:700;font-style:normal;font-family:'Roboto';
-  src:url('assets/fonts/roboto-bold.woff2') format('woff2'),
-      url('assets/fonts/roboto-bold.woff') format('woff');
-  font-display:swap;
+  font-family: Roboto;
+  font-style: normal;
+  font-weight: 500;
+  src: local('Roboto Medium'), local('Roboto-Medium'),
+       url('https://res.17track.net/asset/fonts/roboto/roboto/RxZJdnzeo3R5zSexge8UUVtXRa8TVwTICgirnJhmVJw.woff2?v=4b218fc7ca') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2212,U+2215;
 }
 @font-face {
-  font-weight:500;font-style:normal;font-family:'Roboto';
-  src:url('assets/fonts/roboto-medium.woff2') format('woff2'),
-      url('assets/fonts/roboto-medium.woff') format('woff');
-  font-display:swap;
+  font-family: Roboto;
+  font-style: normal;
+  font-weight: 700;
+  src: local('Roboto Bold'), local('Roboto-Bold'),
+       url('https://res.17track.net/asset/fonts/roboto/roboto/nFKV5d30JedDfSCvKwKfzRNvaEF8Oz1yTxZBbBfNjLk.woff2?v=267d27f1b5') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2212,U+2215;
 }
 
 /* ========== RESET & BASE ========== */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{font-size:16px;-webkit-text-size-adjust:100%}
+html{font-size:16px;-webkit-text-size-adjust:100%;font-family:Roboto,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif}
 body{
-  font-family:'Roboto',-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;
-  background:#f5f5f5;color:#333;
+  background:#fff;color:#333;
   min-height:100vh;max-width:100%;
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
@@ -76,322 +54,270 @@ ul,ol{list-style:none}
 /* ========== HEADER BAR ========== */
 .header{
   position:sticky;top:0;z-index:100;
-  background:linear-gradient(135deg,#007aff 0%,#005bb5 100%);
-  color:#fff;
-  box-shadow:0 2px 8px rgba(0,0,0,.15);
+  background:#003A9B;
+  height:48px;
+  box-shadow:0 2px 6px rgba(0,0,0,.12);
 }
 .header-bar{
   display:flex;align-items:center;justify-content:center;
-  height:48px;padding:0 16px;
+  height:100%;padding:0 16px;
+  position:relative;
 }
-.header-logo{
-  font-size:22px;font-weight:800;letter-spacing:2px;
-  text-shadow:0 1px 3px rgba(0,0,0,.2);
-}
-.header-icons{
-  position:absolute;right:8px;top:0;
-  display:flex;gap:4px;
-}
-.header-icon{
+.header-menu{
+  position:absolute;left:16px;top:0;bottom:0;
   width:48px;height:48px;
   display:flex;align-items:center;justify-content:center;
-  cursor:pointer;border-radius:50%;
-  transition:background .15s;
+  cursor:pointer;
 }
-.header-icon:hover,.header-icon:active{background:rgba(255,255,255,.2)}
-.header-icon svg{width:22px;height:22px;fill:#fff}
-.header-icon-left{position:absolute;left:8px;right:56px;cursor:pointer}
+.header-menu:hover{opacity:.85}
+.header-menu svg{width:22px;height:22px;fill:#fff}
+.header-logo{
+  font-size:26px;font-weight:800;
+  letter-spacing:1px;
+}
+.header-logo .orange{color:#ff8c00}
+.header-logo .white{color:#fff}
+.header-right{
+  position:absolute;right:16px;top:0;bottom:0;
+  display:flex;align-items:center;gap:12px;
+}
+.header-right svg{width:22px;height:22px;fill:#fff;cursor:pointer}
+.header-right svg:hover{opacity:.85}
 
 /* ========== MAIN CONTENT ========== */
 .main{
-  min-height:calc(100vh - 48px - 50px);
-  padding-bottom:60px;
-  background:#f5f5f5;
-}
-
-/* ========== QUICK ACTIONS ========== */
-.quick-track{
-  padding:16px 12px 8px;
   background:#fff;
-}
-.quick-track-title{
-  font-size:12px;color:#999;
-  margin-bottom:10px;
-  letter-spacing:1px;
-  font-weight:600;
-}
-.quick-actions{
-  display:flex;gap:8px;margin-bottom:14px;
-  flex-wrap:wrap;
-}
-.quick-btn{
-  display:flex;flex-direction:column;align-items:center;
-  justify-content:center;
-  flex:1;min-width:56px;max-width:72px;
-  padding:10px 4px;
-  background:#fafafa;
-  border-radius:10px;
-  cursor:pointer;
-  transition:all .2s ease;
-  border:1px solid #eee;
-}
-.quick-btn:hover,.quick-btn:active{
-  background:#eef4ff;
-  border-color:#007aff;
-  transform:scale(.95);
-}
-.quick-btn svg{
-  width:26px;height:26px;
-  margin-bottom:4px;
-  flex-shrink:0;
-}
-.quick-btn span{
-  font-size:10px;color:#555;
-  white-space:nowrap;
-  font-weight:500;
-}
-
-/* ========== TRACKING CARD ========== */
-.track-card{
-  margin:0 8px;
-  background:#fff;
-  border-radius:12px;
-  box-shadow:0 2px 12px rgba(0,0,0,.06);
+  max-width:100%;
   overflow:hidden;
-  border:1px solid #eee;
 }
-.track-card-inner{padding:16px}
-.track-label{
-  font-size:13px;color:#888;
-  margin-bottom:8px;
-  display:flex;align-items:center;gap:6px;
-  font-weight:500;
-}
-.track-label svg{width:16px;height:16px;fill:#007aff;flex-shrink:0}
-.track-input{
-  width:100%;min-height:110px;
-  padding:12px 0;
-  font-size:14px;
-  border:none;
-  background:transparent;
-  color:#333;
-  line-height:1.7;
-  resize:none;
-}
-.track-input::placeholder{color:#bbb;font-style:italic;font-size:13px}
-.track-input:focus{
-  box-shadow:inset 0 0 0 1.5px #007aff;
-  border-radius:6px;
-  padding:11px 10px;
-  background:#fafbff;
-}
-.track-actions{
-  display:flex;gap:10px;
-  margin-top:14px;
-}
-.btn-track{
-  flex:1;
-  height:46px;
-  background:linear-gradient(135deg,#007aff,#005bb5);
-  color:#fff;
-  border-radius:10px;
-  font-size:15px;font-weight:700;
-  cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  gap:8px;
-  transition:all .2s ease;
-  letter-spacing:1px;
-  box-shadow:0 4px 14px rgba(0,122,255,.25);
-}
-.btn-track:hover{
-  background:linear-gradient(135deg,#0063cc,#004da3);
-  box-shadow:0 6px 20px rgba(0,122,255,.35);
-  transform:translateY(-1px);
-}
-.btn-track:active{
-  transform:translateY(0) scale(.98);
-  box-shadow:0 2px 8px rgba(0,122,255,.2);
-}
-.btn-track svg{width:20px;height:20px;fill:#fff}
-.btn-clear{
-  height:46px;width:46px;
-  background:#f5f5f5;
-  border-radius:10px;
-  cursor:pointer;
-  display:flex;align-items:center;justify-content:center;
-  transition:all .15s;
-  border:1px solid #eee;
-}
-.btn-clear:hover{background:#eee;transform:scale(.95)}
-.btn-clear:active{transform:scale(.9)}
-.btn-clear svg{width:20px;height:20px;fill:#666}
 
-/* ========== SECTION TITLES ========== */
-.section-title{
-  font-size:14px;font-weight:700;
-  color:#333;margin-bottom:14px;
-  display:flex;align-items:center;gap:8px;
+/* ========== HERO SECTION ========== */
+.hero{
+  text-align:center;
+  padding:40px 16px 30px;
+  background:#fff;
+}
+.hero-title{
+  font-size:26px;
+  font-weight:700;
+  color:#333;
+  line-height:1.35;
+  margin-bottom:10px;
   letter-spacing:.5px;
 }
-.section-title svg{width:18px;height:18px;fill:#007aff;flex-shrink:0}
-.section-title .see-all{
-  margin-left:auto;
-  font-size:12px;color:#007aff;
-  font-weight:500;
-  cursor:pointer;
-  transition:color .15s;
+.hero-subtitle{
+  font-size:14px;
+  color:#666;
+  margin-bottom:30px;
+  line-height:1.5;
 }
-.section-title .see-all:hover{color:#005bb5}
 
-/* ========== CARRIER GRID ========== */
-.popular-section,.info-section{
-  padding:24px 12px 0;
+/* ========== TRACK INPUT ========== */
+.track-section{
+  padding:0 16px 30px;
 }
-.carrier-grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:8px;
-}
-.carrier-item{
-  display:flex;flex-direction:column;align-items:center;
-  padding:12px 4px;
+.track-input-wrap{
+  border:2px solid #ff8c00;
+  border-radius:4px;
+  overflow:hidden;
+  margin-bottom:12px;
   background:#fff;
-  border-radius:10px;
-  cursor:pointer;
-  transition:all .2s ease;
-  border:1px solid #eee;
-  gap:6px;
+  transition:border-color .15s;
 }
-.carrier-item:hover{
-  background:#f0f7ff;
-  border-color:#007aff;
-  transform:scale(.96);
-  box-shadow:0 2px 8px rgba(0,122,255,.1);
+.track-input-wrap:focus-within{
+  border-color:#e07800;
+  box-shadow:0 0 0 1px #ff8c00;
 }
-.carrier-item:active{transform:scale(.93)}
-.carrier-logo{
-  width:44px;height:44px;
-  border-radius:8px;
-  overflow:hidden;
-  flex-shrink:0;
-}
-.carrier-logo img{
-  width:100%;height:100%;
-  object-fit:contain;
-}
-.carrier-name{
-  font-size:10px;color:#555;
-  text-align:center;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  font-weight:500;
+.track-input{
   width:100%;
+  padding:14px 12px;
+  font-size:15px;
+  color:#333;
+  background:transparent;
+  border:none;
+  outline:none;
+  font-family:Roboto,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;
+  letter-spacing:.3px;
 }
-
-/* ========== INFO CARDS ========== */
-.info-cards{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:10px;
+.track-input::placeholder{
+  color:#999;
+  font-size:14px;
+  letter-spacing:.5px;
 }
-.info-card{
-  background:#fff;
-  border-radius:12px;
-  padding:18px 8px;
-  text-align:center;
-  cursor:pointer;
-  transition:all .2s ease;
-  border:1px solid #eee;
-}
-.info-card:hover{
-  background:#f0f7ff;
-  transform:scale(.97);
-  box-shadow:0 4px 12px rgba(0,122,255,.08);
-}
-.info-card svg{width:28px;height:28px;margin:0 auto 8px;fill:#007aff}
-.info-card-title{
-  font-size:12px;font-weight:700;
-  color:#333;margin-bottom:3px;
-}
-.info-card-desc{
-  font-size:10px;color:#888;
-  line-height:1.4;
-}
-
-/* ========== WHY 17TRACK (STATS) ========== */
-.stats-row{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:10px;
-  margin-top:16px;
-}
-.stat-card{
-  background:linear-gradient(135deg,#007aff,#005bb5);
+.btn-track{
+  width:100%;
+  height:50px;
+  background:#ff8c00;
   color:#fff;
-  border-radius:12px;
-  padding:18px 12px;
-  text-align:center;
+  border:none;
+  border-radius:4px;
+  font-size:18px;
+  font-weight:600;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:background .15s,box-shadow .15s;
+  letter-spacing:1px;
 }
-.stat-number{
-  font-size:24px;font-weight:800;
-  margin-bottom:2px;
+.btn-track:hover{
+  background:#e87e00;
+  box-shadow:0 4px 12px rgba(255,140,0,.35);
 }
-.stat-label{
-  font-size:10px;opacity:.85;
-  font-weight:500;
+.btn-track:active{
+  background:#cc7100;
+  transform:scale(.99);
+}
+.btn-track svg{
+  width:22px;height:22px;fill:#fff;
 }
 
-/* ========== BOTTOM NAV BAR ========== */
+/* ========== WORLDWIDE SECTION ========== */
+.worldwide-section{
+  text-align:center;
+  padding:40px 16px 20px;
+  background:#fff;
+}
+.worldwide-heading{
+  font-size:22px;
+  font-weight:700;
+  color:#333;
+  margin-bottom:6px;
+  letter-spacing:.3px;
+}
+.worldwide-sub{
+  font-size:14px;
+  color:#666;
+  margin-bottom:30px;
+  letter-spacing:.2px;
+}
+.worldwide-illustration{
+  width:100%;
+  max-width:380px;
+  margin:0 auto;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* ========== APP SECTION ========== */
+.app-section{
+  text-align:center;
+  padding:30px 16px 30px;
+  background:#fff;
+}
+.app-heading{
+  font-size:22px;
+  font-weight:700;
+  color:#333;
+  margin-bottom:8px;
+  letter-spacing:.3px;
+}
+.app-subtitle{
+  font-size:14px;
+  color:#666;
+  margin-bottom:30px;
+  line-height:1.5;
+  max-width:400px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+/* ========== CARRIER ICONS (inline) ========== */
+.carrier-strip{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:16px;
+  padding:10px 16px 20px;
+  background:#fff;
+}
+.carrier-icon{
+  width:50px;
+  height:50px;
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:700;color:#fff;
+  box-shadow:0 1px 4px rgba(0,0,0,.08);
+  transition:transform .15s,box-shadow .15s;
+  cursor:default;
+}
+.carrier-icon:hover{
+  transform:scale(1.08);
+  box-shadow:0 3px 10px rgba(0,0,0,.15);
+}
+
+/* ========== BOTTOM NAV (fake) ========== */
 .bottom-nav{
   position:fixed;bottom:0;left:0;right:0;
-  height:54px;
+  height:44px;
   background:#fff;
   border-top:1px solid #e8e8e8;
   display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:40px;
   z-index:200;
-  box-shadow:0 -2px 10px rgba(0,0,0,.04);
-  -webkit-backdrop-filter:blur(10px);
-  backdrop-filter:blur(10px);
+  box-shadow:0 -1px 4px rgba(0,0,0,.04);
 }
-.nav-item{
-  flex:1;
-  display:flex;flex-direction:column;
-  align-items:center;justify-content:center;
-  cursor:pointer;
-  transition:all .15s ease;
-  position:relative;
-  -webkit-tap-highlight-color:transparent;
-  user-select:none;
-  padding:6px 0;
+.nav-dot{
+  width:4px;height:4px;
+  border-radius:50%;
+  background:#ccc;
+  transition:all .2s;
 }
-.nav-item:hover{background:#f8f8f8}
-.nav-item:active{background:#f0f0f0}
-.nav-item.active{
-  background:linear-gradient(180deg,rgba(0,122,255,.04),transparent);
+.nav-dot.active{
+  width:8px;height:8px;
+  background:#003A9B;
 }
-.nav-item.active .nav-label{color:#007aff}
-.nav-item.active svg{fill:#007aff}
-.nav-item svg{
-  width:24px;height:24px;
-  fill:#999;
-  transition:all .2s ease;
-  margin-bottom:2px;
+
+/* ========== FOOTer ========== */
+.footer{
+  padding:20px 16px 60px;
+  background:#fafafa;
+  text-align:center;
+  border-top:1px solid #eee;
 }
-.nav-label{
-  font-size:10px;
-  color:#999;
-  font-weight:500;
-  transition:color .2s ease;
+.footer-links{
+  display:flex;flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  margin-bottom:10px;
 }
-.nav-item.active .nav-label{
-  font-weight:600;
+.footer-links a{
+  font-size:11px;
+  color:#888;
+  padding:4px 8px;
+  border-radius:4px;
+  transition:color .15s,background .15s;
 }
+.footer-links a:hover{
+  color:#003A9B;
+  background:#f0f4ff;
+}
+.footer-copy{
+  font-size:11px;color:#999;line-height:1.6;
+}
+.social-row{
+  display:flex;gap:12px;
+  justify-content:center;
+  margin:12px 0 8px;
+}
+.social-row a{
+  width:32px;height:32px;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:50%;
+  background:#f0f0f0;
+  transition:all .15s;
+}
+.social-row a:hover{
+  background:#ddd;
+  transform:scale(1.12);
+}
+.social-row a svg{width:16px;height:16px}
 
 /* ========== MODAL / DIALOG ========== */
 .modal-overlay{
   position:fixed;inset:0;
-  background:rgba(0,0,0,.5);
+  background:rgba(0,0,0,.45);
   z-index:9999;
   display:none;
   align-items:center;
@@ -402,161 +328,42 @@ ul,ol{list-style:none}
 .modal-overlay.show{display:flex}
 .modal-box{
   background:#fff;
-  border-radius:16px;
-  padding:28px 24px 20px;
-  max-width:340px;width:100%;
-  box-shadow:0 12px 40px rgba(0,0,0,.2);
-  animation:slideUp .25s cubic-bezier(.25,.1,.25,1);
+  border-radius:12px;
+  padding:24px 20px 18px;
+  max-width:320px;width:100%;
+  box-shadow:0 8px 30px rgba(0,0,0,.25);
+  animation:slideUp .25s ease;
 }
 .modal-box h3{
-  font-size:19px;font-weight:700;
-  margin-bottom:10px;color:#1a1a1a;
+  font-size:18px;font-weight:700;
+  margin-bottom:10px;color:#333;
 }
 .modal-box p{
-  font-size:14px;color:#555;
-  line-height:1.65;
-  margin-bottom:18px;
+  font-size:14px;color:#555;line-height:1.65;margin-bottom:16px;
 }
-.modal-box .social-links{
-  display:flex;gap:10px;
-  margin-bottom:16px;
-  justify-content:center;
-}
-.modal-box .social-links a{
-  padding:6px 12px;
-  background:#f0f0f0;
-  border-radius:6px;
-  font-size:12px;
-  font-weight:500;
-  transition:background .15s;
-}
-.modal-box .social-links a:hover{background:#e0e0e0}
 .modal-close-btn{
-  width:100%;height:46px;
-  background:linear-gradient(135deg,#007aff,#005bb5);
-  color:#fff;
-  border:none;border-radius:10px;
-  font-size:15px;font-weight:700;
+  width:100%;height:44px;
+  background:#003A9B;color:#fff;
+  border:none;border-radius:8px;
+  font-size:15px;font-weight:600;
   cursor:pointer;
-  transition:all .2s;
-  letter-spacing:.5px;
+  transition:background .2s;
 }
-.modal-close-btn:hover{
-  background:linear-gradient(135deg,#0063cc,#004da3);
-  box-shadow:0 4px 14px rgba(0,122,255,.25);
-}
-.modal-close-btn:active{transform:scale(.98)}
+.modal-close-btn:hover{background:#002d7a}
+.modal-close-btn:active{background:#002366}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes slideUp{
-  from{transform:translateY(30px);opacity:0}
-  to{transform:translateY(0);opacity:1}
-}
+@keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
 
-/* ========== SOCIAL ICONS (footer) ========== */
-.social-row{
-  display:flex;gap:14px;
-  align-items:center;
-  justify-content:center;
-  margin:14px 0;
-}
-.social-row a{
-  width:36px;height:36px;
-  display:flex;align-items:center;justify-content:center;
-  border-radius:50%;
-  background:#f0f0f0;
-  transition:all .2s;
-  box-shadow:0 1px 3px rgba(0,0,0,.06);
-}
-.social-row a:hover{
-  background:#ddd;
-  transform:scale(1.15) translateY(-1px);
-  box-shadow:0 3px 10px rgba(0,0,0,.12);
-}
-.social-row a svg{width:18px;height:18px}
-
-/* ========== FOOTER ========== */
-.footer{
-  padding:24px 12px 64px;
-  background:#fff;
-  text-align:center;
-  border-top:1px solid #e8e8e8;
-}
-.footer-links{
-  display:flex;flex-wrap:wrap;
-  justify-content:center;
-  gap:6px;
-  margin-bottom:12px;
-  padding:0 12px;
-}
-.footer-links a{
-  font-size:11px;
-  color:#777;
-  padding:5px 10px;
-  border-radius:6px;
-  transition:all .15s;
-  font-weight:500;
-}
-.footer-links a:hover{
-  color:#007aff;
-  background:#f0f4ff;
-}
-.footer-copy{
-  font-size:11px;color:#aaa;
-  line-height:1.7;
-  max-width:400px;
-  margin:0 auto;
-}
-.footer-legal{
-  font-size:10px;color:#bbb;
-  margin-top:8px;
-}
-
-/* ========== RESPONSIVE (tablet / desktop) ========== */
+/* ========== RESPONSIVE ========== */
 @media(min-width:540px){
-  html{font-size:15px}
-  .quick-actions{gap:12px}
-  .quick-btn{min-width:70px}
-  .quick-btn svg{width:28px;height:28px}
-  .carrier-grid{grid-template-columns:repeat(5,1fr)}
-  .info-cards{grid-template-columns:repeat(3,1fr)}
-  .stats-row{grid-template-columns:repeat(4,1fr)}
+  .hero{padding:60px 16px 40px}
+  .hero-title{font-size:30px}
+  .worldwide-heading,.app-heading{font-size:24px}
 }
 @media(min-width:768px){
-  .header-title{font-size:24px}
-  .quick-track{padding:24px 16px 12px}
-  .track-card{margin:0 auto;max-width:480px}
-  .quick-actions{max-width:480px;margin:0 auto 16px}
-  .popular-section,.info-section{max-width:480px;margin:28px auto 0;padding:0 16px}
-  .footer{max-width:480px;margin:0 auto;padding-bottom:60px}
-  .footer-links{max-width:480px}
-  .bottom-nav{max-width:480px;margin:0 auto;border-left:1px solid #e8e8e8;border-right:1px solid #e8e8e8}
-  .main{max-width:480px;margin:0 auto;box-shadow:0 0 20px rgba(0,0,0,.04)}
-}
-@media(min-width:1024px){
-  html{font-size:15.5px}
-  .header{padding-left:20%;padding-right:20%}
-  .main{max-width:480px;margin:0 auto}
-  .bottom-nav{max-width:480px}
-}
-
-/* ========== SMOOTH SCROLL / SCROLLBAR ========== */
-::-webkit-scrollbar{width:4px}
-::-webkit-scrollbar-track{background:#f0f0f0}
-::-webkit-scrollbar-thumb{background:#ccc;border-radius:2px}
-::-webkit-scrollbar-thumb:hover{background:#999}
-
-/* ========== ANIMATIONS ========== */
-@keyframes pulse{
-  0%,100%{opacity:1}
-  50%{opacity:.6}
-}
-.loading{animation:pulse 1.5s ease-in-out infinite}
-
-/* ========== PRINT ========== */
-@media print{
-  .header,.bottom-nav,.modal-overlay,.quick-actions,.btn-clear{display:none!important}
-  .main{min-height:auto;padding:0}
-  .track-card{box-shadow:none;border:1px solid #ccc}
+  .main{max-width:560px;margin:0 auto;box-shadow:0 0 20px rgba(0,0,0,.06)}
+  .header{max-width:560px;margin:0 auto;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+  .bottom-nav{max-width:560px;margin:0 auto;box-shadow:0 -1px 4px rgba(0,0,0,.04)}
 }
 </style>
 </head>
@@ -565,14 +372,17 @@ ul,ol{list-style:none}
 <!-- ========== HEADER ========== -->
 <header class="header">
   <div class="header-bar">
-    <div class="header-icon-left" onclick="openModal('about')" title="About 17TRACK">
-      <span class="header-logo">17TRACK</span>
+    <div class="header-menu" onclick="openModal('menu')" title="Menu">
+      <svg viewBox="0 0 24 24"><path d="M3 18h18v-1.999988H3v1.999988zm0-5.000012h18V11H3v1.999988zm0-7v2h18V6.000012H3z"/></svg>
     </div>
-    <div class="header-icons">
-      <div class="header-icon" onclick="openModal('login')" title="Login / Sign Up">
-        <!-- user icon -->
-        <svg viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-2.1 0-4 .9-4 2v3h2v-2c0-1.1.9-2 2-2s2 .9 2 2v2h2v-3c0-1.1-1.9-2-4-2zm0-10c3.3 0 6.3 1.8 8.1 4.6l-1.7 1.3C16.6 4.9 14.4 4 12 4s-4.6.9-6.4 1.9L3.9 4.6C5.7 1.9 8.7 0 12 0z"/></svg>
-      </div>
+    <div class="header-logo">
+      <span class="orange">17</span><span class="white">TRACK</span>
+    </div>
+    <div class="header-right">
+      <!-- Search icon -->
+      <svg onclick="document.getElementById('trackInput').focus()" title="Search" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.98 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14.5z"/></svg>
+      <!-- User icon -->
+      <svg onclick="openModal('login')" title="Login" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-2.1 0-4 .9-4 2v3h2v-2c0-1.1.9-2 2-2s2 .9 2 2v2h2v-3c0-1.1-1.9-2-4-2zm0-10c3.3 0 6.3 1.8 8.1 4.6l-1.7 1.3C16.6 4.9 14.4 4 12 4s-4.6.9-6.4 1.9L3.9 4.6C5.7 1.9 8.7 0 12 0z"/></svg>
     </div>
   </div>
 </header>
@@ -580,155 +390,131 @@ ul,ol{list-style:none}
 <!-- ========== MAIN CONTENT ========== -->
 <main class="main">
 
-  <!-- Quick Actions -->
-  <section class="quick-track">
-    <div class="quick-track-title">QUICK ACTIONS</div>
-    <div class="quick-actions">
-      <div class="quick-btn" onclick="document.getElementById('trackInput').focus()">
-        <svg viewBox="0 0 24 24" fill="#007aff"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.98 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14.5z"/></svg>
-        <span>Track</span>
-      </div>
-      <div class="quick-btn" title="Scan barcode / QR code">
-        <svg viewBox="0 0 24 24" fill="#007aff"><path d="M15.5 2h-7A2.5 2.5 0 0 0 6 4.5v13A2.5 2.5 0 0 0 8.5 20h7a2.5 2.5 0 0 0 2.5-2.5v-13A2.5 2.5 0 0 0 15.5 2zm-1.42 5.59c.64.31 1.07.95 1.07 1.69 0 .74-.43 1.38-1.07 1.69l-2.27 1.14c-.54.28-1.2.28-1.74 0L8.77 10.97A1.78 1.78 0 0 1 7.7 9.5c0-.74.43-1.38 1.07-1.69l2.27-1.14c.54-.28 1.2-.28 1.74 0l1.3.66-.7 2.88-1.23-1.09V7.59zm-3.24.71c-.4-.2-1.07-.2-1.46 0-.4.2-.69.58-.69 1.09 0 .5.3.89.69 1.09.4.2 1.07.2 1.46 0l1.68-.84-1.68-.35v-.01z"/></svg>
-        <span>Scan</span>
-      </div>
-      <div class="quick-btn" title="Import from clipboard">
-        <svg viewBox="0 0 24 24" fill="#007aff"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM5.92 19l-1.67 1.68 1.68 1.67L8.25 20.68 5.92 19zm14.38-4.83L19 14.25 20.68 15.94 19 17.62l-1.68-1.68 1.68-1.67zM17.78 4.66L19 5.89 20.22 4.66c.2-.21.56-.14.7.14.07.1.11.23.11.36 0 .13-.04.26-.11.37L20.22 6 19 4.77 17.78 3.55c-.13-.06-.25-.1-.38-.1 0 .12.03.26.12.37l.26.14z"/></svg>
-        <span>Import</span>
-      </div>
-      <div class="quick-btn" title="Export tracking data">
-        <svg viewBox="0 0 24 24" fill="#007aff"><path d="M19.43 10.04C18.67 6.59 15.64 4.31 12 4.31 7.71 4.31 4.14 7.67 3.23 11.98l4.37 4.37 5.23-5.23 4.37 4.37c.91-1.56 1.35-3.37 1.35-5.19 0-1.07-.18-2.1-.5-3.09zM12 17.69c-1.57 0-2.97-.64-4.04-1.69l-2.86 2.86c1.57 1.24 3.53 2 5.68 2 .47 0 .94-.05 1.39-.15l-1.73-1.94c-.38.1-.78.16-1.18.16H11.7zM20.66 7.37C19.35 4.98 16.72 3.28 13.66 2.9l-1.7 2c2.16.28 3.97 1.6 4.84 3.47l2.86-1zm-5.3.66l1.69-2c-1.43-1.5-3.4-2.46-5.58-2.46-.47 0-.94.05-1.39.15l1.72 1.94c.38-.1.78-.16 1.18-.16h.38z"/></svg>
-        <span>Export</span>
-      </div>
-      <div class="quick-btn" title="Share tracking results">
-        <svg viewBox="0 0 24 24" fill="#007aff"><path d="M18 16.08c-.76 0-1.44.3-1.96.78L8.97 17.8c-.18-.38-.3-.79-.3-1.22 0-1.11.89-2 2-2 .47 0 .89.16 1.25.44l1.64-1.82C13.02 11.08 13.84 10.5 14.77 10.5c1.06 0 1.96.84 1.96 1.92l-.5.48h.02c.54-.35 1.17-.57 1.88-.57 1.66 0 3 1.26 3 2.84 0 1.58-1.34 2.84-3 2.84zm-1.1-4.93c-.27-.57-.84-.97-1.5-1.02l.16-.2c.22-.08.46-.12.71-.12.72 0 1.3.48 1.3 1.12s-.48 1.12-1.3 1.12c-.3 0-.58-.08-.84-.22l-.06.17.33-.57zm-5.88-.7c0-.66.56-1.2 1.24-1.2.17 0 .33.03.49.09l-.46.59c0-.03 0-.06-.06-.06-.17-.12-.37-.18-.59-.18-.4 0-.72.29-.72.66 0 .38.32.67.72.67.28 0 .53-.1.74-.3l.02.02-.16.57c-.12.02-.27.04-.34.04l.01.01zM5 12c0 1.1.88 2 2 2 .32 0 .61-.07.88-.18l1.8 1.69c-.17.48-.26 1-.26 1.49 0 1.96 1.62 3.5 3.6 3.5.67 0 1.29-.2 1.84-.55L13.92 17.2c-.23.07-.48.12-.73.12-1.66 0-3-1.26-3-2.84 0-.15.01-.29.03-.44L5 12z"/></svg>
-        <span>Share</span>
-      </div>
-    </div>
+  <!-- HERO -->
+  <section class="hero">
+    <h1 class="hero-title">ALL-IN-ONE PACKAGE<br>TRACKING</h1>
+    <p class="hero-subtitle">Tracking statuses clear at a glance</p>
+  </section>
 
-    <!-- Tracking Input -->
-    <div class="track-card">
-      <div class="track-card-inner">
-        <div class="track-label">
-          <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.98 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14.5z"/></svg>
-          Enter tracking numbers
-        </div>
-        <textarea class="track-input" id="trackInput" placeholder="Enter up to 100 numbers, one per line..." rows="6" spellcheck="false"></textarea>
-        <div class="track-actions">
-          <button class="btn-track" id="btnTrack">
-            <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.98 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14.5z"/></svg>
-            TRACK
-          </button>
-          <button class="btn-clear" id="btnClear" title="Clear all">
-            <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-          </button>
-        </div>
+  <!-- TRACK INPUT -->
+  <section class="track-section">
+    <div class="track-input-wrap">
+      <input type="text" class="track-input" id="trackInput" placeholder="PLEASE ENTER NUMBER." spellcheck="false" autocomplete="off">
+    </div>
+    <button class="btn-track" id="btnTrack" onclick="doTrack()">
+      <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.98 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14.5z"/></svg>
+      TRACK
+    </button>
+  </section>
+
+  <!-- POPULAR CARRIERS STRIP -->
+  <section class="carrier-strip">
+    <div class="carrier-icon" style="background:#d42f0e" title="DHL">DHL</div>
+    <div class="carrier-icon" style="background:#59074f" title="FedEx">FX</div>
+    <div class="carrier-icon" style="background:#987d38" title="UPS">UPS</div>
+    <div class="carrier-icon" style="background:#0055aa" title="USPS">US</div>
+    <div class="carrier-icon" style="background:#003d66" title="Royal Mail">RM</div>
+    <div class="carrier-icon" style="background:#e60012" title="China Post">CP</div>
+    <div class="carrier-icon" style="background:#c41e28" title="China EMS">EMS</div>
+    <div class="carrier-icon" style="background:#ff4800" title="AliExpress">Ae</div>
+  </section>
+
+  <!-- WORLDWIDE -->
+  <section class="worldwide-section">
+    <h2 class="worldwide-heading">Used in Over 220 countries and Areas</h2>
+    <p class="worldwide-sub">33 Multilingual versions supported</p>
+    <div class="worldwide-illustration">
+      <!-- Globe with people illustration -->
+      <svg width="280" height="260" viewBox="0 0 400 380" xmlns="http://www.w3.org/2000/svg">
+        <!-- Globe -->
+        <defs>
+          <linearGradient id="globeGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e8f0fe"/>
+            <stop offset="100%" stop-color="#c5d9f0"/>
+          </linearGradient>
+        </defs>
+        <!-- Globe circle -->
+        <circle cx="200" cy="190" r="95" fill="url(#globeGrad)" stroke="#b0c4de" stroke-width="1"/>
+        <!-- Globe grid lines -->
+        <ellipse cx="200" cy="190" rx="95" ry="40" fill="none" stroke="#b0c4de" stroke-width=".8" opacity=".4"/>
+        <ellipse cx="200" cy="190" rx="50" ry="95" fill="none" stroke="#b0c4de" stroke-width=".8" opacity=".4"/>
+        <line x1="200" y1="95" x2="200" y2="285" stroke="#b0c4de" stroke-width=".8" opacity=".3"/>
+        <line x1="105" y1="190" x2="295" y2="190" stroke="#b0c4de" stroke-width=".8" opacity=".3"/>
+        <!-- Location pins around globe -->
+        <circle cx="110" cy="130" r="28" fill="#ff8c00" opacity=".95"/>
+        <circle cx="290" cy="125" r="28" fill="#ff8c00" opacity=".95"/>
+        <circle cx="85" cy="250" r="28" fill="#ff8c00" opacity=".95"/>
+        <circle cx="315" cy="245" r="28" fill="#ff8c00" opacity=".95"/>
+        <circle cx="200" cy="310" r="28" fill="#ff8c00" opacity=".95"/>
+        <circle cx="200" cy="55" r="28" fill="#ff8c00" opacity=".95"/>
+        <!-- People icons in circles -->
+        <text x="110" y="138" text-anchor="middle" font-size="24" fill="#fff">👤</text>
+        <text x="290" y="133" text-anchor="middle" font-size="24" fill="#fff">👤</text>
+        <text x="85" y="258" text-anchor="middle" font-size="24" fill="#fff">👤</text>
+        <text x="315" y="253" text-anchor="middle" font-size="24" fill="#fff">👤</text>
+        <text x="200" y="318" text-anchor="middle" font-size="24" fill="#fff">👤</text>
+        <text x="200" y="63" text-anchor="middle" font-size="24" fill="#fff">👤</text>
+        <!-- Connection lines -->
+        <line x1="110" y1="130" x2="185" y2="170" stroke="#ff8c00" stroke-width="1.5" opacity=".3" stroke-dasharray="4,4"/>
+        <line x1="290" y1="125" x2="215" y2="170" stroke="#ff8c00" stroke-width="1.5" opacity=".3" stroke-dasharray="4,4"/>
+        <line x1="85" y1="250" x2="185" y2="220" stroke="#ff8c00" stroke-width="1.5" opacity=".3" stroke-dasharray="4,4"/>
+        <line x1="315" y1="245" x2="215" y2="220" stroke="#ff8c00" stroke-width="1.5" opacity=".3" stroke-dasharray="4,4"/>
+        <line x1="200" y1="310" x2="200" y2="285" stroke="#ff8c00" stroke-width="1.5" opacity=".3" stroke-dasharray="4,4"/>
+        <line x1="200" y1="55" x2="200" y2="105" stroke="#ff8c00" stroke-width="1.5" opacity=".3" stroke-dasharray="4,4"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- APP SECTION -->
+  <section class="app-section">
+    <h2 class="app-heading">An App You Must Have</h2>
+    <p class="app-subtitle">Automatic tracking and timely notification with the total installs over 20 million</p>
+    <!-- Phone mockup -->
+    <div style="display:flex;justify-content:center;gap:16px;margin-top:10px">
+      <!-- Phone 1 -->
+      <div style="width:100px;height:180px;background:#003A9B;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;flex-direction:column">
+        <div style="width:80%;height:40%;background:#fff;border-radius:6px;margin-top:20px;box-shadow:0 1px 4px rgba(0,0,0,.08)"></div>
+        <div style="width:80%;height:10px;background:#ff8c00;border-radius:5px;margin-top:10px"></div>
+        <div style="width:70%;height:8px;background:#e0e0e0;border-radius:4px;margin-top:8px"></div>
+        <div style="width:70%;height:8px;background:#e0e0e0;border-radius:4px;margin-top:5px"></div>
+      </div>
+      <!-- Phone 2 (center, larger) -->
+      <div style="width:120px;height:220px;background:#003A9B;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;flex-direction:column;position:relative">
+        <div style="width:90%;height:45%;background:#fff;border-radius:6px;margin-top:18px;box-shadow:0 1px 6px rgba(0,0,0,.1)"></div>
+        <div style="width:85%;height:12px;background:#ff8c00;border-radius:6px;margin-top:10px"></div>
+        <div style="width:75%;height:10px;background:#e0e0e0;border-radius:5px;margin-top:8px"></div>
+        <div style="width:75%;height:10px;background:#e0e0e0;border-radius:5px;margin-top:6px"></div>
+        <!-- Notch -->
+        <div style="position:absolute;top:4px;left:50%;transform:translateX(-50%);width:30px;height:5px;background:#003A9B;border-radius:3px"></div>
+      </div>
+      <!-- Phone 3 -->
+      <div style="width:100px;height:180px;background:#003A9B;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.12);display:flex;align-items:center;justify-content:center;flex-direction:column">
+        <div style="width:80%;height:40%;background:#fff;border-radius:6px;margin-top:20px;box-shadow:0 1px 4px rgba(0,0,0,.08)"></div>
+        <div style="width:80%;height:10px;background:#ff8c00;border-radius:5px;margin-top:10px"></div>
+        <div style="width:70%;height:8px;background:#e0e0e0;border-radius:4px;margin-top:8px"></div>
+        <div style="width:70%;height:8px;background:#e0e0e0;border-radius:4px;margin-top:5px"></div>
       </div>
     </div>
   </section>
 
-  <!-- Popular Carriers -->
-  <section class="popular-section">
-    <div class="section-title">
-      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.84-7-7.93 0-3.21 2.03-5.98 4.5-7.87L9 5.93C7.55 7.23 6.5 9.93 6.5 12.93c0 3.31 2.03 6.07 4.5 7.93h2v-3h-1v-2c0-1.1.9-2 2-2s2 .9 2 2v2h1v3h1v-3c1.45-1.3 2.5-4 2.5-7 0-3.31-2.03-6.07-4.5-7.93L11 5.93c1.45 1.3 2.5 4 2.5 7 0 3.31-2.03 6.07-4.5 7.93H11z"/></svg>
-      POPULAR CARRIERS
-      <span class="see-all" onclick="openModal('carriers')">All →</span>
-    </div>
-    <div class="carrier-grid">
-      <div class="carrier-item" title="DHL Express" onclick="selectCarrier('DHL Express')">
-        <div class="carrier-logo"><img src="assets/carriers/dhl.svg" alt="DHL Express"></div>
-        <div class="carrier-name">DHL Express</div>
-      </div>
-      <div class="carrier-item" title="FedEx" onclick="selectCarrier('FedEx')">
-        <div class="carrier-logo"><img src="assets/carriers/fedex.svg" alt="FedEx"></div>
-        <div class="carrier-name">FedEx</div>
-      </div>
-      <div class="carrier-item" title="UPS" onclick="selectCarrier('UPS')">
-        <div class="carrier-logo"><img src="assets/carriers/up.svg" alt="UPS"></div>
-        <div class="carrier-name">UPS</div>
-      </div>
-      <div class="carrier-item" title="USPS" onclick="selectCarrier('USPS')">
-        <div class="carrier-logo"><img src="assets/carriers/usps.svg" alt="USPS"></div>
-        <div class="carrier-name">USPS</div>
-      </div>
-      <div class="carrier-item" title="Royal Mail" onclick="selectCarrier('Royal Mail')">
-        <div class="carrier-logo"><img src="assets/carriers/royal-mail.svg" alt="Royal Mail"></div>
-        <div class="carrier-name">Royal Mail</div>
-      </div>
-      <div class="carrier-item" title="China Post" onclick="selectCarrier('China Post')">
-        <div class="carrier-logo"><img src="assets/carriers/china-post.svg" alt="China Post"></div>
-        <div class="carrier-name">China Post</div>
-      </div>
-      <div class="carrier-item" title="China EMS (ePacket)" onclick="selectCarrier('China EMS')">
-        <div class="carrier-logo"><img src="assets/carriers/china-ems.svg" alt="China EMS"></div>
-        <div class="carrier-name">China EMS</div>
-      </div>
-      <div class="carrier-item" title="AliExpress Standard Shipping" onclick="selectCarrier('AliExpress')">
-        <div class="carrier-logo"><img src="assets/carriers/aliexpress.svg" alt="AliExpress"></div>
-        <div class="carrier-name">AliExpress</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Feature Cards -->
-  <section class="info-section">
-    <div class="section-title">
-      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2.07 15.65L7.5 16.08l1.6-1.62 2.45 2.46 6.82-6.87 1.57 1.57-8.01 8.06z"/></svg>
-      WHY USE 17TRACK
-    </div>
-    <div class="info-cards">
-      <div class="info-card">
-        <svg viewBox="0 0 24 24"><path d="M12 1L3 5.98v12.04L12 23l9-5.98V5.98L12 1zm0 2.29l7.07 4.67v9.56L12 20.29 4.93 17.5V7.96L12 3.29zM11 7v14h2V7h-2z"/></svg>
-        <div class="info-card-title">100+ Countries</div>
-        <div class="info-card-desc">Worldwide coverage</div>
-      </div>
-      <div class="info-card">
-        <svg viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.23.07-.47.07-.98s-.03-.76-.07-.98l1.82-1.42c.21-.19.27-.48.15-.74l-1.85-3.21c-.14-.27-.45-.39-.72-.28l-2.99 1.28c-.56-.43-1.19-.79-1.87-1.06L14.2 2.95c-.11-.3-.37-.52-.69-.52H9.48c-.32 0-.57.22-.68.52L7.71 5.86c-.69.27-1.32.64-1.87 1.06L2.85 5.66c-.27-.11-.57.01-.72.28L.29 9.16c-.1.26-.05.54.15.74l1.75 1.42c-.04.23-.07.47-.07.69 0 .23.03.46.07.69l-1.75 1.42c-.19.19-.26.48-.14.74l1.84 3.21c.14.27.45.39.72.28l2.99-1.28c.56.43 1.19.79 1.87 1.06l.97 2.93c.1.31.36.53.68.53h4.04c.32 0 .58-.22.69-.53l.97-2.93c.68-.27 1.31-.63 1.87-1.06l2.99 1.28c.27.11.57-.01.72-.28l1.85-3.21c.1-.27.05-.55-.15-.75l-1.74-1.43zm-7.43 2.52c-1.58 0-2.89-1.27-2.89-2.83s1.31-2.83 2.89-2.83 2.89 1.27 2.89 2.83-1.31 2.83-2.89 2.83z"/></svg>
-        <div class="info-card-title">1000+ Carriers</div>
-        <div class="info-card-desc">All major carriers</div>
-      </div>
-      <div class="info-card">
-        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l6.59-6.59L18 9l-7 7-1.41-1.41L10 15l5-5z"/></svg>
-        <div class="info-card-title">Real-time Updates</div>
-        <div class="info-card-desc">Live tracking status</div>
-      </div>
-    </div>
-
-    <!-- Stats -->
-    <div class="stats-row">
-      <div class="stat-card">
-        <div class="stat-number">1000+</div>
-        <div class="stat-label">Carriers Supported</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-number">200+</div>
-        <div class="stat-label">Countries & Regions</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-number">50M+</div>
-        <div class="stat-label">Parcels Tracked</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-number">Free</div>
-        <div class="stat-label">Forever Free Plan</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
+  <!-- FOOTER -->
   <footer class="footer">
     <div class="social-row">
-      <a href="https://www.facebook.com/17track" target="_blank" rel="noopener noreferrer" title="Facebook">
+      <!-- Facebook -->
+      <a href="https://www.facebook.com/17track" target="_blank" rel="noopener" title="Facebook">
         <svg viewBox="0 0 24 24" fill="#1877f2"><path d="M22.675 0H1.325A1.325 1.325 0 0 0 0 1.325v21.351A1.326 1.326 0 0 0 1.325 24h13.638v-9.281H12.5v-3.624h2.464V9.97c0-2.435 1.453-3.63 2.818-3.63.81 0 1.508.062 1.707.09v2.492h-1.19c-1.477 0-1.772.704-1.772 1.764v2.314h3.392l-.44 3.624h-2.952V24h4.729A1.325 1.325 0 0 0 24 22.676V1.326A1.325 1.325 0 0 0 22.675 0z"/></svg>
       </a>
-      <a href="https://twitter.com/17track" target="_blank" rel="noopener noreferrer" title="X (Twitter)">
+      <!-- Twitter/X -->
+      <a href="https://twitter.com/17track" target="_blank" rel="noopener" title="X (Twitter)">
         <svg viewBox="0 0 24 24" fill="#000"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.964 2.737H6.133l8.948 11.983z"/></svg>
       </a>
+      <!-- WeChat -->
       <a href="#" title="WeChat">
         <svg viewBox="0 0 24 24" fill="#07c160"><path d="M8.698 1.816c-3.66 0-6.698 2.375-6.698 5.95 0 2.079 1.113 3.932 2.99 5.199l.893 5.688 5.5-2.926c.74.18 1.526.28 2.34.28.75 0 1.48-.088 2.17-.34 1.67-.42 2.67-.95 3.19-1.62-.51-.38-1.01-.84-1.49-1.37-1.6-.29-3.19-.83-4.6-1.61 1.86-1.64 2.98-3.67 2.98-5.96 0-3.575-3.038-5.927-6.698-5.927zm-3.44 3.546c.856 0 1.545.737 1.545 1.647 0 .91-.689 1.647-1.545 1.647-.855 0-1.544-.736-1.544-1.647 0-.91.69-1.647 1.544-1.647zm6.887 0c.855 0 1.545.737 1.545 1.647 0 .91-.69 1.647-1.545 1.647-.855 0-1.544-.736-1.544-1.647 0-.91.69-1.647 1.544-1.647zM9.645 11.62c-2.17 0-4.073.43-5.6 1.346l-.56.298.894 5.92 5.374-2.86c.66.16 1.357.248 2.075.248.718 0 1.415-.087 2.075-.248l5.374 2.86.894-5.92-.56-.298c-1.527-.916-3.43-1.346-5.6-1.346-2.17 0-4.073.43-5.598 1.346l-.254.14-.254-.14c-1.528-.916-3.431-1.346-5.601-1.346zm2.01 4.647c.597 0 1.08.483 1.08 1.08 0 .597-.483 1.08-1.08 1.08-.597 0-1.08-.483-1.08-1.08 0-.598.483-1.08 1.08-1.08zm4.65 0c.598 0 1.08.483 1.08 1.08 0 .597-.482 1.08-1.08 1.08-.597 0-1.08-.483-1.08-1.08 0-.598.483-1.08 1.08-1.08z"/></svg>
       </a>
+      <!-- Weibo -->
       <a href="#" title="Weibo">
-        <svg viewBox="0 0 24 24" fill="#e6162d"><path d="M10.1 18.3c-2.8 0-5.4-1.1-5.4-2.5 0-1.4 2.8-2.2 5.4-2.2h.1c3.1 0 5.9 1.2 5.9 2.5 0 1.5-2.6 2.2-5.9 2.2zm.2-6.3c-2.7 0-4.8-1.1-4.8-2.5 0-1.3 2.1-2.2 4.8-2.2h.1c3 0 5.6 1.2 5.6 2.4 0 1.3-2.4 2.3-5.6 2.3z M20 7.5c-.1-1.4-1.4-2.6-2.9-2.6h-.1c-.4 0-.7.3-.7.7 0 .4.3.7.7.7h.1c.8 0 1.5.6 1.5 1.5 0 .4-.1.8-.3 1.1l-.1.2c-.1.3 0 .7.3.9.1.1.2.1.4.1.1 0 .3-.1.4-.2.3-.4.4-.9.4-1.6 0-2-1.7-3.6-3.8-3.7-2.8-.2-5.1 1.4-5.5 3.8-.1.5.1 1 .5 1.4.4.3.8.4 1.3.3.5-.1.9-.6.8-1.1 1.6.2 2.9 1 3.2 2.1.1.3.4.5.7.5h.3c1.7-.4 2.9-1.8 2.9-3.8z"/></svg>
+        <svg viewBox="0 0 24 24" fill="#e6162d"><path d="M10.1 18.3c-2.8 0-5.4-1.1-5.4-2.5 0-1.4 2.8-2.2 5.4-2.2h.1c3.1 0 5.9 1.2 5.9 2.5 0 1.5-2.6 2.2-5.9 2.2zm.2-6.3c-2.7 0-4.8-1.1-4.8-2.5 0-1.3 2.1-2.2 4.8-2.2h.1c3 0 5.6 1.2 5.6 2.4 0 1.3-2.4 2.3-5.6 2.3zM20 7.5c-.1-1.4-1.4-2.6-2.9-2.6h-.1c-.4 0-.7.3-.7.7 0 .4.3.7.7.7h.1c.8 0 1.5.6 1.5 1.5 0 .4-.1.8-.3 1.1l-.1.2c-.1.3 0 .7.3.9.1.1.2.1.4.1.1 0 .3-.1.4-.2.3-.4.4-.9.4-1.6 0-2-1.7-3.6-3.8-3.7-2.8-.2-5.1 1.4-5.5 3.8-.1.5.1 1 .5 1.4.4.3.8.4 1.3.3.5-.1.9-.6.8-1.1 1.6.2 2.9 1 3.2 2.1.1.3.4.5.7.5h.3c1.7-.4 2.9-1.8 2.9-3.8z"/></svg>
       </a>
     </div>
     <div class="footer-links">
@@ -747,37 +533,25 @@ ul,ol{list-style:none}
       © 2026 17TRACK. All rights reserved.<br>
       Free package tracking service for 1000+ carriers worldwide.
     </div>
-    <div class="footer-legal">
-      Built with ❤️ by 17TRACK community. Not affiliated with 17TRACK Inc.
-    </div>
   </footer>
 
 </main>
 
-<!-- ========== BOTTOM NAVIGATION ========== -->
+<!-- ========== BOTTOM NAV (fake dots) ========== -->
 <nav class="bottom-nav">
-  <div class="nav-item active" onclick="switchTab(this,'Home')">
-    <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-    <span class="nav-label">Home</span>
-  </div>
-  <div class="nav-item" onclick="switchTab(this,'Track')">
-    <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A5.4 5.4 0 0 0 15.9 9.5C16 5.9 13.1 3 9.5 3S3 5.9 3 9.5 5.9 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM9.5 14C7 14 5 12 5 9.5S7 5 9.5 5 14 7 14 9.5 12 14 9.5 14.5z"/></svg>
-    <span class="nav-label">Track</span>
-  </div>
-  <div class="nav-item" onclick="switchTab(this,'Settings')">
-    <svg viewBox="0 0 24 24"><path d="M19.43 12.98l.04-.34c.14-.39.04-.86-.31-1.13l-2.37-1.87c.09-.3.12-.62.08-.96-.05-.46-.39-.85-.84-.96l-2.9-.67c-.23-.05-.47-.07-.71-.06l-.45-2.78c-.06-.49-.51-.89-1.03-.94L7.9 4.1c-.55-.06-1.04.3-1.21.83L5.58 7.85c-.34-.04-.68-.06-1.02-.06-1.55 0-2.98.44-4.04 1.36l2.6 2.77c.02.02.04.05.05.08.38.71.59 1.55.59 2.42 0 .9-.24 1.77-.65 2.52l-2.66 2.98c1.17.92 2.66 1.47 4.28 1.47.35 0 .7-.03 1.05-.08l2.64 2.76c.18.55.71.9 1.28.86l2.94-.36c.53-.06.94-.49 1-1.02l.44-2.88c.34.04.69.06 1.05.06 1.56 0 2.99-.45 4.06-1.37l-2.6-2.77c-.02-.02-.04-.05-.06-.08-.36-.7-.57-1.52-.56-2.37zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
-    <span class="nav-label">Settings</span>
-  </div>
+  <div class="nav-dot active" title="Home"></div>
+  <div class="nav-dot" title="Track"></div>
+  <div class="nav-dot" title="Settings"></div>
 </nav>
 
 <!-- ========== MODALS ========== -->
 
-<!-- About -->
-<div class="modal-overlay" id="modalAbout">
+<!-- Menu / About -->
+<div class="modal-overlay" id="modalMenu">
   <div class="modal-box">
     <h3>About 17TRACK</h3>
     <p>17TRACK is the world's leading package tracking platform, supporting over 1,000 carriers across 200+ countries and regions. Track your packages in real-time with comprehensive status updates.</p>
-    <button class="modal-close-btn" onclick="closeModal('about')">Got it</button>
+    <button class="modal-close-btn" onclick="closeModal('menu')">Got it</button>
   </div>
 </div>
 
@@ -786,11 +560,6 @@ ul,ol{list-style:none}
   <div class="modal-box">
     <h3>Login / Sign Up</h3>
     <p>Log in to manage your tracked packages, set up notifications, and access premium features. Sign up is free!</p>
-    <div class="social-links">
-      <a href="https://www.facebook.com/17track" target="_blank" rel="noopener">Facebook</a>
-      <a href="https://www.google.com" target="_blank" rel="noopener">Google</a>
-      <a href="#" rel="noopener">WeChat</a>
-    </div>
     <button class="modal-close-btn" onclick="closeModal('login')">Continue</button>
   </div>
 </div>
@@ -800,25 +569,7 @@ ul,ol{list-style:none}
   <div class="modal-box">
     <h3>Feedback</h3>
     <p>We'd love to hear from you! Help us improve 17TRACK by sharing your suggestions and experiences.</p>
-    <button class="modal-close-btn" onclick="closeModal('feedback')">Close</button>
-  </div>
-</div>
-
-<!-- All Carriers -->
-<div class="modal-overlay" id="modalCarriers">
-  <div class="modal-box">
-    <h3>All 1,000+ Carriers</h3>
-    <p>17TRACK supports tracking with over 1,000 postal and express carriers worldwide — including national postal services, international couriers, and regional logistics providers. Visit <a href="https://carrierlist.17track.net" target="_blank" rel="noopener" style="color:#007aff">carrierlist.17track.net</a> for the complete list.</p>
-    <button class="modal-close-btn" onclick="closeModal('carriers')">Close</button>
-  </div>
-</div>
-
-<!-- Tab Navigation -->
-<div class="modal-overlay" id="modalTab">
-  <div class="modal-box">
-    <h3 id="tabTitle">Navigate</h3>
-    <p id="tabDesc">This tab is under construction. The full app experience is available at <a href="https://m.17track.net/en/" target="_blank" rel="noopener" style="color:#007aff">m.17track.net</a> or our desktop site at <a href="https://www.17track.net/en/" target="_blank" rel="noopener" style="color:#007aff">www.17track.net</a>.</p>
-    <button class="modal-close-btn" onclick="closeModal('tab')">OK</button>
+    <button class="modal-close-btn" onclick="closeModal('feedback')'>Close</button>
   </div>
 </div>
 
@@ -851,53 +602,33 @@ document.addEventListener('keydown', (e) => {
   }
 });
 
-// === TAB SWITCHING ===
-const tabDescs = {
-  Home: 'You\'re already on the home page. Enter tracking numbers above or use the quick actions to get started.',
-  Track: 'The tracking tab shows all your active shipments with real-time status updates.',
-  Settings: 'The settings page lets you manage notifications, language, carriers, and more.'
-};
-function switchTab(el, name) {
-  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
-  el.classList.add('active');
-  document.getElementById('tabTitle').textContent = name;
-  document.getElementById('tabDesc').innerHTML = tabDescs[name] || name + ' tab.';
-  openModal('tab');
-}
-
 // === TRACK INPUT LOGIC ===
-const trackInput = document.getElementById('trackInput');
-const btnClear = document.getElementById('btnClear');
-const btnTrack = document.getElementById('btnTrack');
-
-btnClear.addEventListener('click', () => {
-  trackInput.value = '';
-  trackInput.focus();
-});
-
-btnTrack.addEventListener('click', () => {
-  const val = trackInput.value.trim();
+function doTrack() {
+  const val = document.getElementById('trackInput').value.trim();
   if (!val) {
-    alert('Please enter at least one tracking number.');
-    trackInput.focus();
+    document.getElementById('trackInput').focus();
     return;
   }
   const nums = val.split('\n').filter(l => l.trim().length > 0);
+  if (nums.length === 0) {
+    document.getElementById('trackInput').focus();
+    return;
+  }
   alert('Tracking ' + nums.length + (nums.length > 1 ? ' numbers' : ' number') + ':\n\n' + nums.slice(0, 3).map(n => '• ' + n.trim()).join('\n') + (nums.length > 3 ? '\n...' : ''));
-});
+}
 
-// Keyboard shortcut: Ctrl+Enter to track
-trackInput.addEventListener('keydown', (e) => {
+// Enter key to track
+document.getElementById('trackInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' || e.key === 'Enter') {
+    e.preventDefault();
+    doTrack();
+  }
+  // Ctrl/Cmd+Enter also tracks
   if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-    btnTrack.click();
+    e.preventDefault();
+    doTrack();
   }
 });
-
-// === CARRIER SELECTION ===
-function selectCarrier(name) {
-  trackInput.placeholder = 'Tracking with ' + name + '...';
-  trackInput.focus();
-}
 
 // === FONT-SCALING (replicates original behavior) ===
 (function() {
