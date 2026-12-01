@@ -331,10 +331,9 @@ ul,ol{list-style:none}
 }
 .side-drawer-overlay.show{display:block}
 .side-drawer{
-  position:fixed;top:0;left:0;bottom:0;
+  position:fixed;top:0;left:0;bottom:0;z-index:10002;
   width:280px;max-width:80vw;
   background:#fff;
-  z-index:10001;
   transform:translateX(-100%);
   transition:transform .25s ease;
   display:flex;flex-direction:column;
@@ -471,7 +470,8 @@ ul,ol{list-style:none}
 
 <!-- ========== SIDE MENU / DRAWER ========== -->
 <div class="side-drawer-overlay" id="drawerOverlay" onclick="closeDrawer()">
-  <div class="side-drawer" id="sideDrawer">
+</div>
+<div class="side-drawer" id="sideDrawer">
     <div class="side-drawer-close" onclick="closeDrawer()">
       <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
     </div>
