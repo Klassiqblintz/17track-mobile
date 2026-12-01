@@ -205,15 +205,7 @@ ul,ol{list-style:none}
   padding:0 16px;
   position:relative;
 }
-/* Vertical line */
-.timeline-line{
-  position:absolute;
-  left:12px;
-  top:0;bottom:0;
-  width:1px;
-  background:#d0d0d0;
-  z-index:0;
-}
+/* Each timeline item creates its own vertical line segment */
 .timeline-item{
   display:flex;
   padding:8px 0 14px 32px;
@@ -222,26 +214,41 @@ ul,ol{list-style:none}
 .timeline-item:last-child{
   padding-bottom:24px;
 }
-/* The dot — ROUNDED DIAMOND (◇) on the line */
+/* Vertical line segment — drawn via ::before on each item */
+.timeline-item::before{
+  content:'';
+  position:absolute;
+  left:8px;
+  top:22px;
+  bottom:0;
+  width:1px;
+  background:#c8c8c8;
+  z-index:0;
+}
+/* The last item has no line below it */
+.timeline-item:last-child::before{
+  display:none;
+}
+/* The dot — DIAMOND (◇) shape on each item */
 .timeline-dot{
   position:absolute;
-  left:6px;top:14px;
-  width:10px;height:10px;
+  left:2px;top:14px;
+  width:12px;height:12px;
   background:#fff;
-  border:1.5px solid #c0c0c0;
+  border:1.5px solid #a0a0a0;
   transform:rotate(45deg);
   z-index:1;
 }
-/* First/most recent = FILLED diamond (◆) */
+/* First/most recent = FILLED black diamond (◆) */
 .timeline-item:first-child .timeline-dot{
   background:#000;
   border-color:#000;
-  width:11px;height:11px;
-  left:5.5px;top:13.5px;
+  width:12px;height:12px;
+  left:1px;top:13px;
 }
-/* First item text is bold */
+/* First item text is bold/darker */
 .timeline-item:first-child .timeline-event{
-  font-weight:600;
+  font-weight:700;
   color:#000;
 }
 .timeline-content{flex:1}
@@ -672,8 +679,7 @@ function renderTrackDetails(data) {
     </div>
 
     <!-- TIMELINE (destination tracks) -->
-    <div class="timeline-section" style="position:relative">
-      <div class="timeline-line"></div>
+    <div class="timeline-section">
       ${timelineHtml}
     </div>
 
