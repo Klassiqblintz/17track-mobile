@@ -169,16 +169,16 @@ ul,ol{list-style:none}
 .carrier-action-right svg{
   width:20px;height:20px;fill:#333;
 }
-/* Arrow between FROM and TO */
+/* Arrow between FROM and TO — bracket-style arrow (┌─→ ─┘) */
 .from-to-arrow{
-  width:40px;
-  height:24px;
+  width:36px;
+  height:28px;
   margin:0 auto;
   position:relative;
   padding:0;
 }
 .from-to-arrow svg{
-  width:40px;height:24px;
+  width:36px;height:28px;
 }
 
 /* "I have not received the goods" link */
@@ -218,7 +218,7 @@ ul,ol{list-style:none}
 .timeline-item::before{
   content:'';
   position:absolute;
-  left:8px;
+  left:9px;
   top:22px;
   bottom:0;
   width:1px;
@@ -232,19 +232,19 @@ ul,ol{list-style:none}
 /* The dot — DIAMOND (◇) shape on each item */
 .timeline-dot{
   position:absolute;
-  left:2px;top:14px;
+  left:0;top:14px;
   width:12px;height:12px;
   background:#fff;
   border:1.5px solid #a0a0a0;
   transform:rotate(45deg);
   z-index:1;
 }
-/* First/most recent = FILLED black diamond (◆) */
+/* First/most recent = FILLED black diamond (◆) — offset right for spacing from line */
 .timeline-item:first-child .timeline-dot{
   background:#000;
   border-color:#000;
   width:12px;height:12px;
-  left:1px;top:13px;
+  left:4px;top:13.5px;
 }
 /* First item text is bold/darker */
 .timeline-item:first-child .timeline-event{
@@ -652,11 +652,13 @@ function renderTrackDetails(data) {
         </div>
       </div>
 
-      <!-- ARROW (from -> to) -->
+      <!-- ARROW (from -> to) — right-pointing arrow -->
       <div class="from-to-arrow">
-        <svg viewBox="0 0 40 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M3 12H32" stroke="#c0c0c0" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M28 7l5 5-5 5" stroke="#c0c0c0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <svg viewBox="0 0 36 28" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block">
+          <!-- Arrow line -->
+          <path d="M3 14 L24 14" stroke="#c0c0c0" stroke-width="1.5" stroke-linecap="round"/>
+          <!-- Arrow head pointing right -->
+          <path d="M20 9.5 L26 14 L20 18.5" stroke="#c0c0c0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
         </svg>
       </div>
 
