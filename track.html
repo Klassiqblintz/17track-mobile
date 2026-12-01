@@ -247,22 +247,22 @@ ul,ol{list-style:none}
 }
 /* The dot — DIAMOND (◇) on each item, centered on the line */
 .timeline-dot{
-  position:relative;
-  flex-shrink:0;
+  position:absolute;
+  left:4.75px;
+  top:50%;
+  transform:translateY(-50%) translateX(-5.5px) rotate(45deg);
   width:11px;height:11px;
-  margin-right:10px;
   background:#fff;
   border:1.5px solid #b0b0b0;
-  transform:rotate(45deg);
   z-index:1;
-  margin-top:4px;
 }
 /* First/most recent = FILLED black diamond (◆) */
 .timeline-item:first-child .timeline-dot{
   background:#000;
   border-color:#000;
   width:11px;height:11px;
-  margin-top:4px;
+  top:50%;
+  transform:translateY(-50%) translateX(-5.5px) rotate(45deg);
 }
 /* First item text is bold/darker */
 .timeline-item:first-child .timeline-event{
