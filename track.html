@@ -226,6 +226,12 @@ ul,ol{list-style:none}
   display:flex;
   padding:0 0 14px 20px;
   position:relative;
+  min-height:48px;
+  /* Collapse all items except the first by default */
+  display:none;
+}
+.timeline-item:first-child{
+  display:flex;
 }
 .timeline-item:last-child{
   padding-bottom:24px;
@@ -712,6 +718,10 @@ function renderTrackDetails(data) {
 function toggleExpand() {
   const btn = document.getElementById('expandToggle');
   const isExpanded = btn.classList.toggle('expanded');
+  const items = document.querySelectorAll('.timeline-item:not(:first-child)');
+  items.forEach(item => {
+    item.style.display = isExpanded ? 'flex' : 'none';
+  });
   // Toggle "Expand"/"Collapse" text
   const textNode = btn.childNodes[0];
   if (textNode) {
