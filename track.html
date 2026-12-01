@@ -230,12 +230,12 @@ ul,ol{list-style:none}
 .timeline-item:last-child{
   padding-bottom:24px;
 }
-/* Vertical line — each item draws its own segment */
+/* Vertical line — each item draws its own segment, centered on the dot */
 .timeline-item::after{
   content:'';
   position:absolute;
   left:4.75px;
-  top:20px;
+  top:0;
   bottom:0;
   width:1.5px;
   background:#c0c0c0;
@@ -245,7 +245,7 @@ ul,ol{list-style:none}
 .timeline-item:last-child::after{
   display:none;
 }
-/* The dot — DIAMOND (◇) on each item */
+/* The dot — DIAMOND (◇) on each item, centered on the line */
 .timeline-dot{
   position:relative;
   flex-shrink:0;
