@@ -220,38 +220,40 @@ ul,ol{list-style:none}
 /* --- TIMELINE === */
 .timeline-section{
   padding:0 12px;
+}
+/* Each timeline item: dot + content, laid out with flex */
+.timeline-item{
+  display:flex;
+  padding:0 0 14px 20px;
   position:relative;
 }
-/* Single continuous vertical line for the entire timeline */
-.timeline-line{
+.timeline-item:last-child{
+  padding-bottom:24px;
+}
+/* Vertical line — each item draws its own segment, centered on the dot */
+.timeline-item::after{
+  content:'';
   position:absolute;
-  left:5.75px;
+  left:4.75px;
   top:0;
   bottom:0;
   width:1.5px;
   background:#c0c0c0;
   z-index:0;
 }
-/* Each timeline item: dot + content */
-.timeline-item{
-  display:flex;
-  padding:0 0 14px 20px;
-  position:relative;
-  margin-top:0;
-  margin-bottom:0;
+/* The last item has no line below it */
+.timeline-item:last-child::after{
+  display:none;
 }
-.timeline-item:last-child{
-  padding-bottom:24px;
-}
-/* The dot — DIAMOND (◇) on each item */
+/* The dot — DIAMOND (◇) on each item, centered on the line */
 .timeline-dot{
-  position:absolute;
-  left:1px;
-  top:50%;
-  transform:translateY(-50%) rotate(45deg);
+  position:relative;
+  flex-shrink:0;
   width:11px;height:11px;
+  margin-right:10px;
   background:#fff;
   border:1.5px solid #b0b0b0;
+  transform:rotate(45deg);
   z-index:1;
 }
 /* First/most recent = FILLED black diamond (◆) */
@@ -689,7 +691,6 @@ function renderTrackDetails(data) {
 
     <!-- TIMELINE (destination tracks) -->
     <div class="timeline-section">
-      <div class="timeline-line"></div>
       ${timelineHtml}
     </div>
 
