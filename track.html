@@ -314,6 +314,17 @@ ul,ol{list-style:none}
   transform:rotate(180deg);
 }
 
+/* FOOTER */
+.track-footer{
+  padding:16px 0;
+  text-align:center;
+  background:#000;
+  color:#fff;
+}
+.track-footer p{
+  font-size:12px;color:#fff;margin:0;
+}
+
 /* ==============================
    IMAGE 1 (original) layout:
    - Status bar: green square + tracking number + "Delivered (10 Days)" on same line
@@ -708,6 +719,11 @@ function renderTrackDetails(data) {
         Expand
         <svg viewBox="0 0 24 24"><path d="M7.41 8.58L12 13.17 16.59 8.58 18 10l-6 6-6-6z"/></svg>
       </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="track-footer">
+      <p>Copyright &copy; 2011-2026 17TRACK</p>
     </div>
   `;
 
