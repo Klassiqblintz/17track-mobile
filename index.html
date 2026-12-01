@@ -7,7 +7,7 @@
 <meta name="msapplication-tap-highlight" content="no">
 <title>ALL-IN-ONE PACKAGE TRACKING | 17TRACK</title>
 <meta name="description" content="17TRACK is the most powerful and inclusive package tracking platform. It enables to track over 170+ postal carriers for registered mail, parcel, EMS and multiple express couriers.">
-<link rel="icon" href="data:image/png;base64,iVBORw0KGgo=">
+<link rel="icon" href="data:image/png;base34,iVBORw0KGgo=">
 
 <style>
 /* ========== FONT FACES ========== */
@@ -51,7 +51,7 @@ img{display:block;max-width:100%;height:auto}
 input,button{font-family:inherit;border:none;outline:none;-webkit-tap-highlight-color:transparent}
 ul,ol{list-style:none}
 
-/* ========== HEADER BAR ========== */
+/* ========== HEADER BAR (replicates yq-nav component) ========== */
 .header{
   position:sticky;top:0;z-index:100;
   background:#003A9B;
@@ -59,23 +59,35 @@ ul,ol{list-style:none}
   box-shadow:0 2px 6px rgba(0,0,0,.12);
 }
 .header-bar{
-  display:flex;align-items:center;justify-content:center;
+  display:flex;align-items:center;
   height:100%;padding:0 16px;
   position:relative;
 }
+/* Hamburger button - left side */
 .header-menu{
-  position:absolute;left:16px;top:0;bottom:0;
-  width:48px;height:48px;
+  position:absolute;
+  left:0;top:0;
+  width:56px;height:48px;
   display:flex;align-items:center;justify-content:center;
   cursor:pointer;
   -webkit-tap-highlight-color:transparent;
   z-index:10;
+  border-radius:0;
 }
-.header-menu:hover{opacity:.85}
-.header-menu svg{width:22px;height:22px;fill:#fff}
+.header-menu:active{
+  opacity:.7;
+  background:rgba(255,255,255,.1);
+}
+.header-menu svg{
+  width:24px;height:24px;fill:#fff;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
 .header-logo{
   font-size:26px;font-weight:800;
   letter-spacing:1px;
+  margin-left:0;
 }
 .header-logo .orange{color:#ff8c00}
 .header-logo .white{color:#fff}
@@ -108,7 +120,7 @@ ul,ol{list-style:none}
   line-height:1.5;
 }
 
-/* ========== TRACK INPUT ========== */
+/* ========== TRACK INPUT (from yq-nav template) ========== */
 .track-section{
   padding:0 16px 36px;
 }
@@ -153,10 +165,11 @@ ul,ol{list-style:none}
   display:flex;align-items:center;justify-content:center;gap:8px;
   transition:background .15s,box-shadow .15s;
   letter-spacing:1px;
+  box-shadow:0 5px 16px 0 rgba(255,112,0,.32);
 }
 .btn-track:hover{
   background:#e87e00;
-  box-shadow:0 4px 12px rgba(255,140,0,.35);
+  box-shadow:0 6px 18px 0 rgba(255,112,0,.4);
 }
 .btn-track:active{
   background:#cc7100;
@@ -165,7 +178,6 @@ ul,ol{list-style:none}
 .btn-track svg{
   width:22px;height:22px;fill:#fff;
 }
-
 
 /* ========== WORLDWIDE GLOBE SECTION ========== */
 .worldwide-section{
@@ -178,7 +190,6 @@ ul,ol{list-style:none}
   font-weight:700;
   color:#333;
   margin-bottom:3px;
-
   letter-spacing:.3px;
 }
 .worldwide-sub{
@@ -272,6 +283,79 @@ ul,ol{list-style:none}
   font-size:13px;color:#888;line-height:1.6;
 }
 
+/* ========== SIDE MENU / DRAWER (replicates yq-nav menu behavior) ========== */
+.side-drawer-overlay{
+  position:fixed;inset:0;z-index:10000;
+  background:rgba(0,0,0,.45);
+  display:none;
+  animation:fadeIn .2s ease;
+}
+.side-drawer-overlay.show{display:block}
+.side-drawer{
+  position:fixed;top:0;left:0;bottom:0;z-index:10002;
+  width:280px;max-width:80vw;
+  background:#fff;
+  transform:translateX(-100%);
+  transition:transform .25s ease;
+  display:flex;flex-direction:column;
+  box-shadow:4px 0 20px rgba(0,0,0,.15);
+}
+.side-drawer.open{transform:translateX(0)}
+.side-drawer-header{
+  background:#003A9B;color:#fff;
+  padding:24px 16px;
+  min-height:120px;
+  display:flex;flex-direction:column;
+  justify-content:flex-end;
+  position:relative;
+}
+.side-drawer-header h3{
+  font-size:18px;font-weight:700;margin-bottom:4px;
+}
+.side-drawer-header p{
+  font-size:12px;opacity:.75;margin:0;
+}
+.side-drawer-close{
+  position:absolute;top:12px;right:12px;
+  width:36px;height:36px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;border-radius:50%;
+  background:rgba(255,255,255,.15);
+  transition:background .15s;
+}
+.side-drawer-close:hover{background:rgba(255,255,255,.3)}
+.side-drawer-close svg{width:20px;height:20px;fill:#fff;pointer-events:none}
+.side-drawer-nav{
+  flex:1;overflow-y:auto;padding:8px 0;
+  -webkit-overflow-scrolling:touch;
+}
+.side-drawer-nav a{
+  display:flex;align-items:center;
+  padding:12px 20px;
+  font-size:14px;font-weight:500;
+  color:#333;text-decoration:none;
+  border-bottom:1px solid #f0f0f0;
+  transition:background .15s,color .15s;
+}
+.side-drawer-nav a:hover{
+  background:#f0f4ff;color:#003A9B;
+}
+.side-drawer-nav a svg{
+  width:18px;height:18px;margin-right:12px;
+  fill:currentColor;flex-shrink:0;
+}
+.side-drawer-footer{
+  padding:16px;
+  border-top:1px solid #eee;
+  font-size:11px;color:#999;
+  text-align:center;
+  line-height:1.6;
+}
+.side-drawer-footer a{
+  color:#003A9B;text-decoration:none;
+}
+.side-drawer-footer a:hover{text-decoration:underline}
+
 /* ========== MODAL / DIALOG ========== */
 .modal-overlay{
   position:fixed;inset:0;
@@ -322,90 +406,18 @@ ul,ol{list-style:none}
   .main{max-width:560px;margin:0 auto;box-shadow:0 0 20px rgba(0,0,0,.06)}
   .header{max-width:560px;margin:0 auto;box-shadow:0 2px 6px rgba(0,0,0,.12)}
 }
-
-/* ========== SIDE MENU / DRAWER ========== */
-.side-drawer-overlay{
-  position:fixed;inset:0;z-index:10000;
-  background:rgba(0,0,0,.45);
-  display:none;
-  animation:fadeIn .2s ease;
-}
-.side-drawer-overlay.show{display:block}
-.side-drawer{
-  position:fixed;top:0;left:0;bottom:0;z-index:10002;
-  width:280px;max-width:80vw;
-  background:#fff;
-  transform:translateX(-100%);
-  transition:transform .25s ease;
-  display:flex;flex-direction:column;
-  box-shadow:4px 0 20px rgba(0,0,0,.15);
-}
-.side-drawer.open{transform:translateX(0)}
-.side-drawer-header{
-  background:#003A9B;color:#fff;
-  padding:24px 16px;
-  min-height:120px;
-  display:flex;flex-direction:column;
-  justify-content:flex-end;
-}
-.side-drawer-header h3{
-  font-size:18px;font-weight:700;margin-bottom:4px;
-}
-.side-drawer-header p{
-  font-size:12px;opacity:.75;margin:0;
-}
-.side-drawer-close{
-  position:absolute;top:12px;right:12px;
-  width:36px;height:36px;
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;border-radius:50%;
-  background:rgba(255,255,255,.15);
-  transition:background .15s;
-}
-.side-drawer-close:hover{background:rgba(255,255,255,.3)}
-.side-drawer-close svg{width:20px;height:20px;fill:#fff}
-.side-drawer-nav{
-  flex:1;overflow-y:auto;padding:8px 0;
-  -webkit-overflow-scrolling:touch;
-}
-.side-drawer-nav a{
-  display:flex;align-items:center;
-  padding:12px 20px;
-  font-size:14px;font-weight:500;
-  color:#333;text-decoration:none;
-  border-bottom:1px solid #f0f0f0;
-  transition:background .15s,color .15s;
-}
-.side-drawer-nav a:hover{
-  background:#f0f4ff;color:#003A9B;
-}
-.side-drawer-nav a svg{
-  width:18px;height:18px;margin-right:12px;
-  fill:currentColor;flex-shrink:0;
-}
-.side-drawer-footer{
-  padding:16px;
-  border-top:1px solid #eee;
-  font-size:11px;color:#999;
-  text-align:center;
-  line-height:1.6;
-}
-.side-drawer-footer a{
-  color:#003A9B;text-decoration:none;
-}
-.side-drawer-footer a:hover{text-decoration:underline}
-
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
 </style>
 </head>
 <body>
 
-<!-- ========== HEADER ========== -->
+<!-- ========== HEADER (replicates yq-nav component with home-state="2000") ========== -->
 <header class="header">
   <div class="header-bar">
-    <div class="header-menu" onclick="openDrawer()" title="Menu">
+    <!-- Hamburger menu button (left) -->
+    <div class="header-menu" id="headerMenuBtn" title="Menu" onclick="openDrawer()">
       <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6.999988H3z"/></svg>
     </div>
+    <!-- Logo (centered) -->
     <div class="header-logo">
       <span class="orange">17</span><span class="white">TRACK</span>
     </div>
@@ -469,11 +481,11 @@ ul,ol{list-style:none}
 
 </main>
 
-<!-- ========== SIDE MENU / DRAWER ========== -->
-<div class="side-drawer-overlay" id="drawerOverlay" onclick="closeDrawer()">
+<!-- ========== SIDE MENU / DRAWER (separate from overlay) ========== -->
+<div class="side-drawer-overlay" id="drawerOverlay">
 </div>
 <div class="side-drawer" id="sideDrawer">
-    <div class="side-drawer-close" onclick="closeDrawer()">
+    <div class="side-drawer-close" id="drawerCloseBtn">
       <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
     </div>
     <div class="side-drawer-header">
@@ -526,7 +538,6 @@ ul,ol{list-style:none}
       <p>© 2011-2026 17TRACK. All rights reserved.</p>
       <p>Free package tracking for <a href="https://carrierlist.17track.net" target="_blank" rel="noopener">1000+ carriers</a> worldwide.</p>
     </div>
-  </div>
 </div>
 
 <!-- ========== MODALS ========== -->
@@ -554,7 +565,7 @@ ul,ol{list-style:none}
   <div class="modal-box">
     <h3>Feedback</h3>
     <p>We'd love to hear from you! Help us improve 17TRACK by sharing your suggestions and experiences.</p>
-    <button class="modal-close-btn" onclick="closeModal('feedback')'>Close</button>
+    <button class="modal-close-btn" onclick="closeModal('feedback')">Close</button>
   </div>
 </div>
 
@@ -575,11 +586,16 @@ function closeDrawer() {
 document.getElementById('drawerOverlay').addEventListener('click', function(e) {
   if (e.target === this) closeDrawer();
 });
-// Close drawer on Escape
+// Close drawer on Escape key
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') {
     closeDrawer();
   }
+});
+// Close drawer on close button click
+document.getElementById('drawerCloseBtn').addEventListener('click', function(e) {
+  e.stopPropagation();
+  closeDrawer();
 });
 
 // === MODAL LOGIC ===
@@ -636,7 +652,7 @@ document.getElementById('trackInput').addEventListener('keydown', (e) => {
   }
 });
 
-// === FONT-SCALING (replicates original behavior) ===
+// === FONT-SCALing (replicates original behavior) ===
 (function() {
   var vw = document.documentElement.clientWidth;
   var fs = Math.max(12, Math.min(20, vw / 20));
