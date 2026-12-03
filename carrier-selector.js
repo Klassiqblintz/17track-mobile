@@ -264,12 +264,12 @@
     // 2. Create dropdown panel
     DROPDOWN = document.createElement('div');
     DROPDOWN.id = 'cs-dd';
-    DROPDOWN.style.cssText = 'display:none;position:fixed;inset:auto auto 0 0;max-height:35vh;width:100%;z-index:10000;pointer-events:none;';
+    DROPDOWN.style.cssText = 'display:none;position:absolute;top:calc(100% + 6px);left:0;width:100%;max-height:350px;z-index:10000;pointer-events:auto;';
 
     // Inner container (scrollable area)
     var inner = document.createElement('div');
     inner.id = 'cs-dd-inner';
-    inner.style.cssText = 'background:#fff;border-radius:12px 12px 0 0;box-shadow:0 -2px 20px rgba(0,0,0,.12);max-height:350px;display:flex;flex-direction:column;overflow:hidden;margin-bottom:8vh;';
+    inner.style.cssText = 'background:#fff;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.12);max-height:350px;display:flex;flex-direction:column;overflow:hidden;';
 
     // 3. Search header
     var sh = document.createElement('div');
@@ -398,6 +398,26 @@
 
     VIRTUAL_SCROLL_TOP = 0;
     renderAll();
+
+    // ── Positioning: above or below based on available space ──
+    requestAnimationFrame(function () {
+      if (!DROPDOWN || !WRAPPER) return;
+      var rect = WRAPPER.getBoundingClientRect();
+      var bottomSpace = window.innerHeight - rect.bottom;
+      // Need header (~60px) + min list space (~200px)
+      var needed = 280;
+      if (bottomSpace < needed && rect.top > 280) {
+        // Not enough space below — flip above the button
+        DROPDOWN.style.top = 'auto';
+        DROPDOWN.style.bottom = 'calc(100% + 6px)';
+        DROPDOWN.classList.add('cs-above');
+      } else {
+        // Enough space below — keep normal
+        DROPDOWN.style.top = 'calc(100% + 6px)';
+        DROPDOWN.style.bottom = '';
+        DROPDOWN.classList.remove('cs-above');
+      }
+    });
 
     // If a carrier is selected, scroll to it
     if (SELECTED_KEY && CARRIER_MAP[SELECTED_KEY]) {
