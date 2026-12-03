@@ -989,7 +989,7 @@ function renderTrackDetails(data) {
         <div class="progress-label ${completed ? 'completed' : ''}">${milestones[i].label}</div>
         <div class="progress-date">${milestones[i].date || ''}</div>
       </div>
-      ${!isLast ? `<div class="progress-line-seg ${lineBg}"></div>` : ''}
+      ${!isLast ? \`<div class="progress-line-seg ${lineBg}"></div>\` : ''}
     `;
   }
 
@@ -1005,7 +1005,7 @@ function renderTrackDetails(data) {
       <div class="timeline-content">
         <div class="timeline-event">${t.event}</div>
         <div class="timeline-time">${t.time}</div>
-        ${t.location ? `<div class="timeline-time">${t.location}</div>` : ''}
+        ${t.location ? \`<div class="timeline-time">${t.location}</div>\` : ''}
       </div>
     </div>
     `;
