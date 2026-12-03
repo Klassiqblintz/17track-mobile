@@ -966,6 +966,27 @@ function renderTrackDetails(data) {
     console.error('renderTrackDetails: #trackDetailsPage not found');
     return;
   }
+  // VISIBLE DIAGNOSTIC BAR
+  function showVerify(text) {
+    let v = document.getElementById('render-verify-bar');
+    if (!v) {
+      v = document.createElement('div');
+      v.id = 'render-verify-bar';
+      v.style.cssText = 'background:#ff0;color:#000;padding:8px;font-size:12px;position:fixed;top:110px;left:0;right:0;z-index:99998;text-align:center;font-weight:bold;';
+      document.body.appendChild(v);
+    }
+    v.textContent = text;
+  }
+
+  try {
+    if (!data) {
+      page.innerHTML = '<div style="background:#fee;padding:20px;color:#c00;font-size:18px;font-weight:bold">NO DATA PASSED</div>';
+      showVerify('STAGE 1 FAIL: No data');
+      return;
+    }
+    showVerify('STAGE 1 OK: Data received | trackingNo=' + (data.trackingNo || 'null'));
+  } catch(e) { showVerify('STAGE 0: ' + e.message); return; }
+
   const statusColor = getStatusColor(data.statusName);
 
   // Build progress tracker milestones
@@ -992,6 +1013,7 @@ function renderTrackDetails(data) {
       ${!isLast ? \`<div class="progress-line-seg ${lineBg}"></div>\` : ''}
     `;
   }
+  showVerify('STAGE 2 OK: ' + milestones.length + ' milestones, ' + completedCount + ' completed');
 
   // Build timeline items
   const timelineHtml = data.destinationTracks.map((t, i) => {
@@ -1010,6 +1032,7 @@ function renderTrackDetails(data) {
     </div>
     `;
   }).join('');
+  showVerify('STAGE 3 OK: ' + destTracks.length + ' events rendered');
 
   // Build shipment info tab
   const infoRows = [
@@ -1135,13 +1158,28 @@ function renderTrackDetails(data) {
     </div>
   `;
 
+  // STAGE 7: Apply to DOM
   page.innerHTML = html;
+  showVerify('STAGE 7 OK: innerHTML set | children=' + page.children.length + ' | html length=' + html.length);
+
+  // STAGE 8: Final DOM verification
+  const rect = page.getBoundingClientRect();
+  const cs = getComputedStyle(page);
+  console.log('RENDER FINAL: children=' + page.children.length + ' rect=' + Math.round(rect.top) + 'x' + Math.round(rect.height) + ' display=' + cs.display + ' vis=' + cs.visibility + ' op=' + cs.opacity);
+  showVerify('RENDER COMPLETE | ' + page.children.length + ' top-level children | ' + (data.statusName || 'status') + ' | events=' + (data.destinationTracks ? data.destinationTracks.length : 0));
+
   // Render Lucide icons after DOM is updated
   requestAnimationFrame(() => {
     if (typeof lucide !== 'undefined' && lucide.createIcons) {
       lucide.createIcons();
     }
   });
+  } catch(err) {
+    console.error('renderTrackDetails ERROR:', err);
+    page.innerHTML = '<div style="background:#fee;padding:20px;color:#c00;font-size:18px;font-weight:bold">ERROR: ' + err.message.replace(/</g,'&lt;') + '</div><div style="background:#ffc;padding:10px;font-size:13px">Stack: ' + err.stack.substring(0, 500).replace(/</g,'&lt;') + '</div>';
+    let v = document.getElementById('render-verify-bar');
+    if (v) v.textContent = 'FATAL: ' + err.message;
+  }
 }
 
 // === TAB SWITCHING ===
