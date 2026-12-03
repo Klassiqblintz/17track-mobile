@@ -1,14 +1,16 @@
 /* ========================================
-   CARRIER SELECTOR v2
-   Loads carriers.json → searchable dropdown → tracking integration
+   CARRIER SELECTOR v3
+   Loads carrier.all.js → searchable dropdown → tracking integration
+   Data source: https://res.17track.net/asset/carrier/info/carrier.all.js
+   Logo CDN:   https://res.17track.net/asset/carrier/logo/120x120/{key}.png
    ======================================== */
 (function () {
   'use strict';
 
   // ─── STATE ────────────────────────────────
-  var ALL = [];          // full carrier list
+  var ALL = [];          // full carrier list (from carrier.all.js)
   var FILTERED = [];     // current search results
-  var SELECTED_KEY = ''; // selected carrier key
+  var SELECTED_KEY = ''; // selected carrier key (string)
   var IS_OPEN = false;
 
   // ─── DOM REFS ─────────────────────────────
@@ -29,30 +31,22 @@
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
-  // ─── DOMAINS ──────────────────────────────
-  function normalizeDomain(url) {
-    if (!url) return '';
-    return url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '').replace(/\r|\n/g, '').trim().toLowerCase();
-  }
-
   // ─── SEARCH ───────────────────────────────
   function doSearch(q) {
     if (!q || q.length < 1) {
       FILTERED = ALL.slice();
       return;
     }
-    var term = q.toLowerCase().trim();
+    var term = q.toLowerCase();
     var out = [];
     for (var i = 0; i < ALL.length; i++) {
       var c = ALL[i];
       if (
-        (c.name || '').toLowerCase().indexOf(term) !== -1 ||
-        (c.name_en || '').toLowerCase().indexOf(term) !== -1 ||
-        (c.name_cn || '').toLowerCase().indexOf(term) !== -1 ||
-        (c.name_hk || '').toLowerCase().indexOf(term) !== -1 ||
-        (c.key || '').toLowerCase().indexOf(term) !== -1 ||
-        (c.domain || '').toLowerCase().indexOf(term) !== -1 ||
-        (c.url || '').toLowerCase().indexOf(term) !== -1
+        (c._name || '').toLowerCase().indexOf(term) !== -1 ||
+        (c._name_zh_cn || '').toLowerCase().indexOf(term) !== -1 ||
+        (c._name_zh_hk || '').toLowerCase().indexOf(term) !== -1 ||
+        String(c.key).toLowerCase().indexOf(term) !== -1 ||
+        (c._url || '').toLowerCase().indexOf(term) !== -1
       ) {
         out.push(c);
       }
@@ -63,17 +57,20 @@
   // ─── RENDER ───────────────────────────────
   function buildRow(c, sel) {
     var ini = '';
-    if (c.name && c.name.length > 0) ini = c.name.charAt(0).toUpperCase();
+    if (c._name && c._name.length > 0) ini = c._name.charAt(0).toUpperCase();
     var selCls = sel ? ' ci-sel' : '';
     var chk = sel
       ? '<svg class="ci-chk" viewBox="0 0 24 24" width="22" height="22" style="flex-shrink:0;fill:#0645A5;"><path d="M9 16.17 4.83 12l-1.41 1.41L9 19 21 6.99 19.59 5.58 9 16.17z"/></svg>'
       : '<svg class="ci-chk" viewBox="0 0 24 24" width="22" height="22" style="flex-shrink:0;fill:transparent;opacity:0;"><path d="M9 16.17 4.83 12l-1.41 1.41L9 19 21 6.99 19.59 5.58 9 16.17z"/></svg>';
-    return '<div class="ci' + selCls + '" data-key="' + esc(c.key) + '" data-idx="' + (ALL.indexOf(c)) + '" style="height:' + ITEM_H + 'px;display:flex;align-items:center;padding:0 14px;gap:12px;cursor:pointer;box-sizing:border-box;user-select:none;-webkit-user-select:none;">'
+    // Logo from official CDN: https://res.17track.net/asset/carrier/logo/120x120/{key}.png
+    // Falls back to text initial (ci-fb) if HTTP 404 or load fails
+    var logoUrl = 'https://res.17track.net/asset/carrier/logo/120x120/' + String(c.key) + '.png';
+    return '<div class="ci' + selCls + '" data-key="' + esc(String(c.key)) + '" style="height:' + ITEM_H + 'px;display:flex;align-items:center;padding:0 14px;gap:12px;cursor:pointer;box-sizing:border-box;user-select:none;-webkit-user-select:none;">'
       + '<div class="ci-lg" style="width:36px;height:36px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:#f5f5f5;border-radius:6px;overflow:hidden;position:relative;flex-shrink:0;">'
-      + '<img class="ci-img" data-d="' + esc(c.domain) + '" data-st="p" alt="" style="width:36px;height:36px;object-fit:contain;position:absolute;top:0;left:0;opacity:0;transition:opacity .18s;" />'
+      + '<img class="ci-img" data-key="' + esc(String(c.key)) + '" data-st="p" alt="" src="about:blank" style="width:36px;height:36px;object-fit:contain;position:absolute;top:0;left:0;opacity:0;transition:opacity .18s;" />'
       + '<span class="ci-fb" style="font-size:16px;font-weight:700;color:#bbb;display:flex;align-items:center;justify-content:center;width:100%;height:100%;position:absolute;top:0;left:0;">' + esc(ini) + '</span>'
       + '</div>'
-      + '<span class="ci-nm" style="flex:1;font-size:14px;color:#222;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Roboto,-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.3;">' + esc(c.name) + '</span>'
+      + '<span class="ci-nm" style="flex:1;font-size:14px;color:#222;font-weight:400;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:Roboto,-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.3;">' + esc(c._name) + '</span>'
       + chk
       + '</div>';
   }
@@ -109,11 +106,11 @@
     // Build rows
     var h = '';
     for (var i = start; i < end; i++) {
-      h += buildRow(FILTERED[i], FILTERED[i].key === SELECTED_KEY);
+      h += buildRow(FILTERED[i], String(FILTERED[i].key) === SELECTED_KEY);
     }
     if (VLIST) VLIST.innerHTML = h;
 
-    // Lazy-load images for visible window
+    // Lazy-load logos for visible window only
     if (VLIST) lazyImg(VLIST.querySelectorAll('.ci-img'));
   }
 
@@ -122,8 +119,8 @@
       var img = imgs[i];
       var st = img.getAttribute('data-st');
       if (st === 'l' || st === 's' || st === 'e') continue;
-      var dom = img.getAttribute('data-d');
-      if (!dom) continue;
+      var key = img.getAttribute('data-key');
+      if (!key) continue;
       img.setAttribute('data-st', 'l');
       var o = new Image();
       o.onload = function () {
@@ -136,7 +133,7 @@
         this.style.opacity = '0';
         this.setAttribute('data-st', 'e');
       };
-      o.src = 'https://logoapi.sh/icon/' + dom + '.svg';
+      o.src = 'https://res.17track.net/asset/carrier/logo/120x120/' + key + '.png';
     }
   }
 
@@ -250,12 +247,9 @@
       if (IS_OPEN) closeDD(); else openDD();
     });
 
-    // Close on outside click or Escape
-    document.addEventListener('click,keydown', noop); // placeholder, actual below
-
     function onDoc(e) {
       if (e.type === 'keydown') {
-        if ((e.key === 'Escape') && IS_OPEN) closeDD();
+        if (e.key === 'Escape' && IS_OPEN) closeDD();
         return;
       }
       if (IS_OPEN && !DD.contains(e.target) && e.target !== BTN && !WRAPPER.contains(e.target)) {
@@ -275,13 +269,11 @@
     });
   }
 
-  function noop() {}
-
   // ── Button display ──
   function renderBtn(text, color) {
     if (!BTN) return;
     BTN.disabled = false;
-    var icon = '<svg class="cs-ic" viewBox="0 0 24 24" width="20" height="20" style="fill:' + (color || '#888') + ';flex-shrink:0;"><path d="M19 8H5c-1.1 0-2 .9-2 2v4h2v-3h14v3h2v-4c0-1.1-.9-2-2-2zM19 16H5c-1.1 0-2 .9-2 2v1h2v-1h14v1h2v-1c0-1.1-.9-2-2-2z"/><path d="M20 18.59V21h-1v-1H6v1H5v-5.41c0-.44.07-.87.2-1.28.43-1.28 1.57-2.07 2.95-2.1l.47-.01c.45 0 .88.1 1.28.28.2.09.39.22.58.35l.48.35.53-.36c.38-.25.82-.39 1.28-.44.46-.04.93.03 1.38.22.46.18.86.49 1.17.9.08.1.15.21.21.32l.36.68.5-.78c.35-.54.88-.93 1.49-1.12.57-.18 1.18-.2 1.76-.06.58.13 1.1.44 1.49.89.36.41.6.92.69 1.49.08.48.06.97-.04 1.44-.16.7-.56 1.32-1.13 1.77.08.36.13.74.13 1.12 0 .38-.05.76-.15 1.12-.22.85-.77 1.54-1.48 1.95.71.41 1.26 1.1 1.48 1.95.1.36.15.74.15 1.12v.41c0 .45-.07.88-.2 1.28-.43 1.28-1.57 2.07-2.95 2.1l-.47.01c-.45 0-.88-.1-1.28-.28-.2-.09-.39-.22-.58-.35l-.48-.35-.53.36c-.38.25-.82.39-1.28.44-.46.04-.93-.03-1.38-.22-.46-.18-.86-.49-1.17-.9-.08-.1-.15-.21-.21-.32l-.36-.68-.5.78c-.35.54-.88.93-1.49 1.12-.57.18-1.18.2-1.76.06-.58-.13-1.1-.44-1.49-.89-.36-.41-.6-.92-.69-1.49z"/></svg>';
+    var icon = '<svg class="cs-ic" viewBox="0 0 24 24" width="20" height="20" style="fill:' + (color || '#888') + ';flex-shrink:0;"><path d="M19 8H5c-1.1 0-2 .9-2 2v4h2v-3h14v3h2v-4c0-1.1-.9-2-2-2zM19 16H5c-1.1 0-2 .9-2 2v1h2v-1h14v1h2v-1c0-1.1-.9-2-2-2z"/><path d="M20 18.59V21h-1v-1H6v1H5v-5.41c0-.44.07-.87.2-1.28.43-1.28 1.57-2.07 2.95-2.1l.47-.01c.45 0 .88.1 1.28.28.2.09.39.22.58.35l.48.35.53-.36c.38-.25.82-.39 1.28-.44.46-.04.93.03 1.38.22.46.18.86.49 1.17.9.08.1.15.21.21.32l.36.68.5-.78c.35-.54.88-.93 1.49-1.12.57-.18 1.18-.2 1.76-.06.58.13 1.1.44 1.49.89.36.41.6.92.69 1.49.08.48.06.97-.04 1.44-.16.7-.56 1.32-1.13 1.77.08.36.13.74.13 1.12 0 .38-.05.76-.15 1.12-.22.85-.77 1.54-1.48 1.95.71.41 1.26 1.1 1.48 1.95.1.36.15.74.15 1.12v.41c0 .45-.07.88-.2 1.28-.43 1.28-1.57 2.07-2.95 2.1l-.47.01c-.45 0-.88-.1-1.28-.28-.2-.09-.39-.22-.58-.35l-.48-.35-.53.36c-.38.25-.82.39-1.28.44-.46.04-.93-.03-1.38-.22-.46-.18-.86-.49-1.17-.9-.08-.1-.15-.21-.21-.32l.36-.68-.5.78c-.35.54-.88.93-1.49 1.12-.57.18-1.18.2-1.76.06-.58-.13-1.1-.44-1.49-.89-.36-.41-.6-.92-.69-1.49z"/></svg>';
     var chevron = '<svg class="cs-ch" viewBox="0 0 24 24" width="16" height="16" style="fill:#aaa;flex-shrink:0;transition:transform .15s;"><path d="M7.41 8.58 12 13.17l4.59-4.59L17.69 13 12 18.59 6.31 13 7.41 8.58z"/></svg>';
     if (color === '#888') {
       BTN.innerHTML = icon + '<span class="cs-tx" style="flex:1;color:#888;font-size:14px;font-family:Roboto,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.2px;">' + esc(text) + '</span>' + chevron;
@@ -292,10 +284,10 @@
 
   // ── Pick carrier ──
   function pickCarrier(key) {
-    var c = ALL.find(function (x) { return x.key === key; });
+    var c = ALL.find(function (x) { return String(x.key) === key; });
     if (!c) return;
     SELECTED_KEY = key;
-    renderBtn(c.name, '#0645A5');
+    renderBtn(c._name, '#0645A5');
     closeDD();
   }
 
@@ -337,23 +329,39 @@
     if (DD) DD.style.display = 'none';
   }
 
-  // ── LOAD DATA ────────────────────────────
+  // ── LOAD DATA from carrier.all.js ─────────
   function load(callback) {
     var xhr = new XMLHttpRequest();
-    xhr.open('GET', 'carriers.json?' + Date.now(), true);
-    xhr.responseType = 'json';
+    xhr.open('GET', 'https://res.17track.net/asset/carrier/info/carrier.all.js?' + Date.now(), true);
+    xhr.responseType = 'text';
     xhr.onload = function () {
       if (xhr.status >= 200 && xhr.status < 500) {
-        ALL = xhr.response;
-        console.log('[CarrierSelector] Loaded ' + ALL.length + ' carriers');
-        if (callback) callback();
+        try {
+          var txt = xhr.responseText;
+          var ri = txt.indexOf('return [');
+          var depth = 0;
+          var end = ri;
+          for (var i = ri; i < txt.length; i++) {
+            if (txt[i] === '[') depth++;
+            if (txt[i] === ']') { depth--; if (depth === 0) { end = i; break; } }
+          }
+          var jsonStr = txt.substring(ri + 7, end + 1);
+          // Fix unescaped single quotes (e.g. "CEVA's" → "CEVA\u0027s")
+          jsonStr = jsonStr.replace(/'/g, '\u0027');
+          ALL = JSON.parse(jsonStr);
+          console.log('[CarrierSelector] Loaded ' + ALL.length + ' carriers from carrier.all.js');
+          if (callback) callback();
+        } catch (e) {
+          console.error('[CarrierSelector] Failed to parse carrier.all.js:', e.message);
+          if (callback) callback();
+        }
       } else {
-        console.error('[CarrierSelector] Failed to load carriers.json: HTTP ' + xhr.status);
+        console.error('[CarrierSelector] Failed to load carrier.all.js: HTTP ' + xhr.status);
         if (callback) callback();
       }
     };
     xhr.onerror = function () {
-      console.error('[CarrierSelector] Failed to load carriers.json');
+      console.error('[CarrierSelector] Failed to load carrier.all.js (network error)');
       if (callback) callback();
     };
     xhr.send(null);
@@ -376,10 +384,10 @@
   window._CarrierSelector = {
     getSelectedKey: function () { return SELECTED_KEY; },
     setSelected: function (key) {
-      if (ALL.find(function (x) { return x.key === key; })) {
+      if (ALL.find(function (x) { return String(x.key) === key; })) {
         SELECTED_KEY = key;
-        var c = ALL.find(function (x) { return x.key === key; });
-        if (c && BTN) renderBtn(c.name, '#0645A5');
+        var c = ALL.find(function (x) { return String(x.key) === key; });
+        if (c && BTN) renderBtn(c._name, '#0645A5');
       }
     },
     isOpen: function () { return IS_OPEN; },
@@ -387,7 +395,7 @@
     close: closeDD,
     search: doSearch,
     getCandidates: function () { return ALL; },
-    getSelected: function () { return ALL.find(function (x) { return x.key === SELECTED_KEY; }) || null; }
+    getSelected: function () { return ALL.find(function (x) { return String(x.key) === SELECTED_KEY; }) || null; }
   };
 
   // ── START ────────────────────────────────
