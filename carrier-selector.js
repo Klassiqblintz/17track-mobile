@@ -350,6 +350,12 @@
           jsonStr = jsonStr.replace(/'/g, '\u0027');
           ALL = JSON.parse(jsonStr);
           console.log('[CarrierSelector] Loaded ' + ALL.length + ' carriers from carrier.all.js');
+          // Re-run any pending search: the user may have typed before data arrived
+          if (IS_OPEN && SEARCH && SEARCH.value.trim().length >= 1) {
+            doSearch(SEARCH.value);
+            SCROLL_TOP = 0;
+            render();
+          }
           if (callback) callback();
         } catch (e) {
           console.error('[CarrierSelector] Failed to parse carrier.all.js:', e.message);
