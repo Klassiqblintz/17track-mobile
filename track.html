@@ -2,58 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0645A5">
 <meta name="msapplication-tap-highlight" content="no">
-<title>YT2623400706209603 | 17TRACK</title>
-<meta name="description" content="Track your package YT2623400706209603 with 17TRACK.">
+<title>17TRACK - Package Tracking</title>
 
+<!-- ===== CSS ===== -->
 <style>
-/* ========== FONT FACES ========== */
-@font-face {
-  font-family: Roboto;
-  font-style: normal;
-  font-weight: 400;
-  src: local('Roboto'), local('Roboto-Regular'),
-       url('https://res.17track.net/asset/fonts/roboto/roboto/CWB0XYA8bzo0kSThX0UTuA.woff2?v=a2647ffe16') format('woff2');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2212,U+2215;
-}
-@font-face {
-  font-family: Roboto;
-  font-style: normal;
-  font-weight: 500;
-  src: local('Roboto Medium'), local('Roboto-Medium'),
-       url('https://res.17track.net/asset/fonts/roboto/roboto/RxZJdnzeo3R5zSexge8UUVtXRa8TVwTICgirnJhmVJw.woff2?v=4b218fc7ca') format('woff2');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2212,U+2215;
-}
-@font-face {
-  font-family: Roboto;
-  font-style: normal;
-  font-weight: 700;
-  src: local('Roboto Bold'), local('Roboto-Bold'),
-       url('https://res.17track.net/asset/fonts/roboto/roboto/nFKV5d30JedDfSCvKwKfzRNvaEF8Oz1yTxZBbBfNjLk.woff2?v=267d27f1b5') format('woff2');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2212,U+2215;
-}
-
-/* ========== RESET & BASE ========== */
+/* --- Reset & Base --- */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{font-size:16px;-webkit-text-size-adjust:100%;font-family:Roboto,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif}
-body{
-  background:#fff;color:#171717;
-  min-height:100vh;max-width:100%;
-  overflow-x:hidden;
-  -webkit-font-smoothing:antialiased;
-  -moz-osx-font-smoothing:grayscale;
-}
+body{background:#fff;color:#171717;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 a{color:inherit;text-decoration:none}
-img{display:block;max-width:100%;height:auto}
 input,button{font-family:inherit;border:none;outline:none;-webkit-tap-highlight-color:transparent}
 ul,ol{list-style:none}
 
-/* ========== COLOUR VARIABLES ========== */
+/* --- CSS Variables --- */
 :root{
   --blue-primary:#0645A5;
-  --blue-secondary:#1456B8;
   --orange:#FF8A00;
   --green:#28B446;
   --green-bg:#EFF9F1;
@@ -66,1418 +32,593 @@ ul,ol{list-style:none}
   --black:#000000;
 }
 
-/* ========== HEADER BAR ========== */
-.tracking-header{
-  position:sticky;top:0;z-index:100;
-  background:var(--blue-primary);
-  height:76px;
-  box-shadow:0 2px 8px rgba(0,0,0,.15);
-}
-.header-inner{
-  display:flex;align-items:center;justify-content:space-between;
-  height:100%;padding:0 16px;
-  max-width:600px;margin:0 auto;
-}
-.header-back{
-  display:flex;align-items:center;justify-content:center;
-  width:44px;height:44px;
-  cursor:pointer;
-  -webkit-tap-highlight-color:transparent;
-  flex-shrink:0;
-}
-.header-back:active{opacity:.7}
-.header-back-icon{
-  width:28px;height:28px;
-  color:#fff;
-  pointer-events:none;
-}
-.header-logo{
-  font-size:28px;font-weight:800;
-  letter-spacing:1px;
-}
-.header-logo .orange{color:var(--orange)}
-.header-logo .white{color:#fff}
-.header-lang{
-  display:flex;align-items:center;gap:4px;
-  cursor:pointer;
-  color:#fff;
-  font-size:13px;
-  font-weight:500;
-  padding:8px;
-  -webkit-tap-highlight-color:transparent;
-  flex-shrink:0;
-}
-.header-lang svg{
-  width:18px;height:18px;
-  color:#fff;
-  pointer-events:none;
-}
+/* --- Header --- */
+.t-header{position:sticky;top:0;z-index:100;background:var(--blue-primary);height:76px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.t-header-inner{display:flex;align-items:center;justify-content:space-between;height:100%;padding:0 16px;max-width:600px;margin:0 auto}
+.t-header-back{display:flex;align-items:center;justify-content:center;width:44px;height:44px;cursor:pointer}
+.t-header-back:active{opacity:.7}
+.t-header-back svg{width:28px;height:28px;color:#fff}
+.t-header-logo{font-size:26px;font-weight:800;letter-spacing:1px;color:#fff}
+.t-header-logo .t-orange{color:var(--orange)}
+.t-header-lang{display:flex;align-items:center;gap:3px;cursor:pointer;color:#fff;font-size:13px;font-weight:500;padding:8px}
+.t-header-lang svg{width:18px;height:18px;color:#fff}
 
-/* ========== TRACK DETAILS PAGE ========== */
-.track-details-page{
-  background:#fff;
-  min-height:100vh;
-  padding-bottom:60px;
-  padding-top:76px;
-  max-width:600px;
-  margin:0 auto;
-}
+/* --- Main Content Area --- */
+.t-page{background:#fff;min-height:100vh;padding-top:76px;padding-bottom:68px;max-width:600px;margin:0 auto}
 
-/* ========== 1. SHIPMENT SUMMARY CARD ========== */
-.shipment-summary{
-  background:#fff;
-  padding:16px;
-  border-bottom:1px solid var(--border);
-}
-.summary-row{
-  display:flex;align-items:flex-start;
-}
-.summary-status-icon{
-  width:36px;height:36px;
-  background:var(--green);
-  border-radius:6px;
-  display:flex;align-items:center;justify-content:center;
-  flex-shrink:0;
-  margin-right:12px;
-}
-.summary-status-icon svg{
-  width:20px;height:20px;fill:#fff;
-}
-.summary-info{flex:1;min-width:0}
-.summary-tracking-no{
-  font-size:20px;font-weight:700;color:var(--text-primary);
-  margin-bottom:4px;
-  word-break:break-all;
-  display:flex;align-items:center;gap:6px;
-}
-.copy-btn{
-  display:flex;align-items:center;
-  cursor:pointer;
-  opacity:.5;
-  transition:opacity .15s;
-  flex-shrink:0;
-  padding:4px;
-}
-.copy-btn:active{opacity:1}
-.copy-btn svg{
-  width:16px;height:16px;color:#333;
-  pointer-events:none;
-}
-.summary-status-text{
-  font-size:14px;color:var(--green);font-weight:500;
-}
-.summary-edit-icon{
-  width:40px;height:40px;
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;
-  flex-shrink:0;
-  opacity:.5;
-  transition:opacity .15s;
-}
-.summary-edit-icon:active{opacity:1}
-.summary-edit-icon svg{
-  width:22px;height:22px;fill:#333;
-}
+/* --- Shipment Summary --- */
+.t-summary{padding:16px;border-bottom:1px solid var(--border)}
+.t-summary-row{display:flex;align-items:flex-start;gap:12px}
+.t-status-badge{width:36px;height:36px;background:var(--green);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.t-status-badge svg{width:18px;height:18px;fill:#fff}
+.t-summary-main{flex:1;min-width:0}
+.t-tracking-no{font-size:18px;font-weight:700;color:var(--text-primary);word-break:break-all;line-height:1.3}
+.t-status-text{font-size:13px;color:var(--green);font-weight:500;margin-top:2px}
+.t-copy-btn{display:flex;align-items:center;padding:4px;cursor:pointer;opacity:.5;flex-shrink:0;transition:opacity .15s}
+.t-copy-btn:active{opacity:1}
+.t-copy-btn svg{width:16px;height:16px;color:#333}
+.t-edit-btn{display:flex;align-items:center;justify-content:center;width:40px;height:40px;cursor:pointer;opacity:.5;flex-shrink:0;transition:opacity .15s}
+.t-edit-btn:active{opacity:1}
+.t-edit-btn svg{width:22px;height:22px;fill:#333}
 
-/* ========== 2. SHIPMENT PROGRESS TRACKER ========== */
-.shipment-progress{
-  padding:16px 0;
-  border-bottom:1px solid var(--border);
-}
-.progress-track{
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start;
-  position:relative;
-  padding:0 8px;
-}
-.progress-milestone{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  flex:1;
-  position:relative;
-}
-.progress-dot{
-  width:28px;height:28px;
-  border-radius:50%;
-  display:flex;align-items:center;justify-content:center;
-  flex-shrink:0;
-  margin-bottom:8px;
-  position:relative;
-  z-index:1;
-  background:#fff;
-  border:2px solid var(--timeline-grey);
-}
-.progress-dot.completed{
-  background:var(--green);
-  border-color:var(--green);
-}
-.progress-dot.completed svg{
-  width:16px;height:16px;
-  color:#fff;
-  pointer-events:none;
-}
-.progress-label{
-  font-size:12px;
-  font-weight:600;
-  color:var(--text-secondary);
-  text-align:center;
-  margin-bottom:4px;
-  line-height:1.3;
-}
-.progress-label.completed{
-  color:var(--text-primary);
-}
-.progress-date{
-  font-size:11px;
-  color:var(--text-muted);
-  text-align:center;
-  line-height:1.3;
-}
-.progress-line{
-  position:absolute;
-  top:14px;
-  left:calc(8px + (100% - 16px) / 3);
-  right:calc(8px + (100% - 16px) / 3);
-  height:2px;
-  background:var(--timeline-grey);
-  z-index:0;
-}
-.progress-line-segments{
-  display:flex;
-  width:100%;
-  justify-content:space-between;
-  padding:0 calc(8px + 14px);
-  position:absolute;
-  top:14px;
-  left:0;
-  right:0;
-}
-.progress-line-seg{
-  height:2px;
-  flex:1;
-  background:var(--timeline-grey);
-  margin-top:1px;
-}
-.progress-line-seg.completed{
-  background:var(--green);
-}
+/* --- Progress Tracker --- */
+.t-progress{padding:16px 0;border-bottom:1px solid var(--border)}
+.t-progress-track{display:flex;justify-content:space-between;align-items:flex-start;position:relative;padding:0 4px}
+.t-milestone{display:flex;flex-direction:column;align-items:center;flex:1;position:relative}
+.t-milestone-dot{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-bottom:8px;position:relative;z-index:1;background:#fff;border:2px solid var(--timeline-grey)}
+.t-milestone-dot.done{background:var(--green);border-color:var(--green)}
+.t-milestone-dot.done svg{width:14px;height:14px;color:#fff}
+.t-milestone-label{font-size:12px;font-weight:600;color:var(--text-secondary);text-align:center;margin-bottom:4px;line-height:1.3}
+.t-milestone-label.done{color:var(--text-primary)}
+.t-milestone-date{font-size:11px;color:var(--text-muted);text-align:center;line-height:1.3}
+.t-progress-line{position:absolute;top:14px;left:calc(4px + 14px);right:calc(4px + 14px);height:2px;background:var(--timeline-grey);z-index:0}
+.t-progress-segment{height:2px;background:var(--timeline-grey)}
+.t-progress-segment.done{background:var(--green)}
 
-/* ========== 3. SHIPMENT ROUTE (FROM → TO) ========== */
-.shipment-route{
-  padding:16px;
-  border-bottom:1px solid var(--border);
-}
-.route-grid{
-  display:flex;
-  align-items:center;
-  gap:8px;
-}
-.route-card{
-  flex:1;
-  background:#fff;
-  border:1px solid var(--border);
-  border-radius:8px;
-  padding:12px;
-  min-width:0;
-}
-.route-card-label{
-  font-size:11px;
-  color:var(--text-muted);
-  font-weight:600;
-  text-transform:uppercase;
-  letter-spacing:.5px;
-  margin-bottom:6px;
-}
-.route-card-country{
-  font-size:16px;
-  font-weight:600;
-  color:var(--text-primary);
-  margin-bottom:3px;
-  word-break:break-all;
-}
-.route-card-carrier{
-  font-size:13px;
-  color:var(--blue-primary);
-  font-weight:500;
-}
-.route-center{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:2px;
-  flex-shrink:0;
-  padding:4px 0;
-}
-.route-chevron{
-  color:var(--text-muted);
-  width:16px;height:16px;
-  flex-shrink:0;
-}
-.route-truck-icon{
-  width:24px;height:24px;
-  color:var(--text-muted);
-  flex-shrink:0;
-}
+/* --- Route Cards --- */
+.t-route{padding:16px;border-bottom:1px solid var(--border)}
+.t-route-grid{display:flex;align-items:center;gap:6px}
+.t-route-card{flex:1;background:#fff;border:1px solid var(--border);border-radius:8px;padding:12px;min-width:0}
+.t-route-label{font-size:11px;color:var(--text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.t-route-country{font-size:16px;font-weight:600;color:var(--text-primary);margin-bottom:3px;word-break:break-all}
+.t-route-carrier{font-size:13px;color:var(--blue-primary);font-weight:500}
+.t-route-center{display:flex;flex-direction:column;align-items:center;gap:2px;flex-shrink:0;padding:4px 0}
+.t-route-chevron{color:var(--text-muted);width:16px;height:16px;flex-shrink:0}
+.t-route-truck{width:22px;height:22px;color:var(--text-muted);flex-shrink:0}
 
-/* ========== 4. TRACKING TABS ========== */
-.tracking-tabs{
-  display:flex;
-  border-bottom:1px solid var(--border);
-  background:#fff;
-  position:sticky;
-  top:76px;
-  z-index:50;
-}
-.tracking-tab{
-  flex:1;
-  text-align:center;
-  padding:14px 0;
-  font-size:15px;
-  font-weight:500;
-  color:var(--text-secondary);
-  cursor:pointer;
-  position:relative;
-  transition:color .15s;
-  -webkit-tap-highlight-color:transparent;
-}
-.tracking-tab.active{
-  color:var(--blue-primary);
-  font-weight:600;
-}
-.tracking-tab.active::after{
-  content:'';
-  position:absolute;
-  bottom:0;left:20%;right:20%;
-  height:2px;
-  background:var(--blue-primary);
-  border-radius:1px;
-}
-.tab-content{
-  display:none;
-}
-.tab-content.active{
-  display:block;
-}
+/* --- Tabs --- */
+.t-tabs{display:flex;border-bottom:1px solid var(--border);background:#fff;position:sticky;top:76px;z-index:50}
+.t-tab{flex:1;text-align:center;padding:13px 0;font-size:14px;font-weight:500;color:var(--text-secondary);cursor:pointer;position:relative;-webkit-tap-highlight-color:transparent}
+.t-tab.active{color:var(--blue-primary);font-weight:600}
+.t-tab.active::after{content:'';position:absolute;bottom:0;left:20%;right:20%;height:2px;background:var(--blue-primary);border-radius:1px}
+.t-panel{display:none}
+.t-panel.active{display:block}
 
-/* ========== 5. TRACKING TIMELINE ========== */
-.timeline-sync{
-  padding:12px 16px 8px;
-  font-size:12px;
-  color:var(--text-muted);
-  line-height:1.5;
-}
-.timeline-section{
-  padding:0 16px;
-}
-.timeline-item{
-  display:flex;
-  padding:0 0 18px 20px;
-  position:relative;
-  min-height:48px;
-  display:none;
-}
-.timeline-item:first-child{
-  display:flex;
-}
-.timeline-item:last-child{
-  padding-bottom:24px;
-}
-.timeline-item.latest{
-  background:var(--green-bg);
-  border-radius:8px;
-  padding:12px 12px 14px 28px;
-  margin-bottom:4px;
-}
-.timeline-item.latest .timeline-dot{
-  background:var(--green);
-  border-color:var(--green);
-}
-.timeline-item.latest .timeline-dot svg{
-  width:12px;height:12px;
-  color:#fff;
-  pointer-events:none;
-}
-.timeline-item.latest .timeline-event{
-  font-weight:600;
-  color:var(--text-primary);
-}
-.timeline-item.latest .timeline-event strong{
-  font-weight:600;
-  color:var(--text-primary);
-}
-.timeline-item:not(.latest) .timeline-dot{
-  width:11px;height:11px;
-  background:var(--white);
-  border:1.5px solid var(--timeline-grey);
-  border-radius:50%;
-  position:absolute;
-  left:2.5px;
-  top:50%;
-  transform:translateY(-50%);
-  z-index:1;
-  flex-shrink:0;
-}
-/* Vertical line */
-.timeline-item::after{
-  content:'';
-  position:absolute;
-  left:7.25px;
-  top:0;
-  bottom:0;
-  width:1.5px;
-  background:var(--timeline-grey);
-  z-index:0;
-}
-.timeline-item:last-child::after{
-  display:none;
-}
-.timeline-dot{
-  width:11px;height:11px;
-  background:var(--green);
-  border:1.5px solid var(--green);
-  border-radius:50%;
-  position:relative;
-  flex-shrink:0;
-  margin-right:10px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  z-index:1;
-}
-.timeline-dot svg{
-  width:12px;height:12px;
-  color:#fff;
-  pointer-events:none;
-}
-.timeline-content{flex:1}
-.timeline-event{
-  font-size:14px;
-  color:var(--text-primary);
-  line-height:1.5;
-  margin-bottom:4px;
-  font-weight:500;
-}
-.timeline-time{
-  font-size:12px;
-  color:var(--text-muted);
-  line-height:1.4;
-}
+/* --- Timeline --- */
+.t-timeline-sync{padding:12px 16px 6px;font-size:12px;color:var(--text-muted)}
+.t-timeline-section{padding:0 16px}
+.t-event{display:flex;padding:0 0 16px 18px;position:relative;min-height:48px}
+.t-event:last-child{padding-bottom:20px}
+.t-event-latest{background:var(--green-bg);border-radius:8px;padding:10px 10px 12px 26px;margin-bottom:2px}
+.t-event-dot{width:11px;height:11px;background:var(--green);border:1.5px solid var(--green);border-radius:50%;position:relative;flex-shrink:0;margin-right:10px;display:flex;align-items:center;justify-content:center;z-index:1}
+.t-event-dot svg{width:12px;height:12px;color:#fff}
+.t-event-latest .t-event-dot{background:var(--green);border-color:var(--green)}
+.t-event-latest .t-event-desc{font-weight:600;color:var(--text-primary)}
+.t-event-line{position:absolute;left:5.75px;top:0;bottom:0;width:1.5px;background:var(--timeline-grey);z-index:0}
+.t-event:last-child .t-event-line{display:none}
+.t-event-latest .t-event-line{background:var(--green)}
+.t-event-content{flex:1}
+.t-event-desc{font-size:13px;color:var(--text-primary);line-height:1.5;margin-bottom:3px;word-break:break-word}
+.t-event-time{font-size:12px;color:var(--text-muted);line-height:1.4}
+.t-expand-wrap{padding:8px 0 16px;text-align:center}
+.t-expand-btn{font-size:13px;color:var(--text-muted);cursor:pointer;display:inline-flex;align-items:center;gap:4px;padding:6px 20px;border-radius:20px;border:1px solid var(--border);background:var(--white);transition:all .15s}
+.t-expand-btn:active{background:#f0f0f0}
+.t-expand-btn svg{width:14px;height:14px;fill:var(--text-muted);transition:transform .25s}
+.t-expand-btn.expanded svg{transform:rotate(180deg)}
 
-/* EXPAND BUTTON */
-.expand-btn-wrap{
-  padding:8px 0 20px;
-  text-align:center;
-}
-.expand-btn{
-  font-size:13px;
-  color:var(--text-muted);
-  cursor:pointer;
-  display:inline-flex;
-  align-items:center;
-  gap:4px;
-  padding:6px 20px;
-  border-radius:20px;
-  border:1px solid var(--border);
-  background:var(--white);
-  transition:all .15s;
-}
-.expand-btn:active{
-  background:#f0f0f0;
-}
-.expand-btn svg{
-  width:14px;height:14px;
-  fill:var(--text-muted);
-  transition:transform .25s;
-}
-.expand-btn.expanded svg{
-  transform:rotate(180deg);
-}
+/* --- Shipment Info Tab --- */
+.t-info-table{padding:16px}
+.t-info-row{display:flex;padding:10px 0;border-bottom:1px solid var(--border)}
+.t-info-row:last-child{border-bottom:none}
+.t-info-label{width:110px;flex-shrink:0;font-size:13px;color:var(--text-muted);font-weight:500}
+.t-info-value{flex:1;font-size:13px;color:var(--text-primary);word-break:break-all}
 
-/* ========== 6. SHIPMENT INFO TAB ========== */
-.shipment-info-table{
-  padding:16px;
-}
-.info-row{
-  display:flex;
-  padding:10px 0;
-  border-bottom:1px solid var(--border);
-}
-.info-row:last-child{border-bottom:none}
-.info-label{
-  width:110px;
-  flex-shrink:0;
-  font-size:13px;
-  color:var(--text-muted);
-  font-weight:500;
-}
-.info-value{
-  flex:1;
-  font-size:13px;
-  color:var(--text-primary);
-  word-break:break-all;
-}
+/* --- Carrier Info Tab --- */
+.t-carrier-content{padding:16px}
+.t-carrier-item{padding:12px 0;border-bottom:1px solid var(--border)}
+.t-carrier-item:last-child{border-bottom:none}
+.t-carrier-label{font-size:12px;color:var(--text-muted);font-weight:500;margin-bottom:4px}
+.t-carrier-value{font-size:14px;color:var(--text-primary)}
+.t-carrier-value a{color:var(--blue-primary);text-decoration:underline}
 
-/* ========== 7. CARRIER INFO TAB ========== */
-.carrier-info-content{
-  padding:16px;
-}
-.carrier-info-item{
-  padding:12px 0;
-  border-bottom:1px solid var(--border);
-}
-.carrier-info-item:last-child{border-bottom:none}
-.carrier-info-label{
-  font-size:12px;
-  color:var(--text-muted);
-  font-weight:500;
-  margin-bottom:4px;
-}
-.carrier-info-value{
-  font-size:14px;
-  color:var(--text-primary);
-}
-.carrier-info-value a{
-  color:var(--blue-primary);
-  text-decoration:underline;
-}
+/* --- Scroll to Top --- */
+.t-scroll-top{position:fixed;bottom:70px;right:16px;width:44px;height:44px;background:#fff;border-radius:50%;box-shadow:0 2px 10px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:90;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.t-scroll-top.show{opacity:1;visibility:visible}
+.t-scroll-top:active{opacity:.7}
+.t-scroll-top svg{width:22px;height:22px;color:#333}
 
-/* ========== 8. SCROLL TO TOP BUTTON ========== */
-.scroll-to-top-btn{
-  position:fixed;
-  bottom:70px;
-  right:16px;
-  width:48px;height:48px;
-  background:#fff;
-  border-radius:50%;
-  box-shadow:0 2px 10px rgba(0,0,0,.2);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-  z-index:90;
-  opacity:0;
-  visibility:hidden;
-  transition:opacity .3s,visibility .3s;
-}
-.scroll-to-top-btn.visible{
-  opacity:1;
-  visibility:visible;
-}
-.scroll-to-top-btn:active{
-  opacity:.7;
-}
-.scroll-to-top-btn svg{
-  width:24px;height:24px;
-  color:#333;
-  pointer-events:none;
-}
+/* --- Footer --- */
+.t-footer{position:fixed;bottom:0;left:0;width:100%;background:var(--black);z-index:99}
+.t-footer-bar{display:flex;justify-content:space-around;align-items:center;padding:10px 0}
+.t-footer-icon{width:24px;height:24px;color:#fff;opacity:.85;flex-shrink:0;cursor:pointer;transition:opacity .15s}
+.t-footer-icon:active{opacity:.5}
 
-/* ========== 9. FIXED FOOTER ========== */
-.track-footer{
-  position:fixed;
-  bottom:0;
-  left:0;
-  width:100%;
-  background:var(--black);
-  z-index:99;
-  box-sizing:border-box;
-}
-.footer-toolbar{
-  display:flex;
-  justify-content:space-around;
-  align-items:center;
-  padding:10px 0;
-}
-.footer-icon{
-  width:26px;height:26px;
-  color:#fff;
-  opacity:0.85;
-  flex-shrink:0;
-  cursor:pointer;
-  transition:opacity .15s;
-}
-.footer-icon:active{
-  opacity:0.5;
-}
+/* --- Drawer --- */
+.t-drawer-overlay{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.45);display:none}
+.t-drawer-overlay.show{display:block}
+.t-drawer{position:fixed;top:0;left:0;bottom:0;z-index:10002;width:280px;max-width:80vw;background:#fff;transform:translateX(-100%);transition:transform .25s ease;display:flex;flex-direction:column;box-shadow:4px 0 20px rgba(0,0,0,.15)}
+.t-drawer.open{transform:translateX(0)}
+.t-drawer-header{background:var(--blue-primary);color:#fff;padding:24px 16px;min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.t-drawer-header h3{font-size:18px;font-weight:700;margin-bottom:4px}
+.t-drawer-header p{font-size:12px;opacity:.75;margin:0}
+.t-drawer-close{position:absolute;top:12px;right:12px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:50%;background:rgba(255,255,255,.15)}
+.t-drawer-close svg{width:20px;height:20px;fill:#fff}
+.t-drawer-nav{flex:1;overflow-y:auto;padding:8px 0;-webkit-overflow-scrolling:touch}
+.t-drawer-nav a{display:flex;align-items:center;padding:12px 20px;font-size:14px;font-weight:500;color:#333;text-decoration:none;border-bottom:1px solid #f0f0f0}
+.t-drawer-nav a svg{width:18px;height:18px;margin-right:12px;fill:currentColor;flex-shrink:0}
+.t-drawer-footer{padding:16px;border-top:1px solid #eee;font-size:11px;color:#999;text-align:center;line-height:1.6}
+.t-drawer-footer a{color:var(--blue-primary);text-decoration:none}
 
-/* ========== SIDE DRAWER ========== */
-.side-drawer-overlay{
-  position:fixed;inset:0;z-index:10000;
-  background:rgba(0,0,0,.45);
-  display:none;
-  animation:fadeIn .2s ease;
-}
-.side-drawer-overlay.show{display:block}
-.side-drawer{
-  position:fixed;top:0;left:0;bottom:0;z-index:10002;
-  width:280px;max-width:80vw;
-  background:#fff;
-  transform:translateX(-100%);
-  transition:transform .25s ease;
-  display:flex;flex-direction:column;
-  box-shadow:4px 0 20px rgba(0,0,0,.15);
-}
-.side-drawer.open{transform:translateX(0)}
-.side-drawer-header{
-  background:var(--blue-primary);color:#fff;
-  padding:24px 16px;
-  min-height:120px;
-  display:flex;flex-direction:column;
-  justify-content:flex-end;
-  position:relative;
-}
-.side-drawer-header h3{
-  font-size:18px;font-weight:700;margin-bottom:4px;
-}
-.side-drawer-header p{
-  font-size:12px;opacity:.75;margin:0;
-}
-.side-drawer-close{
-  position:absolute;top:12px;right:12px;
-  width:36px;height:36px;
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;border-radius:50%;
-  background:rgba(255,255,255,.15);
-  transition:background .15s;
-}
-.side-drawer-close:hover{background:rgba(255,255,255,.3)}
-.side-drawer-close svg{width:20px;height:20px;fill:#fff;pointer-events:none}
-.side-drawer-nav{
-  flex:1;overflow-y:auto;padding:8px 0;
-  -webkit-overflow-scrolling:touch;
-}
-.side-drawer-nav a{
-  display:flex;align-items:center;
-  padding:12px 20px;
-  font-size:14px;font-weight:500;
-  color:#333;text-decoration:none;
-  border-bottom:1px solid #f0f0f0;
-  transition:background .15s,color .15s;
-}
-.side-drawer-nav a:hover{
-  background:#f0f4ff;color:var(--blue-primary);
-}
-.side-drawer-nav a svg{
-  width:18px;height:18px;margin-right:12px;
-  fill:currentColor;flex-shrink:0;
-}
-.side-drawer-footer{
-  padding:16px;
-  border-top:1px solid #eee;
-  font-size:11px;color:#999;
-  text-align:center;
-  line-height:1.6;
-}
-.side-drawer-footer a{
-  color:var(--blue-primary);text-decoration:none;
-}
-.side-drawer-footer a:hover{text-decoration:underline}
-
-/* ========== MODAL / DIALOG ========== */
-.modal-overlay{
-  position:fixed;inset:0;
-  background:rgba(0,0,0,.45);
-  z-index:9999;
-  display:none;
-  align-items:center;
-  justify-content:center;
-  animation:fadeIn .2s ease;
-  padding:20px;
-}
-.modal-overlay.show{display:flex}
-.modal-box{
-  background:#fff;
-  border-radius:12px;
-  padding:24px 20px 18px;
-  max-width:320px;width:100%;
-  box-shadow:0 8px 30px rgba(0,0,0,.25);
-  animation:slideUp .25s ease;
-}
-.modal-box h3{
-  font-size:18px;font-weight:700;
-  margin-bottom:10px;color:#333;
-}
-.modal-box p{
-  font-size:14px;color:#555;line-height:1.65;margin-bottom:16px;
-}
-.modal-close-btn{
-  width:100%;height:44px;
-  background:var(--blue-primary);color:#fff;
-  border:none;border-radius:8px;
-  font-size:15px;font-weight:600;
-  cursor:pointer;
-  transition:background .2s;
-}
-.modal-close-btn:hover{background:var(--blue-secondary)}
-.modal-close-btn:active{background:#002366}
+/* --- Modal --- */
+.t-modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:9999;display:none;align-items:center;justify-content:center;animation:fadeIn .2s ease;padding:20px}
+.t-modal.show{display:flex}
+.t-modal-box{background:#fff;border-radius:12px;padding:24px 20px 18px;max-width:320px;width:100%;box-shadow:0 8px 30px rgba(0,0,0,.25);animation:slideUp .25s ease}
+.t-modal-box h3{font-size:18px;font-weight:700;margin-bottom:10px;color:#333}
+.t-modal-box p{font-size:14px;color:#555;line-height:1.65;margin-bottom:16px}
+.t-modal-btn{width:100%;height:44px;background:var(--blue-primary);color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer}
+.t-modal-btn:active{background:#002366}
+.t-modal-input{width:100%;min-height:80px;padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;font-family:Roboto,sans-serif;resize:vertical;margin-bottom:12px}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
 
-/* ========== RESPONSIVE ========== */
-@media(min-width:540px){
-  .track-details-page{padding-left:16px;padding-right:16px}
-  .header-inner{padding-left:24px;padding-right:24px}
-}
+/* --- Responsive --- */
+@media(min-width:540px){.t-page{padding-left:16px;padding-right:16px}.t-header-inner{padding-left:24px;padding-right:24px}}
 </style>
+
 <!-- Lucide Icons CDN -->
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
-<!-- Render Lucide icons for static elements on page load -->
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    if (typeof lucide !== 'undefined' && lucide.createIcons) {
-      lucide.createIcons();
-    }
-  });
-</script>
+<script>document.addEventListener('DOMContentLoaded',function(){if(typeof lucide!=='undefined'&&lucide.createIcons){lucide.createIcons();}});</script>
 </head>
 <body>
 
-<!-- ========== 1. HEADER (76–84px, deep blue) ========== -->
-<header class="tracking-header">
-  <div class="header-inner">
-    <!-- Back button (left) -->
-    <div class="header-back" onclick="goBack()" title="Back">
-      <svg data-lucide="chevron-left" class="header-back-icon"></svg>
+<!-- === HEADER === -->
+<header class="t-header">
+  <div class="t-header-inner">
+    <div class="t-header-back" onclick="goBack()" title="Back">
+      <svg><path d="M20 11 13.95 5.89 12.52 7.4 17.19 12 12.52 16.6 13.95 18.1 20 13 20 11Z" fill="white"/></svg>
     </div>
-    <!-- Logo (centered) -->
-    <div class="header-logo">
-      <span class="orange">17</span><span class="white">TRACK</span>
-    </div>
-    <!-- Language selector (right) -->
-    <div class="header-lang" title="Language">
-      <svg data-lucide="globe" class="header-lang-icon" style="width:18px;height:18px;color:#fff;pointer-events:none"></svg>
+    <div class="t-header-logo"><span class="t-orange">17</span><span>TRACK</span></div>
+    <div class="t-header-lang" title="Language">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20zM2 12h20"/></svg>
       <span>EN</span>
-      <svg data-lucide="chevron-down" style="width:14px;height:14px;color:#fff;pointer-events:none" class="header-lang-icon"></svg>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
     </div>
   </div>
 </header>
 
-<!-- ========== 2. TRACK DETAILS CONTENT ========== -->
-<!-- STATIC DIAGNOSTIC BAR - proves HTML renders -->
-<div id="static-diag-bar" style="background:#f00;color:#fff;padding:12px;font-size:16px;font-weight:bold;position:relative;width:100%;height:45px;z-index:99999;display:flex;align-items:center;justify-content:center;text-align:center;">STATIC DIAGNOSTIC: HTML IS LOADING</div>
-<div id="track-details-debug"></div>
-<div class="track-details-page" id="trackDetailsPage">
-  <!-- Populated by JavaScript with mock data -->
+<!-- === MAIN CONTENT === -->
+<div class="t-page" id="tPage"></div>
+
+<!-- === SCROLL TO TOP === -->
+<div class="t-scroll-top" id="scrollTopBtn" onclick="scrollToTop()">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#333" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
 </div>
 
-<!-- ========== 8. SCROLL-TO-TOP BUTTON ========== -->
-<div class="scroll-to-top-btn" id="scrollToTopBtn" onclick="scrollToTop()">
-  <svg data-lucide="arrow-up" style="width:24px;height:24px;color:#333;pointer-events:none"></svg>
-</div>
-
-<!-- ========== 9. FIXED FOOTER ========== -->
-<div class="track-footer">
-  <div class="footer-toolbar">
-    <svg data-lucide="arrow-left" class="footer-icon"></svg>
-    <svg data-lucide="arrow-right" class="footer-icon"></svg>
-    <svg data-lucide="languages" class="footer-icon"></svg>
-    <svg data-lucide="file-text" class="footer-icon"></svg>
-    <svg data-lucide="more-vertical" class="footer-icon"></svg>
+<!-- === FOOTER === -->
+<footer class="t-footer">
+  <div class="t-footer-bar">
+    <svg class="t-footer-icon" onclick="goBack()"><path d="m9 18 6-6-6-6" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="t-footer-icon"><path d="m14 6-6 6 6 6" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <svg class="t-footer-icon" onclick="openDrawer()"><path d="M3 18h18M3 12h18M3 6h18" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+    <svg class="t-footer-icon"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6Zm-1 1v4h4M13 14h-2v4" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".85"/><path d="M8 12h2M8 16h2" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-opacity=".6"/></svg>
+    <svg class="t-footer-icon"><path d="M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm6 0a1 1 0 1 0 0-2 1 1 0 0 0 0 2ZM6 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z" fill="white"/></svg>
   </div>
-</div>
+</footer>
 
-<!-- ========== SIDE MENU DRAWER ========== -->
-<div class="side-drawer-overlay" id="drawerOverlay"></div>
-<div class="side-drawer" id="sideDrawer">
-    <div class="side-drawer-close" id="drawerCloseBtn">
-      <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-    </div>
-    <div class="side-drawer-header">
-      <h3>17TRACK</h3>
-      <p>All-in-one package tracking</p>
-    </div>
-    <nav class="side-drawer-nav">
-      <a href="https://www.17track.net" target="_blank" rel="noopener" data-lucide="home">
-        17TRACK
-      </a>
-      <a href="https://api.17track.net" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="18" height="18" style="margin-right:12px;fill:currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
-        Tracking API
-      </a>
-      <a href="https://app.17track.net" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="18" height="18" style="margin-right:12px;fill:currentColor"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3.99l-2-2.98zM17 18H7v-1.999988h10V18z"/></svg>
-        Apps
-      </a>
-      <a href="https://help.17track.net" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="18" height="18" style="margin-right:12px;fill:currentColor"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 14.5c-1.93 0-3.5 1.57-3.5 3.5S10.07 21.5 12 21.5s3.5-1.57 3.5-3.5S13.87 14.5 12 14.5z"/></svg>
-        Help
-      </a>
-      <a href="https://www.17track.net/about/index" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="18" height="18" style="margin-right:12px;fill:currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
-        About us
-      </a>
-      <a href="https://carrierlist.17track.net" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="18" height="18" style="margin-right:12px;fill:currentColor"><path d="M12 7V3H2v18h20V7H12z"/></svg>
-        Carriers
-      </a>
-      <a href="https://features.17track.net" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="18" height="18" style="margin-right:12px;fill:currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
-        Features
-      </a>
-      <a href="https://www.17track.net/helpcenter/licensing" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="18" height="18" style="margin-right:12px;fill:currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
-        Terms
-      </a>
-      <a href="https://www.17track.net/helpcenter/privacy" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="18" height="18" style="margin-right:12px;fill:currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
-        Privacy
-      </a>
-      <a href="https://about.17track.net/contactus" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" width="18" height="18" style="margin-right:12px;fill:currentColor"><path d="M20 4H4c-1.1 0-1.99.99-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5 8 5V8z"/></svg>
-        Contact us
-      </a>
-    </nav>
-    <div class="side-drawer-footer">
-      <p>&copy; 2011-2026 17TRACK. All rights reserved.</p>
-      <p>Free package tracking for <a href="https://carrierlist.17track.net" target="_blank" rel="noopener">1000+ carriers</a> worldwide.</p>
-    </div>
-</div>
+<!-- === SIDE DRAWER === -->
+<div class="t-drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<nav class="t-drawer" id="sideDrawer">
+  <div class="t-drawer-close" onclick="closeDrawer()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg></div>
+  <div class="t-drawer-header">
+    <h3>17TRACK</h3>
+    <p>All-in-one package tracking</p>
+  </div>
+  <div class="t-drawer-nav">
+    <a href="https://www.17track.net" target="_blank" rel="noopener">17TRACK</a>
+    <a href="https://api.17track.net" target="_blank" rel="noopener">Tracking API</a>
+    <a href="https://app.17track.net" target="_blank" rel="noopener">Apps</a>
+    <a href="https://help.17track.net" target="_blank" rel="noopener">Help</a>
+    <a href="https://www.17track.net/about/index" target="_blank" rel="noopener">About us</a>
+    <a href="https://carrierlist.17track.net" target="_blank" rel="noopener">Carriers</a>
+    <a href="https://features.17track.net" target="_blank" rel="noopener">Features</a>
+    <a href="https://www.17track.net/helpcenter/licensing" target="_blank" rel="noopener">Terms</a>
+    <a href="https://www.17track.net/helpcenter/privacy" target="_blank" rel="noopener">Privacy</a>
+    <a href="https://about.17track.net/contactus" target="_blank" rel="noopener">Contact us</a>
+  </div>
+  <div class="t-drawer-footer"><a href="https://www.17track.net/about/licensing" target="_blank" rel="noopener">Licensing</a><br>2011-2026 17TRACK. All rights reserved.</div>
+</nav>
 
-<!-- ========== SHARE MODAL ========== -->
-<div class="modal-overlay" id="modalShare">
-  <div class="modal-box">
+<!-- === SHARE MODAL === -->
+<div class="t-modal" id="modalShare">
+  <div class="t-modal-box">
     <h3>Share Tracking</h3>
     <p>Copy the link below to share your tracking result with others.</p>
-    <input type="text" id="shareLinkInput" readonly style="width:100%;padding:10px;border:1px solid #ddd;border-radius:6px;font-size:13px;color:#666;background:#f5f5f5;margin-bottom:12px;">
-    <button class="modal-close-btn" onclick="copyShareLink()">Copy Link</button>
+    <input class="t-modal-input" id="shareLink" readonly>
+    <button class="t-modal-btn" onclick="copyShareLink()">Copy Link</button>
   </div>
 </div>
 
-<!-- ========== MEMO/EDIT MODAL ========== -->
-<div class="modal-overlay" id="modalMemo">
-  <div class="modal-box" style="max-width:360px">
+<!-- === MEMO MODAL === -->
+<div class="t-modal" id="modalMemo">
+  <div class="t-modal-box">
     <h3>Edit Memo</h3>
-    <p>Tracking: <strong style="color:#333">${MOCK_TRACKING_DATA.trackingNo || 'YT2623400706209603'}</strong></p>
-    <textarea id="memoInput" placeholder="Add a memo for this tracking number..." style="width:100%;min-height:80px;padding:10px;border:1px solid #ddd;border-radius:6px;font-size:14px;font-family:Roboto,sans-serif;resize:vertical;margin-bottom:12px"></textarea>
-    <button class="modal-close-btn" onclick="saveMemo()">Save Memo</button>
+    <p id="memoTrackNo"></p>
+    <textarea class="t-modal-input" id="memoInput" placeholder="Add a memo for this tracking number..."></textarea>
+    <button class="t-modal-btn" onclick="saveMemo()">Save Memo</button>
   </div>
 </div>
 
-<!-- ========== JAVASCRIPT ========== -->
+<!-- === JAVASCRIPT === -->
 <script>
-// === INDEPENDENT JS EXECUTION TEST ===
-(function() {
-  var bar = document.getElementById('static-diag-bar');
-  if (bar) {
-    bar.style.background = '#0A0';
-    bar.style.height = '45px';
-    bar.textContent = 'JAVASCRIPT EXECUTED SUCCESSFULLY';
-  }
-  // Also log to console
-  console.log('=== INDEPENDENT JS TEST: SCRIPT LOADED AND EXECUTED ===');
+// =============================================
+// 17TRACK MOBILE — REBUILT TRACKING PAGE
+// Clean, modular, single-file architecture
+// =============================================
 
-  // TEST: Write directly into the tracking container
-  try {
-    var page = document.getElementById('trackDetailsPage');
-    if (page) {
-      page.innerHTML = '<div style="background:#0A0;color:#fff;padding:16px;font-size:18px;font-weight:bold;text-align:center;">TRACKING CONTAINER JS TEST PASSED — HTML IS RENDERING</div>';
-      console.log('=== CONTAINER TEST: innerHTML set successfully ===');
-    } else {
-      console.error('=== CONTAINER TEST: #trackDetailsPage NOT FOUND ===');
-    }
-  } catch(e) {
-    console.error('=== CONTAINER TEST ERROR: ' + e.message + ' ===');
-  }
-})();
-
-// === MOCK DATA ===
-const MOCK_TRACKING_DATA = {
+// === 1. TRACKING DATA (from API / mock) ===
+const TRACKING = {
   trackingNo: 'YT2623400706209603',
   statusName: 'Delivered',
   statusDays: '10 Days',
-  statusIconBgColor: '#28B446',
+  statusDaysRaw: 10,
   syncTime: '2026-12-01 05:15:19 (GMT+01:00)',
-
-  // Origin (from)
   firstCountry: 'China',
   firstCountryCode: 'CN',
   firstCarrier: 'YunExpress',
-  firstCarrierKey: 100300,
   firstCarrierURL: 'https://www.yunexpress.com',
-
-  // Destination (to)
   secondCountry: 'United States',
   secondCountryCode: 'US',
   secondCarrier: 'USPS',
-  secondCarrierKey: 100200,
   secondCarrierURL: 'https://www.usps.com',
-
-  // Milestone dates for progress tracker
   milestones: [
-    { label: 'Picked up', date: '2026-08-30', completed: true },
-    { label: 'In transit', date: '2026-09-06', completed: true },
-    { label: 'Out for delivery', date: '2026-09-07', completed: true },
-    { label: 'Delivered', date: '2026-09-08', completed: true }
+    { label: 'Picked up', date: '2026-08-30', done: true },
+    { label: 'In transit', date: '2026-09-06', done: true },
+    { label: 'Out for delivery', date: '2026-09-07', done: true },
+    { label: 'Delivered', date: '2026-09-08', done: true }
   ],
-
-  // Destination tracks
-  destinationTracks: [
-    {
-      event: 'Colorado Springs, CO, Delivered, Front Desk/Reception. For Delivery Issues & Tracking Support, Contact GOFO at +1 949 688-6032 or cs@mail.gofo.com',
-      time: '2026-09-08 14:03',
-      location: 'Colorado Springs, CO',
-      new: false
-    },
-    {
-      event: 'Arrived at local facility',
-      time: '2026-09-07 22:15:00',
-      location: 'COLORADO SPRINGS, CO',
-      new: false
-    },
-    {
-      event: 'Departed from sort facility',
-      time: '2026-09-07 15:30:00',
-      location: 'DALLAS, TX',
-      new: false
-    },
-    {
-      event: 'In transit',
-      time: '2026-09-06 10:20:00',
-      location: 'KANSAS CITY, MO',
-      new: false
-    },
-    {
-      event: 'Customs clearance complete',
-      time: '2026-09-05 09:15:00',
-      location: 'NEW JERSEY',
-      new: false
-    },
-    {
-      event: 'Arrived at destination country',
-      time: '2026-09-04 07:55:00',
-      location: 'NEWARK, NJ',
-      new: false
-    },
-    {
-      event: 'Departed from origin country',
-      time: '2026-08-31 12:00:00',
-      location: 'GU DONG, GUANGDONG',
-      new: false
-    },
-    {
-      event: 'Picked up by carrier',
-      time: '2026-08-30 10:30:00',
-      location: 'GU DONG, GUANGDONG',
-      new: false
-    },
-    {
-      event: 'Shipping label created',
-      time: '2026-08-29 18:20:00',
-      location: 'GU DONG, GUANGDONG',
-      new: false
-    }
-  ],
-  isExpanded: false
+  events: [
+    { desc: 'Delivered, Front Desk/Reception. Contact GOFO at +1 949 688-6032', time: '2026-09-08 14:03', location: 'Colorado Springs, CO' },
+    { desc: 'Arrived at local facility', time: '2026-09-07 22:15', location: 'COLORADO SPRINGS, CO' },
+    { desc: 'Departed from sort facility', time: '2026-09-07 15:30', location: 'DALLAS, TX' },
+    { desc: 'Arrived at sort facility', time: '2026-09-07 09:18', location: 'DALLAS, TX' },
+    { desc: 'In transit', time: '2026-09-06 18:45', location: 'CHONGQING, CHINA' },
+    { desc: 'Picked up by carrier', time: '2026-08-30 10:20', location: 'GUANGZHOU, CHINA' }
+  ]
 };
 
-// === STATUS-BASED ICON COLOR ===
-function getStatusColor(statusName) {
-  const s = statusName.toLowerCase();
-  if (s.includes('delivered')) return '#28B446';
-  if (s.includes('in transit') || s.includes('transit')) return '#0645A5';
-  if (s.includes('exception') || s.includes('pending') || s.includes('hold')) return '#FF8A00';
+// === 2. STATUS COLOR MAP ===
+function statusColor(name) {
+  var s = (name || '').toLowerCase();
+  if (s.indexOf('delivered') !== -1) return '#28B446';
+  if (s.indexOf('transit') !== -1) return '#0645A5';
+  if (s.indexOf('exception') !== -1 || s.indexOf('pending') !== -1 || s.indexOf('hold') !== -1) return '#FF8A00';
   return '#777777';
 }
 
-// === RENDER ===
-function renderTrackDetails(data) {
-  const debug = document.getElementById('track-details-debug');
-  if (debug) {
-    debug.style.cssText = 'background:#f00;color:#fff;padding:14px;font-size:16px;font-weight:bold;position:fixed;top:0;left:0;right:0;z-index:100000;text-align:center;line-height:1.4;box-shadow:0 4px 12px rgba(0,0,0,0.4);';
-    debug.textContent = 'RENDER CALLED | status=' + (data && data.statusName ? data.statusName : 'null') + ' | trackingNo=' + (data && data.trackingNo ? data.trackingNo : 'null') + ' | milestones=' + (data && data.milestones ? data.milestones.length : 'null');
+// === 3. RENDER: SHIPMENT SUMMARY ===
+function renderSummary(d) {
+  var c = statusColor(d.statusName);
+  return (
+    '<div class="t-summary">' +
+      '<div class="t-summary-row">' +
+        '<div class="t-status-badge"><svg viewBox="0 0 24 24" fill="white" width="18" height="18"><path d="M9 16.17 4.83 12 3.42 13.41 9 19 21 7l-1.41-1.41Z"/></svg></div>' +
+        '<div class="t-summary-main">' +
+          '<div class="t-tracking-no">' + esc(d.trackingNo) + '</div>' +
+          '<div class="t-status-text" style="color:' + c + '">' + esc(d.statusName) + ' (' + esc(d.statusDays) + ')</div>' +
+        '</div>' +
+        '<div class="t-copy-btn" onclick="copyTrackingNo()" title="Copy"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#333" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="1.5"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg></div>' +
+        '<div class="t-edit-btn" onclick="openModal(\'memo\')" title="Edit memo"><svg viewBox="0 0 24 24" width="22" height="22" fill="#333"><path d="M17 3a2.85 2.85 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></div>' +
+      '</div>' +
+    '</div>'
+  );
+}
+
+// === 4. RENDER: PROGRESS TRACKER ===
+function renderProgress(d) {
+  var m = d.milestones || [];
+  var out = '<div class="t-progress"><div class="t-progress-track">';
+  var i, ml;
+  for (i = 0; i < m.length; i++) {
+    var done = !!m[i].done;
+    var last = (i === m.length - 1);
+    var prevDone = (i === 0) || !(m[i-1] ? !m[i-1].done : true);
+    ml = (done && prevDone) ? ' done' : '';
+    out += (
+      '<div class="t-milestone">' +
+        '<div class="t-milestone-dot' + (done ? ' done' : '') + '">' +
+          (done ? '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="white" stroke-width="3"><path d="M20 6 9 17 4 12"/></svg>' : '') +
+        '</div>' +
+        '<div class="t-milestone-label' + (done ? ' done' : '') + '">' + esc(m[i].label) + '</div>' +
+        '<div class="t-milestone-date">' + esc(m[i].date || '') + '</div>' +
+      '</div>'
+    );
+    if (!last) out += '<div class="t-progress-line"><div class="t-progress-segment' + ml + '"></div></div>';
   }
-  const page = document.getElementById('trackDetailsPage');
-  if (!page) {
-    console.error('renderTrackDetails: #trackDetailsPage not found');
-    return;
+  out += '</div></div>';
+  return out;
+}
+
+// === 5. RENDER: ROUTE CARDS ===
+function renderRoute(d) {
+  return (
+    '<div class="t-route">' +
+      '<div class="t-route-grid">' +
+        '<div class="t-route-card">' +
+          '<div class="t-route-label">FROM</div>' +
+          '<div class="t-route-country">' + esc(d.firstCountry) + '</div>' +
+          '<div class="t-route-carrier">' + esc(d.firstCarrier) + '</div>' +
+        '</div>' +
+        '<div class="t-route-center">' +
+          '<svg class="t-route-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>' +
+          '<svg class="t-route-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 16H6a1.93 1.93 0 0 1-1.9-1.74L4 4h14.96L18.1 4.73 19 4H14v12Z"/><circle cx="7.5" cy="17.5" r="1.5" fill="currentColor"/><circle cx="15.5" cy="17.5" r="1.5" fill="currentColor"/></svg>' +
+          '<svg class="t-route-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m14 6-6 6 6 6"/></svg>' +
+        '</div>' +
+        '<div class="t-route-card">' +
+          '<div class="t-route-label">TO</div>' +
+          '<div class="t-route-country">' + esc(d.secondCountry) + '</div>' +
+        '</div>' +
+      '</div>' +
+    '</div>'
+  );
+}
+
+// === 6. RENDER: TABS + PANELS ===
+function renderTabs(d) {
+  var events = d.events || [];
+  var eventsHtml = '';
+  var i, e, first;
+  for (i = 0; i < events.length; i++) {
+    e = events[i];
+    first = (i === 0);
+    eventsHtml += (
+      '<div class="t-event' + (first ? ' t-event-latest' : '') + '" data-event-index="' + i + '">' +
+        '<div class="t-event-line"></div>' +
+        '<div class="t-event-dot">' +
+          (first ? '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="white" stroke-width="3"><path d="M20 6 9 17 4 12"/></svg>' : '') +
+        '</div>' +
+        '<div class="t-event-content">' +
+          '<div class="t-event-desc">' + esc(e.desc) + '</div>' +
+          '<div class="t-event-time">' + esc(e.time) + '</div>' +
+          (e.location ? '<div class="t-event-time">' + esc(e.location) + '</div>' : '') +
+        '</div>' +
+      '</div>'
+    );
   }
 
-  // VISIBLE DIAGNOSTIC BAR (yellow) - outside renderTrackDetails scope
-  function showVerify(text) {
-    let v = document.getElementById('render-verify-bar');
-    if (!v) {
-      v = document.createElement('div');
-      v.id = 'render-verify-bar';
-      v.style.cssText = 'background:#FF0;color:#000;padding:10px;font-size:14px;font-weight:bold;position:fixed;top:120px;left:0;right:0;z-index:99999;text-align:center;line-height:1.3;box-shadow:0 2px 8px rgba(0,0,0,0.3);';
-      document.body.appendChild(v);
-    }
-    v.textContent = text;
-  }
-
-  try {
-    if (!data) {
-      page.innerHTML = '<div style="background:#fee;padding:20px;color:#c00;font-size:18px;font-weight:bold">NO DATA PASSED</div>';
-      showVerify('STAGE 1 FAIL: No data');
-      return;
-    }
-    showVerify('STAGE 1 OK: Data received | trackingNo=' + (data.trackingNo || 'null'));
-  } catch(e) { showVerify('STAGE 0: ' + e.message); return; }
-
-  const statusColor = getStatusColor(data.statusName);
-
-  // Build progress tracker milestones
-  const milestones = data.milestones || [];
-  let progressHtml = '';
-  let completedCount = 0;
-  for (let i = 0; i < milestones.length; i++) {
-    if (milestones[i].completed) completedCount++;
-  }
-  for (let i = 0; i < milestones.length; i++) {
-    const completed = milestones[i].completed;
-    const isLast = (i === milestones.length - 1);
-    const prevCompleted = i === 0 || milestones[i - 1].completed;
-    const lineBg = (completed && prevCompleted) ? 'completed' : '';
-
-    progressHtml += `
-      <div class="progress-milestone">
-        <div class="progress-dot ${completed ? 'completed' : ''}">
-          ${completed ? '<svg data-lucide="check" style="width:16px;height:16px;color:#fff;pointer-events:none"></svg>' : ''}
-        </div>
-        <div class="progress-label ${completed ? 'completed' : ''}">${milestones[i].label}</div>
-        <div class="progress-date">${milestones[i].date || ''}</div>
-      </div>
-      ${!isLast ? \`<div class="progress-line-seg ${lineBg}"></div>\` : ''}
-    `;
-  }
-  showVerify('STAGE 2 OK: ' + milestones.length + ' milestones, ' + completedCount + ' completed');
-
-  // Build timeline items
-  const timelineHtml = data.destinationTracks.map((t, i) => {
-    const isFirst = (i === 0);
-    return `
-    <div class="timeline-item ${isFirst ? 'latest' : ''}">
-      ${isFirst
-        ? '<div class="timeline-dot"><svg data-lucide="check" style="width:12px;height:12px;color:#fff;pointer-events:none"></svg></div>'
-        : ''
-      }
-      <div class="timeline-content">
-        <div class="timeline-event">${t.event}</div>
-        <div class="timeline-time">${t.time}</div>
-        ${t.location ? \`<div class="timeline-time">${t.location}</div>\` : ''}
-      </div>
-    </div>
-    `;
-  }).join('');
-  showVerify('STAGE 3 OK: ' + destTracks.length + ' events rendered');
-
-  // Build shipment info tab
-  const infoRows = [
-    { label: 'Tracking No.', value: data.trackingNo },
-    { label: 'Origin', value: data.firstCountry + ' (' + data.firstCountryCode + ')' },
-    { label: 'Destination', value: data.secondCountry + ' (' + data.secondCountryCode + ')' },
-    { label: 'Carrier', value: data.firstCarrier },
-    { label: 'Status', value: data.statusName },
-    { label: 'Sync Time', value: data.syncTime }
+  // Build shipment info rows
+  var infoRows = [
+    ['Tracking No.', d.trackingNo],
+    ['Origin', d.firstCountry + ' (' + d.firstCountryCode + ')'],
+    ['Destination', d.secondCountry + ' (' + d.secondCountryCode + ')'],
+    ['Carrier', d.firstCarrier],
+    ['Status', d.statusName],
+    ['Sync Time', d.syncTime]
   ];
-  let infoHtml = '';
-  for (const r of infoRows) {
-    infoHtml += `<div class="info-row"><div class="info-label">${r.label}</div><div class="info-value">${r.value}</div></div>`;
+  var infoHtml = '';
+  var j;
+  for (j = 0; j < infoRows.length; j++) {
+    infoHtml += '<div class="t-info-row"><div class="t-info-label">' + esc(infoRows[j][0]) + '</div><div class="t-info-value">' + esc(infoRows[j][1]) + '</div></div>';
   }
 
-  // Build carrier info tab
-  const carrierHtml = `
-    <div class="carrier-info-item">
-      <div class="carrier-info-label">Carrier Name</div>
-      <div class="carrier-info-value">${data.firstCarrier}</div>
-    </div>
-    <div class="carrier-info-item">
-      <div class="carrier-info-label">Carrier Tracking</div>
-      <div class="carrier-info-value"><a href="javascript:void(0)">${data.trackingNo}</a></div>
-    </div>
-    <div class="carrier-info-item">
-      <div class="carrier-info-label">Support Email</div>
-      <div class="carrier-info-value"><a href="mailto:support@17track.net">support@17track.net</a></div>
-    </div>
-    <div class="carrier-info-item">
-      <div class="carrier-info-label">Carrier Website</div>
-      <div class="carrier-info-value"><a href="${data.firstCarrierURL}" target="_blank" rel="noopener">${data.firstCarrierURL}</a></div>
-    </div>
-  `;
+  // Build carrier info
+  var carrierHtml = '';
+  var carrierItems = [
+    ['Carrier Name', d.firstCarrier],
+    ['Carrier Tracking', d.trackingNo],
+    ['Support Email', 'support@17track.net'],
+    ['Carrier Website', d.firstCarrierURL]
+  ];
+  var k;
+  for (k = 0; k < carrierItems.length; k++) {
+    var isLink = (k === 3);
+    carrierHtml += '<div class="t-carrier-item"><div class="t-carrier-label">' + esc(carrierItems[k][0]) + '</div><div class="t-carrier-value">' + (isLink ? '<a href="' + esc(carrierItems[k][1]) + '" target="_blank" rel="noopener">' + esc(carrierItems[k][1]) + '</a>' : esc(carrierItems[k][1])) + '</div></div>';
+  }
 
-  const html = `
-    <!-- 1. SHIPMENT SUMMARY CARD -->
-    <div class="shipment-summary">
-      <div class="summary-row">
-        <div class="summary-status-icon">
-          <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:#fff"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-        </div>
-        <div class="summary-info">
-          <div class="summary-tracking-no">
-            ${data.trackingNo}
-            <div class="copy-btn" onclick="copyTrackingNo()" title="Copy tracking number">
-              <svg data-lucide="copy" style="width:16px;height:16px;color:#333;pointer-events:none"></svg>
-            </div>
-          </div>
-          <div class="summary-status-text" style="color:${statusColor}">${data.statusName} (${data.statusDays})</div>
-        </div>
-        <div class="summary-edit-icon" onclick="openModal('memo')" title="Edit memo">
-          <svg data-lucide="pencil" style="width:22px;height:22px;fill:#333"></svg>
-        </div>
-      </div>
-    </div>
+  return (
+    '<div class="t-tabs">' +
+      '<div class="t-tab active" data-panel="panelDetails" onclick="switchTab(this)">Tracking Details</div>' +
+      '<div class="t-tab" data-panel="panelInfo" onclick="switchTab(this)">Shipment Info</div>' +
+      '<div class="t-tab" data-panel="panelCarrier" onclick="switchTab(this)">Carrier Info</div>' +
+    '</div>' +
+    '<div class="t-panel active" id="panelDetails">' +
+      '<div class="t-timeline-sync">Origin - Sync Time: ' + esc(d.syncTime) + '</div>' +
+      '<div class="t-timeline-section">' + eventsHtml + '</div>' +
+      '<div class="t-expand-wrap"><div class="t-expand-btn" onclick="toggleExpand(this)">Expand <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" stroke="none"><path d="m6 9 6 6 6-6"/></svg></div></div>' +
+    '</div>' +
+    '<div class="t-panel" id="panelInfo"><div class="t-info-table">' + infoHtml + '</div></div>' +
+    '<div class="t-panel" id="panelCarrier"><div class="t-carrier-content">' + carrierHtml + '</div></div>'
+  );
+}
 
-    <!-- 2. SHIPMENT PROGRESS TRACKER -->
-    <div class="shipment-progress">
-      <div class="progress-track">
-        <div class="progress-line-segments">
-          ${progressHtml}
-        </div>
-      </div>
-    </div>
-
-    <!-- 3. SHIPMENT ROUTE (FROM → TO) -->
-    <div class="shipment-route">
-      <div class="route-grid">
-        <!-- FROM CARD -->
-        <div class="route-card">
-          <div class="route-card-label">FROM</div>
-          <div class="route-card-country">${data.firstCountry}</div>
-          <div class="route-card-carrier">${data.firstCarrier}</div>
-        </div>
-        <!-- CENTER: chevrons + truck -->
-        <div class="route-center">
-          <svg data-lucide="chevron-right" class="route-chevron"></svg>
-          <svg data-lucide="truck" class="route-truck-icon"></svg>
-          <svg data-lucide="chevron-right" class="route-chevron"></svg>
-        </div>
-        <!-- TO CARD -->
-        <div class="route-card">
-          <div class="route-card-label">TO</div>
-          <div class="route-card-country">${data.secondCountry}</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4. TRACKING TABS -->
-    <div class="tracking-tabs">
-      <div class="tracking-tab active" data-tab="details" onclick="switchTab('details')">Tracking Details</div>
-      <div class="tracking-tab" data-tab="info" onclick="switchTab('info')">${/* */}Shipment Info</div>
-      <div class="tracking-tab" data-tab="carrier" onclick="switchTab('carrier')">Carrier Info</div>
-    </div>
-
-    <!-- TAB 1: TRACKING DETAILS (TIMELINE) -->
-    <div class="tab-content active" id="tabDetails">
-      <div class="timeline-sync">Origin - Sync Time: ${data.syncTime}</div>
-      <div class="timeline-section">
-        ${timelineHtml}
-      </div>
-      <div class="expand-btn-wrap">
-        <div class="expand-btn" id="expandToggle" onclick="toggleExpand()">
-          Expand
-          <svg data-lucide="chevron-down" style="width:14px;height:14px;fill:#999"></svg>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 2: SHIPMENT INFO -->
-    <div class="tab-content" id="tabInfo">
-      <div class="shipment-info-table">
-        ${infoHtml}
-      </div>
-    </div>
-
-    <!-- TAB 3: CARRIER INFO -->
-    <div class="tab-content" id="tabCarrier">
-      <div class="carrier-info-content">
-        ${carrierHtml}
-      </div>
-    </div>
-  `;
-
-  // STAGE 7: Apply to DOM
-  page.innerHTML = html;
-  showVerify('STAGE 7 OK: innerHTML set | children=' + page.children.length + ' | html length=' + html.length);
-
-  // STAGE 8: Final DOM verification
-  const rect = page.getBoundingClientRect();
-  const cs = getComputedStyle(page);
-  console.log('RENDER FINAL: children=' + page.children.length + ' rect=' + Math.round(rect.top) + 'x' + Math.round(rect.height) + ' display=' + cs.display + ' vis=' + cs.visibility + ' op=' + cs.opacity);
-  showVerify('RENDER COMPLETE | ' + page.children.length + ' top-level children | ' + (data.statusName || 'status') + ' | events=' + (data.destinationTracks ? data.destinationTracks.length : 0));
-
-  // Render Lucide icons after DOM is updated
-  requestAnimationFrame(() => {
-    if (typeof lucide !== 'undefined' && lucide.createIcons) {
-      lucide.createIcons();
-    }
-  });
-  } catch(err) {
-    console.error('renderTrackDetails ERROR:', err);
-    page.innerHTML = '<div style="background:#fee;padding:20px;color:#c00;font-size:18px;font-weight:bold">ERROR: ' + err.message.replace(/</g,'&lt;') + '</div><div style="background:#ffc;padding:10px;font-size:13px">Stack: ' + err.stack.substring(0, 500).replace(/</g,'&lt;') + '</div>';
-    let v = document.getElementById('render-verify-bar');
-    if (v) v.textContent = 'FATAL: ' + err.message;
+// === 7. FULL PAGE RENDER ===
+function renderPage(d) {
+  var el = document.getElementById('tPage');
+  if (!el) return;
+  var html = '';
+  html += renderSummary(d);
+  html += renderProgress(d);
+  html += renderRoute(d);
+  html += renderTabs(d);
+  el.innerHTML = html;
+  // Re-render any dynamic SVG icons
+  if (typeof lucide !== 'undefined' && lucide.createIcons) {
+    requestAnimationFrame(function() { lucide.createIcons(); });
   }
 }
 
-// === TAB SWITCHING ===
-function switchTab(tabName) {
-  // Update tab headers
-  document.querySelectorAll('.tracking-tab').forEach(t => {
-    t.classList.toggle('active', t.dataset.tab === tabName);
-  });
-  // Update tab content
-  document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
-  const target = document.getElementById('tab' + tabName.charAt(0).toUpperCase() + tabName.slice(1).replace('details','Details').replace('info','Info').replace('carrier','Carrier'));
+// === 8. TAB SWITCHING ===
+function switchTab(btn) {
+  var panels = document.querySelectorAll('.t-tab');
+  var i;
+  for (i = 0; i < panels.length; i++) panels[i].classList.remove('active');
+  btn.classList.add('active');
+  var panelId = btn.getAttribute('data-panel');
+  var allPanels = document.querySelectorAll('.t-panel');
+  for (i = 0; i < allPanels.length; i++) allPanels[i].classList.remove('active');
+  var target = document.getElementById(panelId);
   if (target) target.classList.add('active');
-  // Re-render Lucide icons if switching to details (expand button has icon)
-  if (tabName === 'details') {
-    requestAnimationFrame(() => {
-      if (typeof lucide !== 'undefined' && lucide.createIcons) {
-        lucide.createIcons();
-      }
-    });
+}
+
+// === 9. EXPAND / COLLAPSE ===
+var isExpanded = false;
+function toggleExpand(btn) {
+  isExpanded = !isExpanded;
+  btn.classList.toggle('expanded', isExpanded);
+  btn.childNodes[0].textContent = isExpanded ? 'Collapse ' : 'Expand ';
+  var items = document.querySelectorAll('.t-event:not(.t-event-latest)');
+  var i;
+  for (i = 0; i < items.length; i++) {
+    items[i].style.display = isExpanded ? 'flex' : 'none';
   }
 }
 
-// === TOGGLE EXPAND ===
-function toggleExpand() {
-  const btn = document.getElementById('expandToggle');
-  const isExpanded = btn.classList.toggle('expanded');
-  const items = document.querySelectorAll('.timeline-item:not(:first-child)');
-  items.forEach(item => {
-    item.style.display = isExpanded ? 'flex' : 'none';
-  });
-  // Toggle "Expand"/"Collapse" text
-  const textNode = btn.childNodes[0];
-  if (textNode) {
-    textNode.textContent = isExpanded ? 'Collapse ' : 'Expand ';
-  }
-  showToast(isExpanded ? 'All events expanded' : 'Events collapsed');
-}
-
-// === COPY TRACKING NUMBER ===
+// === 10. COPY TRACKING NUMBER ===
 function copyTrackingNo() {
-  const no = MOCK_TRACKING_DATA.trackingNo;
+  var no = TRACKING.trackingNo;
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(no).then(() => {
-      showToast('Tracking number copied');
-    }).catch(() => fallbackCopy(no));
+    navigator.clipboard.writeText(no).then(function() { showToast('Tracking number copied'); }).catch(function() { fallbackCopy(no); });
   } else {
     fallbackCopy(no);
   }
 }
 function fallbackCopy(text) {
-  const ta = document.createElement('textarea');
+  var ta = document.createElement('textarea');
   ta.value = text;
   ta.style.position = 'fixed';
   ta.style.left = '-9999px';
   document.body.appendChild(ta);
   ta.select();
-  try {
-    document.execCommand('copy');
-    showToast('Tracking number copied');
-  } catch(e) {
-    showToast('Copy failed');
-  }
+  try { document.execCommand('copy'); showToast('Tracking number copied'); }
+  catch(e) { showToast('Copy failed'); }
   document.body.removeChild(ta);
 }
+
+// === 11. TOast ===
 function showToast(msg) {
-  let toast = document.getElementById('toastMsg');
-  if (!toast) {
-    toast = document.createElement('div');
-    toast.id = 'toastMsg';
-    toast.style.cssText = 'position:fixed;bottom:40px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:12px 24px;border-radius:8px;font-size:14px;z-index:99999;opacity:0;transition:opacity .25s;pointer-events:none;';
-    document.body.appendChild(toast);
-  }
+  var existing = document.getElementById('tToast');
+  if (existing) existing.remove();
+  var toast = document.createElement('div');
+  toast.id = 'tToast';
+  toast.style.cssText = 'position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:12px 24px;border-radius:8px;font-size:14px;z-index:99999;opacity:0;transition:opacity .25s;pointer-events:none;';
   toast.textContent = msg;
-  toast.style.opacity = '1';
-  setTimeout(() => { toast.style.opacity = '0'; }, 2000);
+  document.body.appendChild(toast);
+  requestAnimationFrame(function() { toast.style.opacity = '1'; });
+  setTimeout(function() { toast.style.opacity = '0'; setTimeout(function() { toast.remove(); }, 300); }, 2000);
 }
 
-// === SCROLL TO TOP ===
+// === 12. SCROLL TO TOP ===
 function scrollToTop() {
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-// Show/hide scroll-to-top button
 (function() {
-  var btn = document.getElementById('scrollToTopBtn');
+  var btn = document.getElementById('scrollTopBtn');
   if (!btn) return;
-  var el = document.getElementById('trackDetailsPage');
-  if (!el) return;
   window.addEventListener('scroll', function() {
-    btn.classList.toggle('visible', window.scrollY > 300);
+    btn.classList.toggle('show', window.scrollY > 300);
   }, { passive: true });
 })();
 
-// === SHARE MODal ===
+// === 13. MODALS ===
 function openModal(name) {
-  const id = 'modal' + name.charAt(0).toUpperCase() + name.slice(1);
-  const el = document.getElementById(id);
-  if (el) { el.classList.add('show'); document.body.style.overflow = 'hidden'; }
-  if (id === 'modalShare') {
-    const input = document.getElementById('shareLinkInput');
-    if (input) {
-      input.value = window.location.href;
-      input.select();
-    }
+  var id = 'modal' + name.charAt(0).toUpperCase() + name.slice(1);
+  var el = document.getElementById(id);
+  if (el) {
+    el.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+  if (name === 'memo') {
+    var memoEl = document.getElementById('memoTrackNo');
+    if (memoEl) memoEl.innerHTML = 'Tracking: <strong style="color:#333">' + esc(TRACKING.trackingNo) + '</strong>';
   }
 }
+function closeModal(name) {
+  var id = 'modal' + name.charAt(0).toUpperCase() + name.slice(1);
+  var el = document.getElementById(id);
+  if (el) { el.classList.remove('show'); document.body.style.overflow = ''; }
+}
 function copyShareLink() {
-  const input = document.getElementById('shareLinkInput');
+  var input = document.getElementById('shareLink');
   if (input) {
+    input.value = window.location.href;
     input.select();
     document.execCommand('copy');
     showToast('Link copied!');
-    setTimeout(() => closeModal('share'), 500);
+    setTimeout(function() { closeModal('share'); }, 500);
   }
 }
 function saveMemo() {
-  const val = document.getElementById('memoInput')?.value;
-  if (val) {
+  var val = document.getElementById('memoInput');
+  if (val && val.value) {
     showToast('Memo saved');
     closeModal('memo');
   } else {
     showToast('Please enter a memo');
   }
 }
-function closeModal(name) {
-  const drawer = document.getElementById('sideDrawer');
-  const overlay = document.getElementById('drawerOverlay');
-  if (name === 'drawer') {
-    closeDrawer();
-    return;
-  }
-  const id = 'modal' + name.charAt(0).toUpperCase() + name.slice(1);
-  const el = document.getElementById(id);
-  if (el) { el.classList.remove('show'); document.body.style.overflow = ''; }
-}
 
-// Close modal on overlay click
-document.querySelectorAll('.modal-overlay').forEach(m => {
-  m.addEventListener('click', (e) => {
-    if (e.target === m) { m.classList.remove('show'); document.body.style.overflow = ''; }
-  });
-});
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    document.querySelectorAll('.modal-overlay.show').forEach(m => {
-      m.classList.remove('show');
-    });
-    document.querySelectorAll('.side-drawer-overlay.show').forEach(m => {
-      m.classList.remove('show');
-    });
-    document.body.style.overflow = '';
+// Close on overlay click
+document.addEventListener('click', function(e) {
+  var overlays = document.querySelectorAll('.t-modal.show');
+  var i;
+  for (i = 0; i < overlays.length; i++) {
+    if (e.target === overlays[i]) { overlays[i].classList.remove('show'); document.body.style.overflow = ''; }
   }
 });
 
-// === DRAWER ===
-function openDrawer() {
-  document.getElementById('sideDrawer').classList.add('open');
-  document.getElementById('drawerOverlay').classList.add('show');
-  document.body.style.overflow = 'hidden';
-}
-function closeDrawer() {
-  document.getElementById('sideDrawer').classList.remove('open');
-  document.getElementById('drawerOverlay').classList.remove('show');
-  document.body.style.overflow = '';
-}
-document.getElementById('drawerOverlay').addEventListener('click', function(e) {
-  if (e.target === this) closeDrawer();
-});
-document.getElementById('drawerCloseBtn').addEventListener('click', function(e) {
-  e.stopPropagation();
-  closeDrawer();
-});
+// === 14. DRAWER ===
+function openDrawer() { document.getElementById('sideDrawer').classList.add('open'); document.getElementById('drawerOverlay').classList.add('show'); document.body.style.overflow = 'hidden'; }
+function closeDrawer() { document.getElementById('sideDrawer').classList.remove('open'); document.getElementById('drawerOverlay').classList.remove('show'); document.body.style.overflow = ''; }
 
-// === BACK / NAVIGATION ===
-function goBack() {
-  window.history.back();
+// === 15. NAVIGATION ===
+function goBack() { window.history.back(); }
+
+// === 16. UTILITY: HTML ESCAPE ===
+function esc(s) {
+  if (s == null) return '';
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
 }
 
-// === INIT ===
+// === 17. INITIALIZATION ===
 document.addEventListener('DOMContentLoaded', function() {
   try {
-    // STAGE 0: DOM loaded — show yellow bar IMMEDIATELY
-    (function showBar(text) {
-      var barId = 'dom-ready-bar';
-      var bar = document.getElementById(barId);
-      if (!bar) {
-        bar = document.createElement('div');
-        bar.id = barId;
-        bar.style.cssText = 'background:#FF0;color:#000;padding:10px;font-size:14px;font-weight:bold;position:fixed;top:120px;left:0;right:0;z-index:99999;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.3);';
-        document.body.appendChild(bar);
-      }
-      bar.textContent = 'DOM READY | ' + text;
-    })('DOMContentLoaded fired — about to call renderTrackDetails');
+    // Render tracking page
+    renderPage(TRACKING);
+    console.log('Track page rendered OK');
 
-    // Global error handler
-    window.onerror = function(msg, url, lineNo, columnNo, err) {
-      (function showError(msg) {
-        var bar = document.getElementById('js-error-bar');
-        if (!bar) {
-          bar = document.createElement('div');
-          bar.id = 'js-error-bar';
-          bar.style.cssText = 'background:#f00;color:#fff;padding:10px;font-size:14px;font-weight:bold;position:fixed;top:160px;left:0;right:0;z-index:99999;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.3);';
-          document.body.appendChild(bar);
-        }
-        bar.textContent = 'JS ERROR: ' + msg;
-      })(msg);
-      console.error('Global error:', msg, 'at', url + ':' + lineNo + ':' + columnNo);
-    };
-
-    console.log('DOM fully loaded — calling renderTrackDetails...');
-    renderTrackDetails(MOCK_TRACKING_DATA);
-    console.log('renderTrackDetails: SUCCESS');
-
-    // Update yellow bar to confirm renderTrackDetails completed
-    (function updateBar(text) {
-      var bar = document.getElementById('dom-ready-bar');
-      if (bar) {
-        bar.textContent = 'DOM READY + renderTrackDetails COMPLETED | ' + text;
-        bar.style.background = '#0A0';
-        bar.style.color = '#FFF';
-      }
-    })('ALL PHASES PASSED');
-  } catch(err) {
-    console.error('DOMContentLoaded ERROR:', err);
-    // Show error in yellow bar
-    (function showErr(text) {
-      var bar = document.getElementById('dom-ready-bar');
-      if (!bar) {
-        bar = document.createElement('div');
-        bar.id = 'dom-ready-bar';
-        bar.style.cssText = 'background:#FF0;color:#000;padding:10px;font-size:14px;font-weight:bold;position:fixed;top:120px;left:0;right:0;z-index:99999;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.3);';
-        document.body.appendChild(bar);
-      }
-      bar.style.background = '#F00';
-      bar.style.color = '#FFF';
-      bar.textContent = 'DOM ERR: ' + text;
-    })(err.message);
-    // Also show in page
-    const errEl = document.getElementById('trackDetailsPage');
-    if (errEl) {
-      errEl.innerHTML = '<div style="background:#fee;padding:20px;color:red;font-size:18px;font-weight:bold">JS ERROR: ' + err.message.replace(/</g,'&lt;') + '</div>';
-    }
-  }
-
-  // DEBUG: visible marker to confirm JS is running
-  const debug = document.getElementById('track-details-debug');
-  if (debug) {
-    debug.style.cssText = 'background:#ff0;color:#000;padding:8px;font-size:12px;font-weight:bold;position:fixed;top:80px;left:0;right:0;z-index:99999;';
-    debug.textContent = 'JS IS RUNNING - renderTrackDetails was called';
-  }
-  // Font scaling
-  (function() {
+    // Font scaling
     var vw = document.documentElement.clientWidth;
     var fs = Math.max(12, Math.min(20, vw / 20));
     document.documentElement.style.fontSize = fs + 'px';
-  })();
-  // Smooth scroll
-  if ('scrollBehavior' in document.documentElement.style) {
-    document.documentElement.style.scrollBehavior = 'smooth';
-  }
-  // Prevent double-tap zoom
-  (function() {
+
+    // Smooth scroll
+    if ('scrollBehavior' in document.documentElement.style) {
+      document.documentElement.style.scrollBehavior = 'smooth';
+    }
+
+    // Prevent double-tap zoom
     var lastTouchEnd = 0;
     document.addEventListener('touchend', function(e) {
       var now = Date.now();
-      if (now - lastTouchEnd <= 300) {
-        e.preventDefault();
-      }
+      if (now - lastTouchEnd <= 300) e.preventDefault();
       lastTouchEnd = now;
     }, { passive: false });
-  })();
+  } catch(err) {
+    console.error('Track page init error:', err);
+    var page = document.getElementById('tPage');
+    if (page) {
+      page.innerHTML = '<div style="background:#fee;padding:20px;color:#c00;font-size:18px;font-weight:bold">Error: ' + esc(err.message) + '</div>';
+    }
+  }
 });
 </script>
 
