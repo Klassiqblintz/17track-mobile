@@ -35,6 +35,7 @@
   function doSearch(q) {
     if (!q || q.length < 1) {
       FILTERED = ALL.slice();
+      console.log('[cs] doSearch("") FILTERED=' + FILTERED.length);
       return;
     }
     var term = q.toLowerCase();
@@ -52,6 +53,7 @@
       }
     }
     FILTERED = out;
+    console.log('[cs] doSearch("' + q + '") FILTERED=' + FILTERED.length + ' ALL=' + (ALL ? ALL.length : 'null'));
   }
 
   // ─── RENDER ───────────────────────────────
