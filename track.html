@@ -956,11 +956,10 @@ function getStatusColor(statusName) {
 
 // === RENDER ===
 function renderTrackDetails(data) {
-  const container = document.getElementById('track-details-debug');
-  if (container) {
-    container.innerHTML = 'RENDER CALLED: status=' + (data ? data.statusName : 'null') +
-      ' trackingNo=' + (data ? data.trackingNo : 'null') +
-      ' milestones=' + (data && data.milestones ? data.milestones.length : 'null');
+  const debug = document.getElementById('track-details-debug');
+  if (debug) {
+    debug.style.cssText = 'background:#f00;color:#fff;padding:12px;font-size:14px;font-weight:bold;position:fixed;top:76px;left:0;right:0;z-index:99999;text-align:center;';
+    debug.textContent = 'RENDER CALLED | status=' + (data && data.statusName ? data.statusName : 'null') + ' | trackingNo=' + (data && data.trackingNo ? data.trackingNo : 'null') + ' | milestones=' + (data && data.milestones ? data.milestones.length : 'null');
   }
   const page = document.getElementById('trackDetailsPage');
   if (!page) {
