@@ -179,6 +179,158 @@ ul,ol{list-style:none}
   width:22px;height:22px;fill:#fff;
 }
 
+/* ========== CARRIER SELECTOR ========== */
+#carrier-selector-wrap{
+  margin-bottom:0;
+  position:relative;
+  z-index:10;
+}
+.carrier-selector-btn{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px 14px;
+  background:#fff;
+  border:2px solid #e8e8e8;
+  border-radius:6px;
+  font-size:14px;
+  color:#333;
+  font-family:Roboto,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;
+  cursor:pointer;
+  transition:border-color .15s,box-shadow .15s,background .15s;
+  box-sizing:border-box;
+  outline:none;
+  -webkit-tap-highlight-color:transparent;
+}
+.carrier-selector-btn:active{
+  background:#f5f7fa;
+}
+.carrier-selector-btn:hover{
+  border-color:#d0d0d0;
+}
+.carrier-selector-btn .sel-icon{
+  fill:var(--text-muted,#999);
+}
+.carrier-selector-btn .sel-text{
+  color:#999;
+}
+.carrier-selector-btn .sel-chevron{
+  transition:transform .15s;
+}
+#carrier-dropdown{
+  position:absolute;
+  top:100%;
+  left:0;
+  right:0;
+  margin-top:4px;
+  background:#fff;
+  border-radius:10px 10px 0 0;
+  box-shadow:0 4px 16px rgba(0,0,0,.15);
+  z-index:1000;
+  overflow:hidden;
+  font-family:Roboto,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;
+}
+#carrier-search{
+  width:100%;
+  padding:12px 12px 12px 38px;
+  font-size:14px;
+  color:#333;
+  background:#fff;
+  border:none;
+  border-bottom:1px solid #e0e0e0;
+  outline:none;
+  font-family:Roboto,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;
+  box-sizing:border-box;
+  -webkit-appearance:none;
+}
+#carrier-search::placeholder{
+  color:#999;
+  font-size:14px;
+}
+#carrier-list{
+  max-height:300px;
+  overflow-y:auto;
+  overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;
+  padding:4px 0;
+  scrollbar-width:thin;
+  scrollbar-color:#d0d0d0 transparent;
+}
+#carrier-list::-webkit-scrollbar{
+  width:4px;
+}
+#carrier-list::-webkit-scrollbar-track{
+  background:transparent;
+}
+#carrier-list::-webkit-scrollbar-thumb{
+  background:#d0d0d0;
+  border-radius:2px;
+}
+.carrier-item{
+  display:flex;
+  align-items:center;
+  padding:0 12px;
+  gap:10px;
+  cursor:pointer;
+  transition:background .1s;
+  box-sizing:border-box;
+  position:relative;
+}
+.carrier-item:active{
+  background:#f5f7fa;
+}
+.carrier-item.selected{
+  background:#f0f4fa;
+}
+.carrier-logo-wrap{
+  width:36px;
+  height:36px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#f8f8f8;
+  border-radius:6px;
+  overflow:hidden;
+  position:relative;
+}
+.carrier-logo{
+  width:36px;
+  height:36px;
+  object-fit:contain;
+  position:absolute;
+  top:0;
+  left:0;
+  opacity:0;
+  transition:opacity .2s;
+}
+.carrier-logo-fallback{
+  font-size:16px;
+  font-weight:700;
+  color:#999;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:100%;
+  position:absolute;
+  top:0;
+  left:0;
+}
+.carrier-name{
+  flex:1;
+  font-size:14px;
+  color:#333;
+  font-weight:400;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  font-family:Roboto,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;
+}
+.carrier-check{
+  flex-shrink:0;
+}
+
 /* ========== WORLDWIDE GLOBE SECTION ========== */
 .worldwide-section{
   text-align:center;
@@ -668,6 +820,41 @@ if ('scrollBehavior' in document.documentElement.style) {
   document.documentElement.style.scrollBehavior = 'smooth';
 }
 
+// === CARRIER SELECTOR: integrate with doTrack() ===
+// When carrier-selector.js loads, it calls window._CarrierSelectorReady()
+// which patches doTrack to include the carrier key in the URL.
+(function () {
+  window._CarrierSelectorReady = function () {
+    // Replace doTrack with version that includes carrier selection
+    window.doTrack = function () {
+      var val = document.getElementById('trackInput').value.trim();
+      if (!val) {
+        document.getElementById('trackInput').focus();
+        return;
+      }
+      var cs = window._CarrierSelector;
+      if (!cs) {
+        // Fallback: use original doTrack without carrier
+        return;
+      }
+      var key = cs.getSelectedKey();
+      if (!key) {
+        alert('Please select a carrier before tracking.');
+        return;
+      }
+      var nums = val.split('\n').filter(function (l) { return l.trim().length > 0; });
+      if (nums.length === 0) {
+        document.getElementById('trackInput').focus();
+        return;
+      }
+      var numsFiltered = nums.map(function (n) { return n.trim(); }).filter(function (n) { return n.length > 0; });
+      if (numsFiltered.length > 0) {
+        window.location.href = 'track.html?nums=' + encodeURIComponent(numsFiltered[0]) + '&carrier=' + encodeURIComponent(key);
+      }
+    };
+  };
+})();
+
 // === PREVENT ZOOM ON DOUBLE TAP (mobile) ===
 (function() {
   var lastTouchEnd = 0;
@@ -680,6 +867,7 @@ if ('scrollBehavior' in document.documentElement.style) {
   }, { passive: false });
 })();
 </script>
+<script src="carrier-selector.js"></script>
 
 </body>
 </html>
