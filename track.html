@@ -755,6 +755,7 @@ ul,ol{list-style:none}
 </header>
 
 <!-- ========== 2. TRACK DETAILS CONTENT ========== -->
+<div id="track-details-debug"></div>
 <div class="track-details-page" id="trackDetailsPage">
   <!-- Populated by JavaScript with mock data -->
 </div>
@@ -955,8 +956,14 @@ function getStatusColor(statusName) {
 
 // === RENDER ===
 function renderTrackDetails(data) {
-  const container = document.getElementById('trackDetailsPage');
-  if (!container) {
+  const container = document.getElementById('track-details-debug');
+  if (container) {
+    container.innerHTML = 'RENDER CALLED: status=' + (data ? data.statusName : 'null') +
+      ' trackingNo=' + (data ? data.trackingNo : 'null') +
+      ' milestones=' + (data && data.milestones ? data.milestones.length : 'null');
+  }
+  const page = document.getElementById('trackDetailsPage');
+  if (!page) {
     console.error('renderTrackDetails: #trackDetailsPage not found');
     return;
   }
@@ -1129,7 +1136,7 @@ function renderTrackDetails(data) {
     </div>
   `;
 
-  container.innerHTML = html;
+  page.innerHTML = html;
   // Render Lucide icons after DOM is updated
   requestAnimationFrame(() => {
     if (typeof lucide !== 'undefined' && lucide.createIcons) {
