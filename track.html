@@ -756,7 +756,7 @@ ul,ol{list-style:none}
 
 <!-- ========== 2. TRACK DETAILS CONTENT ========== -->
 <!-- STATIC DIAGNOSTIC BAR - proves HTML renders -->
-<div style="background:#f00;color:#fff;padding:12px;font-size:16px;font-weight:bold;position:relative;width:100%;height:45px;z-index:99999;display:flex;align-items:center;justify-content:center;text-align:center;">STATIC DIAGNOSTIC: HTML IS LOADING</div>
+<div id="static-diag-bar" style="background:#f00;color:#fff;padding:12px;font-size:16px;font-weight:bold;position:relative;width:100%;height:45px;z-index:99999;display:flex;align-items:center;justify-content:center;text-align:center;">STATIC DIAGNOSTIC: HTML IS LOADING</div>
 <div id="track-details-debug"></div>
 <div class="track-details-page" id="trackDetailsPage">
   <!-- Populated by JavaScript with mock data -->
@@ -857,6 +857,31 @@ ul,ol{list-style:none}
 
 <!-- ========== JAVASCRIPT ========== -->
 <script>
+// === INDEPENDENT JS EXECUTION TEST ===
+(function() {
+  var bar = document.getElementById('static-diag-bar');
+  if (bar) {
+    bar.style.background = '#0A0';
+    bar.style.height = '45px';
+    bar.textContent = 'JAVASCRIPT EXECUTED SUCCESSFULLY';
+  }
+  // Also log to console
+  console.log('=== INDEPENDENT JS TEST: SCRIPT LOADED AND EXECUTED ===');
+
+  // TEST: Write directly into the tracking container
+  try {
+    var page = document.getElementById('trackDetailsPage');
+    if (page) {
+      page.innerHTML = '<div style="background:#0A0;color:#fff;padding:16px;font-size:18px;font-weight:bold;text-align:center;">TRACKING CONTAINER JS TEST PASSED — HTML IS RENDERING</div>';
+      console.log('=== CONTAINER TEST: innerHTML set successfully ===');
+    } else {
+      console.error('=== CONTAINER TEST: #trackDetailsPage NOT FOUND ===');
+    }
+  } catch(e) {
+    console.error('=== CONTAINER TEST ERROR: ' + e.message + ' ===');
+  }
+})();
+
 // === MOCK DATA ===
 const MOCK_TRACKING_DATA = {
   trackingNo: 'YT2623400706209603',
