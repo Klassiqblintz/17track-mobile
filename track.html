@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#003A9B">
+<meta name="theme-color" content="#0645A5">
 <meta name="msapplication-tap-highlight" content="no">
 <title>YT2623400706209603 | 17TRACK</title>
 <meta name="description" content="Track your package YT2623400706209603 with 17TRACK.">
@@ -39,7 +39,7 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{font-size:16px;-webkit-text-size-adjust:100%;font-family:Roboto,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif}
 body{
-  background:#fff;color:#333;
+  background:#fff;color:#171717;
   min-height:100vh;max-width:100%;
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
@@ -50,184 +50,332 @@ img{display:block;max-width:100%;height:auto}
 input,button{font-family:inherit;border:none;outline:none;-webkit-tap-highlight-color:transparent}
 ul,ol{list-style:none}
 
-/* ========== HEADER BAR ========== */
-.header{
-  position:sticky;top:0;z-index:100;
-  background:#003A9B;
-  height:48px;
-  box-shadow:0 2px 6px rgba(0,0,0,.12);
+/* ========== COLOUR VARIABLES ========== */
+:root{
+  --blue-primary:#0645A5;
+  --blue-secondary:#1456B8;
+  --orange:#FF8A00;
+  --green:#28B446;
+  --green-bg:#EFF9F1;
+  --text-primary:#171717;
+  --text-secondary:#777777;
+  --text-muted:#999;
+  --border:#EAEAEA;
+  --timeline-grey:#D6D6D6;
+  --white:#FFFFFF;
+  --black:#000000;
 }
-.header-bar{
-  display:flex;align-items:center;
+
+/* ========== HEADER BAR ========== */
+.tracking-header{
+  position:sticky;top:0;z-index:100;
+  background:var(--blue-primary);
+  height:76px;
+  box-shadow:0 2px 8px rgba(0,0,0,.15);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
   height:100%;padding:0 16px;
-  position:relative;
+  max-width:600px;margin:0 auto;
 }
 .header-back{
   display:flex;align-items:center;justify-content:center;
+  width:44px;height:44px;
   cursor:pointer;
   -webkit-tap-highlight-color:transparent;
+  flex-shrink:0;
 }
 .header-back:active{opacity:.7}
-.header-back svg{
-  width:24px;height:24px;fill:#fff;
-  pointer-events:none;user-select:none;
+.header-back-icon{
+  width:28px;height:28px;
+  color:#fff;
+  pointer-events:none;
 }
 .header-logo{
-  font-size:26px;font-weight:800;
+  font-size:28px;font-weight:800;
   letter-spacing:1px;
-  margin-left:56px;
 }
-.header-logo .orange{color:#ff8c00}
+.header-logo .orange{color:var(--orange)}
 .header-logo .white{color:#fff}
+.header-lang{
+  display:flex;align-items:center;gap:4px;
+  cursor:pointer;
+  color:#fff;
+  font-size:13px;
+  font-weight:500;
+  padding:8px;
+  -webkit-tap-highlight-color:transparent;
+  flex-shrink:0;
+}
+.header-lang svg{
+  width:18px;height:18px;
+  color:#fff;
+  pointer-events:none;
+}
 
 /* ========== TRACK DETAILS PAGE ========== */
 .track-details-page{
   background:#fff;
-  min-height:calc(100vh - 48px);
+  min-height:calc(100vh - 76px);
+  padding-bottom:60px;
+  padding-top:76px;
+  max-width:600px;
+  margin:0 auto;
 }
 
-/* --- STATUS LINE: tracking number + state === */
-.track-status-bar{
+/* ========== 1. SHIPMENT SUMMARY CARD ========== */
+.shipment-summary{
   background:#fff;
   padding:16px;
-  display:flex;align-items:center;
-  border-bottom:1px solid #e8e8e8;
+  border-bottom:1px solid var(--border);
 }
-.status-check-icon{
-  width:32px;height:32px;
-  background:#43a047;
-  border-radius:4px;
+.summary-row{
+  display:flex;align-items:flex-start;
+}
+.summary-status-icon{
+  width:36px;height:36px;
+  background:var(--green);
+  border-radius:6px;
   display:flex;align-items:center;justify-content:center;
   flex-shrink:0;
   margin-right:12px;
 }
-.status-check-icon svg{
-  width:18px;height:18px;fill:#fff;
+.summary-status-icon svg{
+  width:20px;height:20px;fill:#fff;
 }
-.status-info{flex:1}
-.status-tracking-no{
-  font-size:15px;font-weight:600;color:#333;
-  margin-bottom:3px;
+.summary-info{flex:1;min-width:0}
+.summary-tracking-no{
+  font-size:20px;font-weight:700;color:var(--text-primary);
+  margin-bottom:4px;
   word-break:break-all;
+  display:flex;align-items:center;gap:6px;
 }
-.status-status-name{
-  font-size:13px;color:#888;
-}
-.status-edit-icon{
+.copy-btn{
+  display:flex;align-items:center;
+  cursor:pointer;
+  opacity:.5;
+  transition:opacity .15s;
   flex-shrink:0;
-  width:36px;height:36px;
+  padding:4px;
+}
+.copy-btn:active{opacity:1}
+.copy-btn svg{
+  width:16px;height:16px;color:#333;
+  pointer-events:none;
+}
+.summary-status-text{
+  font-size:14px;color:var(--green);font-weight:500;
+}
+.summary-edit-icon{
+  width:40px;height:40px;
   display:flex;align-items:center;justify-content:center;
   cursor:pointer;
-  margin-left:8px;
-  opacity:.6;
-  transition:opacity .15s,transform .15s;
+  flex-shrink:0;
+  opacity:.5;
+  transition:opacity .15s;
 }
-.status-edit-icon:active{
-  opacity:1;
-  transform:scale(.95);
-}
-.status-edit-icon svg{
+.summary-edit-icon:active{opacity:1}
+.summary-edit-icon svg{
   width:22px;height:22px;fill:#333;
 }
 
-/* --- CARRIER INFO: FROM / TO === */
-.carrier-info-section{
-  border-bottom:1px solid #f0f0f0;
-  padding:0;
+/* ========== 2. SHIPMENT PROGRESS TRACKER ========== */
+.shipment-progress{
+  padding:16px 0;
+  border-bottom:1px solid var(--border);
 }
-.carrier-from-to{
-  padding:14px 16px 10px;
-  border-bottom:1px solid #f0f0f0;
+.progress-track{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  position:relative;
+  padding:0 8px;
+}
+.progress-milestone{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  flex:1;
   position:relative;
 }
-.carrier-from-to:last-child{border-bottom:none}
-.carrier-label{
-  font-size:12px;color:#999;
-  margin-bottom:6px;
-  font-weight:500;
+.progress-dot{
+  width:28px;height:28px;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+  margin-bottom:8px;
+  position:relative;
+  z-index:1;
+  background:#fff;
+  border:2px solid var(--timeline-grey);
+}
+.progress-dot.completed{
+  background:var(--green);
+  border-color:var(--green);
+}
+.progress-dot.completed svg{
+  width:16px;height:16px;
+  color:#fff;
+  pointer-events:none;
+}
+.progress-label{
+  font-size:12px;
+  font-weight:600;
+  color:var(--text-secondary);
+  text-align:center;
+  margin-bottom:4px;
+  line-height:1.3;
+}
+.progress-label.completed{
+  color:var(--text-primary);
+}
+.progress-date{
+  font-size:11px;
+  color:var(--text-muted);
+  text-align:center;
+  line-height:1.3;
+}
+.progress-line{
+  position:absolute;
+  top:14px;
+  left:calc(8px + (100% - 16px) / 3);
+  right:calc(8px + (100% - 16px) / 3);
+  height:2px;
+  background:var(--timeline-grey);
+  z-index:0;
+}
+.progress-line-segments{
+  display:flex;
+  width:100%;
+  justify-content:space-between;
+  padding:0 calc(8px + 14px);
+  position:absolute;
+  top:14px;
+  left:0;
+  right:0;
+}
+.progress-line-seg{
+  height:2px;
+  flex:1;
+  background:var(--timeline-grey);
+  margin-top:1px;
+}
+.progress-line-seg.completed{
+  background:var(--green);
+}
+
+/* ========== 3. SHIPMENT ROUTE (FROM → TO) ========== */
+.shipment-route{
+  padding:16px;
+  border-bottom:1px solid var(--border);
+}
+.route-grid{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.route-card{
+  flex:1;
+  background:#fff;
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:12px;
+  min-width:0;
+}
+.route-card-label{
+  font-size:11px;
+  color:var(--text-muted);
+  font-weight:600;
   text-transform:uppercase;
   letter-spacing:.5px;
+  margin-bottom:6px;
 }
-.carrier-country{
-  font-size:15px;color:#333;
-  margin-bottom:2px;
+.route-card-country{
+  font-size:16px;
+  font-weight:600;
+  color:var(--text-primary);
+  margin-bottom:3px;
+  word-break:break-all;
 }
-.carrier-name{
-  font-size:14px;color:#003A9B;
+.route-card-carrier{
+  font-size:13px;
+  color:var(--blue-primary);
   font-weight:500;
 }
-.carrier-action-right{
-  position:absolute;
-  right:16px;top:14px;
-  width:32px;height:32px;
-  display:flex;align-items:center;justify-content:center;
-  cursor:pointer;
-  opacity:.4;
-  transition:opacity .15s;
+.route-center{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  flex-shrink:0;
+  padding:4px 0;
 }
-.carrier-action-right:active{opacity:.8}
-.carrier-action-right svg{
-  width:20px;height:20px;fill:#333;
-}
-/* Arrow between FROM and TO — right-facing bracket with arrow heads */
-.from-to-arrow{
-  width:20px;
-  height:36px;
-  margin:0 auto;
-  position:relative;
+.route-chevron{
+  color:var(--text-muted);
+  width:16px;height:16px;
   flex-shrink:0;
 }
-/* Top line */
-.from-to-arrow::before{
-  content:'';
-  position:absolute;
-  top:0;
-  left:0;
-  width:16px;
-  height:1.5px;
-  background:#c0c0c0;
-}
-/* Bottom line */
-.from-to-arrow::after{
-  content:'';
-  position:absolute;
-  bottom:0;
-  left:0;
-  width:16px;
-  height:1.5px;
-  background:#c0c0c0;
+.route-truck-icon{
+  width:24px;height:24px;
+  color:var(--text-muted);
+  flex-shrink:0;
 }
 
-/* "I have not received the goods" link */
-.not-received-link{
-  padding:12px 16px;
-  text-align:left;
+/* ========== 4. TRACKING TABS ========== */
+.tracking-tabs{
+  display:flex;
+  border-bottom:1px solid var(--border);
+  background:#fff;
+  position:sticky;
+  top:76px;
+  z-index:50;
 }
-.not-received-link a{
-  font-size:14px;
-  color:#003A9B;
-  text-decoration:underline;
+.tracking-tab{
+  flex:1;
+  text-align:center;
+  padding:14px 0;
+  font-size:15px;
+  font-weight:500;
+  color:var(--text-secondary);
   cursor:pointer;
+  position:relative;
+  transition:color .15s;
+  -webkit-tap-highlight-color:transparent;
+}
+.tracking-tab.active{
+  color:var(--blue-primary);
+  font-weight:600;
+}
+.tracking-tab.active::after{
+  content:'';
+  position:absolute;
+  bottom:0;left:20%;right:20%;
+  height:2px;
+  background:var(--blue-primary);
+  border-radius:1px;
+}
+.tab-content{
+  display:none;
+}
+.tab-content.active{
+  display:block;
 }
 
-/* SYNC TIME */
-.sync-time{
-  padding:8px 16px 12px;
-  font-size:12px;color:#999;
+/* ========== 5. TRACKING TIMELINE ========== */
+.timeline-sync{
+  padding:12px 16px 8px;
+  font-size:12px;
+  color:var(--text-muted);
   line-height:1.5;
 }
-
-/* --- TIMELINE === */
 .timeline-section{
-  padding:0 12px;
+  padding:0 16px;
 }
-/* Each timeline item: dot + content, laid out with flex */
 .timeline-item{
   display:flex;
-  padding:0 0 14px 20px;
+  padding:0 0 18px 20px;
   position:relative;
   min-height:48px;
-  /* Collapse all items except the first by default */
   display:none;
 }
 .timeline-item:first-child{
@@ -236,70 +384,103 @@ ul,ol{list-style:none}
 .timeline-item:last-child{
   padding-bottom:24px;
 }
-/* Vertical line — each item draws its own segment, centered on the dot */
+.timeline-item.latest{
+  background:var(--green-bg);
+  border-radius:8px;
+  padding:12px 12px 14px 28px;
+  margin-bottom:4px;
+}
+.timeline-item.latest .timeline-dot{
+  background:var(--green);
+  border-color:var(--green);
+}
+.timeline-item.latest .timeline-dot svg{
+  width:12px;height:12px;
+  color:#fff;
+  pointer-events:none;
+}
+.timeline-item.latest .timeline-event{
+  font-weight:600;
+  color:var(--text-primary);
+}
+.timeline-item.latest .timeline-event strong{
+  font-weight:600;
+  color:var(--text-primary);
+}
+.timeline-item:not(.latest) .timeline-dot{
+  width:11px;height:11px;
+  background:var(--white);
+  border:1.5px solid var(--timeline-grey);
+  border-radius:50%;
+  position:absolute;
+  left:2.5px;
+  top:50%;
+  transform:translateY(-50%);
+  z-index:1;
+  flex-shrink:0;
+}
+/* Vertical line */
 .timeline-item::after{
   content:'';
   position:absolute;
-  left:4.75px;
+  left:7.25px;
   top:0;
   bottom:0;
   width:1.5px;
-  background:#c0c0c0;
+  background:var(--timeline-grey);
   z-index:0;
 }
-/* The last item has no line below it */
 .timeline-item:last-child::after{
   display:none;
 }
-/* The dot — DIAMOND (◇) on each item, centered on the line */
 .timeline-dot{
+  width:11px;height:11px;
+  background:var(--green);
+  border:1.5px solid var(--green);
+  border-radius:50%;
   position:relative;
   flex-shrink:0;
-  width:11px;height:11px;
   margin-right:10px;
-  background:#fff;
-  border:1.5px solid #b0b0b0;
-  transform:rotate(45deg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
   z-index:1;
-  margin-top:4px;
 }
-/* First/most recent = FILLED black diamond (◆) */
-.timeline-item:first-child .timeline-dot{
-  background:#000;
-  border-color:#000;
-  width:11px;height:11px;
-  margin-top:4px;
-}
-/* First item text is bold/darker */
-.timeline-item:first-child .timeline-event{
-  font-weight:700;
-  color:#000;
+.timeline-dot svg{
+  width:12px;height:12px;
+  color:#fff;
+  pointer-events:none;
 }
 .timeline-content{flex:1}
 .timeline-event{
-  font-size:14px;color:#333;
+  font-size:14px;
+  color:var(--text-primary);
   line-height:1.5;
-  margin-bottom:3px;
+  margin-bottom:4px;
+  font-weight:500;
 }
 .timeline-time{
-  font-size:12px;color:#999;
+  font-size:12px;
+  color:var(--text-muted);
+  line-height:1.4;
 }
 
 /* EXPAND BUTTON */
 .expand-btn-wrap{
-  padding:6px 0 16px;
+  padding:8px 0 20px;
   text-align:center;
 }
 .expand-btn{
-  font-size:13px;color:#999;
+  font-size:13px;
+  color:var(--text-muted);
   cursor:pointer;
   display:inline-flex;
   align-items:center;
   gap:4px;
-  padding:4px 12px;
-  border-radius:16px;
-  border:1px solid #e0e0e0;
-  background:#fff;
+  padding:6px 20px;
+  border-radius:20px;
+  border:1px solid var(--border);
+  background:var(--white);
   transition:all .15s;
 }
 .expand-btn:active{
@@ -307,37 +488,121 @@ ul,ol{list-style:none}
 }
 .expand-btn svg{
   width:14px;height:14px;
-  fill:#999;
+  fill:var(--text-muted);
   transition:transform .25s;
 }
 .expand-btn.expanded svg{
   transform:rotate(180deg);
 }
 
-/* FOOTER */
-.track-footer{
+/* ========== 6. SHIPMENT INFO TAB ========== */
+.shipment-info-table{
+  padding:16px;
+}
+.info-row{
+  display:flex;
   padding:10px 0;
-  text-align:center;
-  background:#000;
+  border-bottom:1px solid var(--border);
 }
-.track-footer p{
-  font-size:12px;color:#fff;margin:0;
+.info-row:last-child{border-bottom:none}
+.info-label{
+  width:110px;
+  flex-shrink:0;
+  font-size:13px;
+  color:var(--text-muted);
+  font-weight:500;
+}
+.info-value{
+  flex:1;
+  font-size:13px;
+  color:var(--text-primary);
+  word-break:break-all;
 }
 
-/* ==============================
-   IMAGE 1 (original) layout:
-   - Status bar: green square + tracking number + "Delivered (10 Days)" on same line
-   - Edit icon on right side
-   - No action bar (Copy/Share/Memo/Fav)
-   - FROM/TO separated with arrow between
-   - "I have not received the goods" link
-   - Sync time line
-   - Timeline with single vertical line on left
-   - Expand button at bottom
-   - Ad banner at bottom
-   ============================== */
+/* ========== 7. CARRIER INFO TAB ========== */
+.carrier-info-content{
+  padding:16px;
+}
+.carrier-info-item{
+  padding:12px 0;
+  border-bottom:1px solid var(--border);
+}
+.carrier-info-item:last-child{border-bottom:none}
+.carrier-info-label{
+  font-size:12px;
+  color:var(--text-muted);
+  font-weight:500;
+  margin-bottom:4px;
+}
+.carrier-info-value{
+  font-size:14px;
+  color:var(--text-primary);
+}
+.carrier-info-value a{
+  color:var(--blue-primary);
+  text-decoration:underline;
+}
 
-/* ========== SIDE MENU DRAWER ========== */
+/* ========== 8. SCROLL TO TOP BUTTON ========== */
+.scroll-to-top-btn{
+  position:fixed;
+  bottom:70px;
+  right:16px;
+  width:48px;height:48px;
+  background:#fff;
+  border-radius:50%;
+  box-shadow:0 2px 10px rgba(0,0,0,.2);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  z-index:90;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .3s,visibility .3s;
+}
+.scroll-to-top-btn.visible{
+  opacity:1;
+  visibility:visible;
+}
+.scroll-to-top-btn:active{
+  opacity:.7;
+}
+.scroll-to-top-btn svg{
+  width:24px;height:24px;
+  color:#333;
+  pointer-events:none;
+}
+
+/* ========== 9. FIXED FOOTER ========== */
+.track-footer{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100%;
+  background:var(--black);
+  z-index:99;
+  box-sizing:border-box;
+}
+.footer-toolbar{
+  display:flex;
+  justify-content:space-around;
+  align-items:center;
+  padding:10px 0;
+}
+.footer-icon{
+  width:26px;height:26px;
+  color:#fff;
+  opacity:0.85;
+  flex-shrink:0;
+  cursor:pointer;
+  transition:opacity .15s;
+}
+.footer-icon:active{
+  opacity:0.5;
+}
+
+/* ========== SIDE DRAWER ========== */
 .side-drawer-overlay{
   position:fixed;inset:0;z-index:10000;
   background:rgba(0,0,0,.45);
@@ -356,7 +621,7 @@ ul,ol{list-style:none}
 }
 .side-drawer.open{transform:translateX(0)}
 .side-drawer-header{
-  background:#003A9B;color:#fff;
+  background:var(--blue-primary);color:#fff;
   padding:24px 16px;
   min-height:120px;
   display:flex;flex-direction:column;
@@ -392,7 +657,7 @@ ul,ol{list-style:none}
   transition:background .15s,color .15s;
 }
 .side-drawer-nav a:hover{
-  background:#f0f4ff;color:#003A9B;
+  background:#f0f4ff;color:var(--blue-primary);
 }
 .side-drawer-nav a svg{
   width:18px;height:18px;margin-right:12px;
@@ -406,7 +671,7 @@ ul,ol{list-style:none}
   line-height:1.6;
 }
 .side-drawer-footer a{
-  color:#003A9B;text-decoration:none;
+  color:var(--blue-primary);text-decoration:none;
 }
 .side-drawer-footer a:hover{text-decoration:underline}
 
@@ -439,43 +704,75 @@ ul,ol{list-style:none}
 }
 .modal-close-btn{
   width:100%;height:44px;
-  background:#003A9B;color:#fff;
+  background:var(--blue-primary);color:#fff;
   border:none;border-radius:8px;
   font-size:15px;font-weight:600;
   cursor:pointer;
   transition:background .2s;
 }
-.modal-close-btn:hover{background:#002d7a}
+.modal-close-btn:hover{background:var(--blue-secondary)}
 .modal-close-btn:active{background:#002366}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
 
 /* ========== RESPONSIVE ========== */
 @media(min-width:540px){
-  .track-details-page{max-width:560px;margin:0 auto;box-shadow:0 0 20px rgba(0,0,0,.06)}
-  .header{max-width:560px;margin:0 auto;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+  .track-details-page{padding-left:16px;padding-right:16px}
+  .header-inner{padding-left:24px;padding-right:24px}
 }
 </style>
+<!-- Lucide Icons CDN -->
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<!-- Render Lucide icons for static elements on page load -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    if (typeof lucide !== 'undefined' && lucide.createIcons) {
+      lucide.createIcons();
+    }
+  });
+</script>
 </head>
 <body>
 
-<!-- ========== HEADER (no hamburger, just back + logo) ========== -->
-<header class="header">
-  <div class="header-bar">
+<!-- ========== 1. HEADER (76–84px, deep blue) ========== -->
+<header class="tracking-header">
+  <div class="header-inner">
     <!-- Back button (left) -->
     <div class="header-back" onclick="goBack()" title="Back">
-      <svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 2l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+      <svg data-lucide="chevron-left" class="header-back-icon"></svg>
     </div>
     <!-- Logo (centered) -->
     <div class="header-logo">
       <span class="orange">17</span><span class="white">TRACK</span>
     </div>
+    <!-- Language selector (right) -->
+    <div class="header-lang" title="Language">
+      <svg data-lucide="globe" class="header-lang-icon" style="width:18px;height:18px;color:#fff;pointer-events:none"></svg>
+      <span>EN</span>
+      <svg data-lucide="chevron-down" style="width:14px;height:14px;color:#fff;pointer-events:none" class="header-lang-icon"></svg>
+    </div>
   </div>
 </header>
 
-<!-- ========== TRACK DETAILS CONTENT ========== -->
+<!-- ========== 2. TRACK DETAILS CONTENT ========== -->
 <div class="track-details-page" id="trackDetailsPage">
   <!-- Populated by JavaScript with mock data -->
+</div>
+
+<!-- ========== 8. SCROLL-TO-TOP BUTTON ========== -->
+<div class="scroll-to-top-btn" id="scrollToTopBtn" onclick="scrollToTop()">
+  <svg data-lucide="arrow-up" style="width:24px;height:24px;color:#333;pointer-events:none"></svg>
+</div>
+
+<!-- ========== 9. FIXED FOOTER ========== -->
+<div class="track-footer">
+  <div class="footer-toolbar">
+    <svg data-lucide="arrow-left" class="footer-icon"></svg>
+    <svg data-lucide="arrow-right" class="footer-icon"></svg>
+    <svg data-lucide="languages" class="footer-icon"></svg>
+    <svg data-lucide="file-text" class="footer-icon"></svg>
+    <svg data-lucide="more-vertical" class="footer-icon"></svg>
+  </div>
 </div>
 
 <!-- ========== SIDE MENU DRAWER ========== -->
@@ -489,44 +786,43 @@ ul,ol{list-style:none}
       <p>All-in-one package tracking</p>
     </div>
     <nav class="side-drawer-nav">
-      <a href="https://www.17track.net" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      <a href="https://www.17track.net" target="_blank" rel="noopener" data-lucide="home">
         17TRACK
       </a>
       <a href="https://api.17track.net" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18" style="margin-right:12px;fill:currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
         Tracking API
       </a>
       <a href="https://app.17track.net" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3.99l-2-2.98zM17 18H7v-1.999988h10V18z"/></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18" style="margin-right:12px;fill:currentColor"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3.99l-2-2.98zM17 18H7v-1.999988h10V18z"/></svg>
         Apps
       </a>
       <a href="https://help.17track.net" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 14.5c-1.93 0-3.5 1.57-3.5 3.5S10.07 21.5 12 21.5s3.5-1.57 3.5-3.5S13.87 14.5 12 14.5z" fill="currentColor"/><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-1.68.99.69 2.04-.1 2.04-1.27 0-1.08-1.07-1.86-2.13-1.53-.81.25-1.55.98-1.55 1.87 0 1.35 1.1 2.37 2.42 2.37 1.35 0 2.42-1.05 2.42-2.37 0-2.1-1.72-3.5-3.75-3.5-2.31 0-4.23 1.6-4.7 3.76 1.62 1.93 3.99 3.19 6.7 3.19z" fill="currentColor"/></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18" style="margin-right:12px;fill:currentColor"><path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/><path d="M12 14.5c-1.93 0-3.5 1.57-3.5 3.5S10.07 21.5 12 21.5s3.5-1.57 3.5-3.5S13.87 14.5 12 14.5z"/></svg>
         Help
       </a>
       <a href="https://www.17track.net/about/index" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18" style="margin-right:12px;fill:currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
         About us
       </a>
       <a href="https://carrierlist.17track.net" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12z"/></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18" style="margin-right:12px;fill:currentColor"><path d="M12 7V3H2v18h20V7H12z"/></svg>
         Carriers
       </a>
       <a href="https://features.17track.net" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18" style="margin-right:12px;fill:currentColor"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
         Features
       </a>
       <a href="https://www.17track.net/helpcenter/licensing" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18" style="margin-right:12px;fill:currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
         Terms
       </a>
       <a href="https://www.17track.net/helpcenter/privacy" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18" style="margin-right:12px;fill:currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
         Privacy
       </a>
       <a href="https://about.17track.net/contactus" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.99-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5 8 5V8z"/></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18" style="margin-right:12px;fill:currentColor"><path d="M20 4H4c-1.1 0-1.99.99-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5 8 5V8z"/></svg>
         Contact us
       </a>
     </nav>
@@ -563,7 +859,7 @@ const MOCK_TRACKING_DATA = {
   trackingNo: 'YT2623400706209603',
   statusName: 'Delivered',
   statusDays: '10 Days',
-  statusIconBgColor: '#43a047',
+  statusIconBgColor: '#28B446',
   syncTime: '2026-12-01 05:15:19 (GMT+01:00)',
 
   // Origin (from)
@@ -579,6 +875,14 @@ const MOCK_TRACKING_DATA = {
   secondCarrier: 'USPS',
   secondCarrierKey: 100200,
   secondCarrierURL: 'https://www.usps.com',
+
+  // Milestone dates for progress tracker
+  milestones: [
+    { label: 'Picked up', date: '2026-08-30', completed: true },
+    { label: 'In transit', date: '2026-09-06', completed: true },
+    { label: 'Out for delivery', date: '2026-09-07', completed: true },
+    { label: 'Delivered', date: '2026-09-08', completed: true }
+  ],
 
   // Destination tracks
   destinationTracks: [
@@ -640,93 +944,214 @@ const MOCK_TRACKING_DATA = {
   isExpanded: false
 };
 
+// === STATUS-BASED ICON COLOR ===
+function getStatusColor(statusName) {
+  const s = statusName.toLowerCase();
+  if (s.includes('delivered')) return '#28B446';
+  if (s.includes('in transit') || s.includes('transit')) return '#0645A5';
+  if (s.includes('exception') || s.includes('pending') || s.includes('hold')) return '#FF8A00';
+  return '#777777';
+}
+
 // === RENDER ===
 function renderTrackDetails(data) {
   const container = document.getElementById('trackDetailsPage');
+  const statusColor = getStatusColor(data.statusName);
 
-  // Build timeline items (all except first are collapsed)
+  // Build progress tracker milestones
+  const milestones = data.milestones || [];
+  let progressHtml = '';
+  let completedCount = 0;
+  for (let i = 0; i < milestones.length; i++) {
+    if (milestones[i].completed) completedCount++;
+  }
+  for (let i = 0; i < milestones.length; i++) {
+    const completed = milestones[i].completed;
+    const isLast = (i === milestones.length - 1);
+    const prevCompleted = i === 0 || milestones[i - 1].completed;
+    const lineBg = (completed && prevCompleted) ? 'completed' : '';
+
+    progressHtml += `
+      <div class="progress-milestone">
+        <div class="progress-dot ${completed ? 'completed' : ''}">
+          ${completed ? '<svg data-lucide="check" style="width:16px;height:16px;color:#fff;pointer-events:none"></svg>' : ''}
+        </div>
+        <div class="progress-label ${completed ? 'completed' : ''}">${milestones[i].label}</div>
+        <div class="progress-date">${milestones[i].date || ''}</div>
+      </div>
+      ${!isLast ? `<div class="progress-line-seg ${lineBg}"></div>` : ''}
+    `;
+  }
+
+  // Build timeline items
   const timelineHtml = data.destinationTracks.map((t, i) => {
-    const isLast = (i === data.destinationTracks.length - 1);
+    const isFirst = (i === 0);
     return `
-    <div class="timeline-item">
-      <div class="timeline-dot"></div>
+    <div class="timeline-item ${isFirst ? 'latest' : ''}">
+      ${isFirst
+        ? '<div class="timeline-dot"><svg data-lucide="check" style="width:12px;height:12px;color:#fff;pointer-events:none"></svg></div>'
+        : ''
+      }
       <div class="timeline-content">
         <div class="timeline-event">${t.event}</div>
         <div class="timeline-time">${t.time}</div>
-        ${t.location ? `<div class="timeline-time" style="color:#aaa;margin-top:1px">${t.location}</div>` : ''}
+        ${t.location ? `<div class="timeline-time">${t.location}</div>` : ''}
       </div>
     </div>
     `;
   }).join('');
 
-  const html = `
-    <!-- STATUS: tracking number + status name + edit icon -->
-    <div class="track-status-bar">
-      <div class="status-check-icon">
-        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-      </div>
-      <div class="status-info">
-        <div class="status-tracking-no">${data.trackingNo}</div>
-        <div class="status-status-name">${data.statusName} (${data.statusDays})</div>
-      </div>
-      <div class="status-edit-icon" onclick="openModal('memo')" title="Edit memo">
-        <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.93l-3.74-3.74L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.82-1.83z"/></svg>
-      </div>
-    </div>
+  // Build shipment info tab
+  const infoRows = [
+    { label: 'Tracking No.', value: data.trackingNo },
+    { label: 'Origin', value: data.firstCountry + ' (' + data.firstCountryCode + ')' },
+    { label: 'Destination', value: data.secondCountry + ' (' + data.secondCountryCode + ')' },
+    { label: 'Carrier', value: data.firstCarrier },
+    { label: 'Status', value: data.statusName },
+    { label: 'Sync Time', value: data.syncTime }
+  ];
+  let infoHtml = '';
+  for (const r of infoRows) {
+    infoHtml += `<div class="info-row"><div class="info-label">${r.label}</div><div class="info-value">${r.value}</div></div>`;
+  }
 
-    <!-- FROM / TO carrier info -->
-    <div class="carrier-info-section">
-      <!-- FROM -->
-      <div class="carrier-from-to">
-        <div class="carrier-label">FROM</div>
-        <div class="carrier-country">${data.firstCountry}</div>
-        <div class="carrier-name">${data.firstCarrier}</div>
-        <div class="carrier-action-right" title="Carrier website" onclick="window.open('${data.firstCarrierURL}', '_blank')">
-          <svg viewBox="0 0 24 24"><path d="M19 19H5V5h7V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2v-7h-2v7zM16 3v4h4L16 3z"/></svg>
+  // Build carrier info tab
+  const carrierHtml = `
+    <div class="carrier-info-item">
+      <div class="carrier-info-label">Carrier Name</div>
+      <div class="carrier-info-value">${data.firstCarrier}</div>
+    </div>
+    <div class="carrier-info-item">
+      <div class="carrier-info-label">Carrier Tracking</div>
+      <div class="carrier-info-value"><a href="javascript:void(0)">${data.trackingNo}</a></div>
+    </div>
+    <div class="carrier-info-item">
+      <div class="carrier-info-label">Support Email</div>
+      <div class="carrier-info-value"><a href="mailto:support@17track.net">support@17track.net</a></div>
+    </div>
+    <div class="carrier-info-item">
+      <div class="carrier-info-label">Carrier Website</div>
+      <div class="carrier-info-value"><a href="${data.firstCarrierURL}" target="_blank" rel="noopener">${data.firstCarrierURL}</a></div>
+    </div>
+  `;
+
+  const html = `
+    <!-- 1. SHIPMENT SUMMARY CARD -->
+    <div class="shipment-summary">
+      <div class="summary-row">
+        <div class="summary-status-icon">
+          <svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:#fff"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        </div>
+        <div class="summary-info">
+          <div class="summary-tracking-no">
+            ${data.trackingNo}
+            <div class="copy-btn" onclick="copyTrackingNo()" title="Copy tracking number">
+              <svg data-lucide="copy" style="width:16px;height:16px;color:#333;pointer-events:none"></svg>
+            </div>
+          </div>
+          <div class="summary-status-text" style="color:${statusColor}">${data.statusName} (${data.statusDays})</div>
+        </div>
+        <div class="summary-edit-icon" onclick="openModal('memo')" title="Edit memo">
+          <svg data-lucide="pencil" style="width:22px;height:22px;fill:#333"></svg>
         </div>
       </div>
+    </div>
 
-      <!-- ARROW (from -> to) — right-facing square bracket [ -->
-      <div class="from-to-arrow"></div>
-
-      <!-- TO -->
-      <div class="carrier-from-to">
-        <div class="carrier-label">TO</div>
-        <div class="carrier-country">${data.secondCountry}</div>
-        <!-- No carrier name shown when it's just the destination country -->
+    <!-- 2. SHIPMENT PROGRESS TRACKER -->
+    <div class="shipment-progress">
+      <div class="progress-track">
+        <div class="progress-line-segments">
+          ${progressHtml}
+        </div>
       </div>
     </div>
 
-    <!-- "I have not received the goods" link -->
-    <div class="not-received-link">
-      <a href="javascript:void(0)" onclick="showToast('Not received - help will open')">I have not received the goods</a>
-    </div>
-
-    <!-- SYNC TIME -->
-    <div class="sync-time">
-      Origin - Sync Time: ${data.syncTime}
-    </div>
-
-    <!-- TIMELINE (destination tracks) -->
-    <div class="timeline-section">
-      ${timelineHtml}
-    </div>
-
-    <!-- EXPAND / COLLAPSE BUTTON -->
-    <div class="expand-btn-wrap">
-      <div class="expand-btn" id="expandToggle" onclick="toggleExpand()">
-        Expand
-        <svg viewBox="0 0 24 24"><path d="M7.41 8.58L12 13.17 16.59 8.58 18 10l-6 6-6-6z"/></svg>
+    <!-- 3. SHIPMENT ROUTE (FROM → TO) -->
+    <div class="shipment-route">
+      <div class="route-grid">
+        <!-- FROM CARD -->
+        <div class="route-card">
+          <div class="route-card-label">FROM</div>
+          <div class="route-card-country">${data.firstCountry}</div>
+          <div class="route-card-carrier">${data.firstCarrier}</div>
+        </div>
+        <!-- CENTER: chevrons + truck -->
+        <div class="route-center">
+          <svg data-lucide="chevron-right" class="route-chevron"></svg>
+          <svg data-lucide="truck" class="route-truck-icon"></svg>
+          <svg data-lucide="chevron-right" class="route-chevron"></svg>
+        </div>
+        <!-- TO CARD -->
+        <div class="route-card">
+          <div class="route-card-label">TO</div>
+          <div class="route-card-country">${data.secondCountry}</div>
+        </div>
       </div>
     </div>
 
-    <!-- FOOTER -->
-    <div class="track-footer">
-      <p>Copyright &copy; 2011-2026 17TRACK</p>
+    <!-- 4. TRACKING TABS -->
+    <div class="tracking-tabs">
+      <div class="tracking-tab active" data-tab="details" onclick="switchTab('details')">Tracking Details</div>
+      <div class="tracking-tab" data-tab="info" onclick="switchTab('info')">${/* */}Shipment Info</div>
+      <div class="tracking-tab" data-tab="carrier" onclick="switchTab('carrier')">Carrier Info</div>
+    </div>
+
+    <!-- TAB 1: TRACKING DETAILS (TIMELINE) -->
+    <div class="tab-content active" id="tabDetails">
+      <div class="timeline-sync">Origin - Sync Time: ${data.syncTime}</div>
+      <div class="timeline-section">
+        ${timelineHtml}
+      </div>
+      <div class="expand-btn-wrap">
+        <div class="expand-btn" id="expandToggle" onclick="toggleExpand()">
+          Expand
+          <svg data-lucide="chevron-down" style="width:14px;height:14px;fill:#999"></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: SHIPMENT INFO -->
+    <div class="tab-content" id="tabInfo">
+      <div class="shipment-info-table">
+        ${infoHtml}
+      </div>
+    </div>
+
+    <!-- TAB 3: CARRIER INFO -->
+    <div class="tab-content" id="tabCarrier">
+      <div class="carrier-info-content">
+        ${carrierHtml}
+      </div>
     </div>
   `;
 
   container.innerHTML = html;
+  // Render Lucide icons after DOM is updated
+  requestAnimationFrame(() => {
+    if (typeof lucide !== 'undefined' && lucide.createIcons) {
+      lucide.createIcons();
+    }
+  });
+}
+
+// === TAB SWITCHING ===
+function switchTab(tabName) {
+  // Update tab headers
+  document.querySelectorAll('.tracking-tab').forEach(t => {
+    t.classList.toggle('active', t.dataset.tab === tabName);
+  });
+  // Update tab content
+  document.querySelectorAll('.tab-content').forEach(tc => tc.classList.remove('active'));
+  const target = document.getElementById('tab' + tabName.charAt(0).toUpperCase() + tabName.slice(1).replace('details','Details').replace('info','Info').replace('carrier','Carrier'));
+  if (target) target.classList.add('active');
+  // Re-render Lucide icons if switching to details (expand button has icon)
+  if (tabName === 'details') {
+    requestAnimationFrame(() => {
+      if (typeof lucide !== 'undefined' && lucide.createIcons) {
+        lucide.createIcons();
+      }
+    });
+  }
 }
 
 // === TOGGLE EXPAND ===
@@ -784,7 +1209,22 @@ function showToast(msg) {
   setTimeout(() => { toast.style.opacity = '0'; }, 2000);
 }
 
-// === SHARE MODAL ===
+// === SCROLL TO TOP ===
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+// Show/hide scroll-to-top button
+(function() {
+  var btn = document.getElementById('scrollToTopBtn');
+  if (!btn) return;
+  var el = document.getElementById('trackDetailsPage');
+  if (!el) return;
+  window.addEventListener('scroll', function() {
+    btn.classList.toggle('visible', window.scrollY > 300);
+  }, { passive: true });
+})();
+
+// === SHARE MODal ===
 function openModal(name) {
   const id = 'modal' + name.charAt(0).toUpperCase() + name.slice(1);
   const el = document.getElementById(id);
