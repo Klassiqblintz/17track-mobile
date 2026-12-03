@@ -78,6 +78,9 @@
   function render() {
     var cnt = FILTERED.length;
 
+    // Debug: log each render call
+    console.log('[cs] render() cnt=' + cnt + ' ALL=' + (ALL ? ALL.length : 'undefined'));
+
     if (cnt === 0) {
       if (NO_R) NO_R.style.display = 'block';
       if (SCROLL) SCROLL.style.height = '0';
