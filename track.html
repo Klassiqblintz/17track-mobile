@@ -956,6 +956,10 @@ function getStatusColor(statusName) {
 // === RENDER ===
 function renderTrackDetails(data) {
   const container = document.getElementById('trackDetailsPage');
+  if (!container) {
+    console.error('renderTrackDetails: #trackDetailsPage not found');
+    return;
+  }
   const statusColor = getStatusColor(data.statusName);
 
   // Build progress tracker milestones
@@ -1311,7 +1315,16 @@ function goBack() {
 
 // === INIT ===
 document.addEventListener('DOMContentLoaded', function() {
-  renderTrackDetails(MOCK_TRACKING_DATA);
+  try {
+    renderTrackDetails(MOCK_TRACKING_DATA);
+    console.log('renderTrackDetails: SUCCESS');
+  } catch(err) {
+    const errEl = document.getElementById('trackDetailsPage');
+    if (errEl) {
+      errEl.innerHTML = '<div style="background:#fee;padding:20px;color:red;font-size:18px">JS ERROR: ' + err.message + '</div>';
+    }
+    console.error('renderTrackDetails error:', err);
+  }
   // Font scaling
   (function() {
     var vw = document.documentElement.clientWidth;
