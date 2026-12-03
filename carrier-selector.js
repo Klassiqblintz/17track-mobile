@@ -333,8 +333,8 @@
     inner.appendChild(FAKE_SCROLL);
     DROPDOWN.appendChild(inner);
 
-    // 6. Append to body
-    document.body.appendChild(DROPDOWN);
+    // 6. Append dropdown as child of wrapper (so absolute positioning is relative to wrapper)
+    WRAPPER.appendChild(DROPDOWN);
 
     // ─── EVENT LISTENERS ────────────────────────
 
