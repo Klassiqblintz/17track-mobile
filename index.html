@@ -1162,6 +1162,13 @@ if ('scrollBehavior' in document.documentElement.style) {
       search.addEventListener('input', onCCSearchInput);
     }
   });
+
+  // Expose functions globally for HTML onclick
+  window.toggleCCDropdown = toggleCCDropdown;
+  window.openCCDropdown = openCCDropdown;
+  window.closeCCDropdown = closeCCDropdown;
+  window.selectCarrier = selectCarrier;
+  window.getSelectedCarrierKey = function() { return SELECTED_KEY; };
 })();
 
 // === LAZY-LOAD (for logos in carrier list) ===
