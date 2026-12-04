@@ -342,6 +342,19 @@ ul,ol{list-style:none}
 .cc-item.selected .cc-check{
   fill:#0645A5;
 }
+
+.cc-country-header{
+  padding:6px 14px;
+  font-size:11px;
+  font-weight:700;
+  color:#999;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  background:#fafafa;
+  border-bottom:1px solid #e8e8e8;
+  user-select:none;
+  -webkit-user-select:none;
+}
 .btn-track:hover{
   background:#e87e00;
   box-shadow:0 6px 18px 0 rgba(255,112,0,.4);
@@ -817,20 +830,25 @@ document.addEventListener('keydown', (e) => {
 
 // === TRACK INPUT LOGIC ===
 function doTrack() {
-  const val = document.getElementById('trackInput').value.trim();
+  var val = document.getElementById('trackInput').value.trim();
   if (!val) {
     document.getElementById('trackInput').focus();
     return;
   }
-  const nums = val.split('\n').filter(l => l.trim().length > 0);
+  var nums = val.split('\n').filter(function(l) { return l.trim().length > 0; });
   if (nums.length === 0) {
     document.getElementById('trackInput').focus();
     return;
   }
-  // Navigate to track-details page with each tracking number
-  const numsFiltered = nums.map(n => n.trim()).filter(n => n.length > 0);
+  // Navigate to track page with each tracking number
+  var numsFiltered = nums.map(function(n) { return n.trim(); }).filter(function(n) { return n.length > 0; });
   if (numsFiltered.length > 0) {
-    window.location.href = 'track.html?nums=' + encodeURIComponent(numsFiltered[0]);
+    var url = 'track.html?nums=' + encodeURIComponent(numsFiltered[0]);
+    // Include selected carrier if available
+    if (typeof window.getSelectedCarrierKey === 'function' && window.getSelectedCarrierKey()) {
+      url += '&carrier=' + encodeURIComponent(window.getSelectedCarrierKey());
+    }
+    window.location.href = url;
   }
 }
 
@@ -984,23 +1002,48 @@ if ('scrollBehavior' in document.documentElement.style) {
     var list = CC_LIST;
     if (!list) return;
 
-    var html = '';
+    // Group carriers by country ISO code
+    var grouped = {};
     for (var i = 0; i < carriers.length; i++) {
       var c = carriers[i];
-      var name = c._name || ('Carrier ' + c.key);
-      var isSelected = String(c.key) === SELECTED_KEY;
-      var cls = isSelected ? ' cc-item selected' : ' cc-item';
+      var iso = (c._country_iso || 'XX').toUpperCase();
+      if (!grouped[iso]) grouped[iso] = [];
+      grouped[iso].push(c);
+    }
 
-      // Initial for fallback
-      var ini = name.charAt(0).toUpperCase();
-      // Logo URL
-      var logoUrl = 'https://res.17track.net/asset/carrier/logo/120x120/' + String(c.key) + '.png';
+    // Sort countries alphabetically
+    var countryKeys = Object.keys(grouped).sort();
 
-      html += '<div class="' + cls + '" data-key="' + esc(String(c.key)) + '" onclick="selectCarrier(' + String(c.key) + ',\'' + esc(name).replace(/'/g, "\\'") + '\')">';
-      html += '<div class="cc-icon"><img src="about:blank" alt="" data-lz="' + esc(logoUrl) + '" style="width:28px;height:28px;object-fit:contain;position:absolute;top:0;left:0;opacity:0;"><span>' + esc(ini) + '</span></div>';
-      html += '<span class="cc-name">' + esc(name) + '</span>';
-      html += '<svg class="cc-check" viewBox="0 0 24 24" width="18" height="18"><path d="M9 16.17L4.83 12l-1.41 1.41L9 19 21 6.99 19.59 5.58 9 16.17z"/></svg>';
-      html += '</div>';
+    var html = '';
+    for (var g = 0; g < countryKeys.length; g++) {
+      var iso = countryKeys[g];
+      var countryCarriers = grouped[iso];
+
+      // Country header
+      html += '<div class="cc-country-header">' + esc(iso) + '</div>';
+
+      // Sort carriers by name within each country
+      countryCarriers.sort(function(a, b) {
+        var na = (a._name || '').toLowerCase();
+        var nb = (b._name || '').toLowerCase();
+        return na < nb ? -1 : na > nb ? 1 : 0;
+      });
+
+      for (var j = 0; j < countryCarriers.length; j++) {
+        var c = countryCarriers[j];
+        var name = c._name || ('Carrier ' + c.key);
+        var isSelected = String(c.key) === SELECTED_KEY;
+        var cls = isSelected ? ' cc-item selected' : ' cc-item';
+
+        var ini = name.charAt(0).toUpperCase();
+        var logoUrl = 'https://res.17track.net/asset/carrier/logo/120x120/' + String(c.key) + '.png';
+
+        html += '<div class="' + cls + '" data-key="' + esc(String(c.key)) + '" onclick="selectCarrier(' + String(c.key) + ',\'' + esc(name).replace(/'/g, "\\'") + '\')">';
+        html += '<div class="cc-icon"><img src="about:blank" alt="" data-lz="' + esc(logoUrl) + '" style="width:28px;height:28px;object-fit:contain;position:absolute;top:0;left:0;opacity:0;"><span>' + esc(ini) + '</span></div>';
+        html += '<span class="cc-name">' + esc(name) + '</span>';
+        html += '<svg class="cc-check" viewBox="0 0 24 24" width="18" height="18"><path d="M9 16.17L4.83 12l-1.41 1.41L9 19 21 6.99 19.59 5.58 9 16.17z"/></svg>';
+        html += '</div>';
+      }
     }
     list.innerHTML = html;
 
@@ -1027,6 +1070,8 @@ if ('scrollBehavior' in document.documentElement.style) {
   window.selectCarrier = function(key, name) {
     SELECTED_KEY = String(key);
     SELECTED_NAME = name;
+    // Update the doTrack URL reference
+    if (window.getSelectedCarrierKey) window.getSelectedCarrierKey = function() { return SELECTED_KEY; };
 
     // Update button
     var btn = document.getElementById('btnPickCarrier');
