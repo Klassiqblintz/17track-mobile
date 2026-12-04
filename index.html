@@ -843,6 +843,46 @@ ul,ol{list-style:none}
 }
 
 
+/* ========== TYPEWRITER ANIMATION ========== */
+.typewriter{
+  display:inline-block;
+  overflow:hidden;
+  white-space:pre;
+  border-right:3px solid #ff8c00;
+  animation:
+    typeHero 2.5s steps(30, end) 1.2s forwards,
+    blinkCaret 500ms step-end infinite;
+  width:0;
+}
+.typewriter-sub{
+  display:inline-block;
+  overflow:hidden;
+  border-right:3px solid #ff8c00;
+  animation:
+    typeSub 1.5s steps(20, end) 3.5s forwards,
+    blinkCaret 500ms step-end infinite;
+  width:0;
+}
+@keyframes typeHero{
+  0%{width:0}
+  100%{width:100%}
+}
+@keyframes typeSub{
+  0%{width:0}
+  100%{width:100%}
+}
+@keyframes blinkCaret{
+  0%,100%{border-color:#ff8c00}
+  50%{border-color:transparent}
+}
+.favicon .typewriter,
+.favicon .typewriter-sub{
+  animation:none !important;
+  width:auto !important;
+  border-right:none !important;
+}
+
+
 /* ========== RESPONSIVE ========== */
 @media(min-width:540px){
   .hero{padding:56px 24px 48px}
@@ -887,8 +927,9 @@ ul,ol{list-style:none}
 
   <!-- HERO: Title + Input -->
   <section class="hero">
-    <h1 class="hero-title">UNIVERSAL PACKAGE<br>TRACKING</h1>
-    <p class="hero-subtitle">One click tracking at a go!</p>
+    <h1 class="hero-title"><span class="typewriter" id="heroTitle">UNIVERSAL PACKAGE<br>
+<span class="typewriter" id="heroTitle2">TRACKING</span></span></h1>
+    <p class="hero-subtitle"><span class="typewriter-sub" id="heroSub">One click tracking at a go!</span></p>
   </section>
 
   <!-- TRACK INPUT -->
@@ -1620,6 +1661,35 @@ function toggleFAQ(btn) {
     }
     lastTouchEnd = now;
   }, { passive: false });
+})();
+
+// === TYPEWRITER: reveal hero text character by character ===
+(function(){
+  var titleEl = document.getElementById('heroTitle');
+  var subEl   = document.getElementById('heroSub');
+  if(!titleEl || !subEl) return;
+
+  var titleFull = titleEl.textContent;
+  var subFull   = subEl.textContent;
+
+  var titleChars = titleFull.replace(/<br>/g,'\n').length;
+  var subChars   = subFull.length;
+
+  titleEl.style.width = '0';
+  subEl.style.width = '0';
+
+  setTimeout(function(){
+    titleEl.style.transition = 'width 2.5s steps(40, end) 1.2s';
+    titleEl.style.width = (titleChars * 14) + 'px';
+
+    subEl.style.transition = 'width 1.5s steps(28, end) 3.8s';
+    subEl.style.width = (subChars * 9) + 'px';
+
+    setTimeout(function(){
+      titleEl.style.borderRight = 'none';
+      subEl.style.borderRight = 'none';
+    }, 6000);
+  }, 200);
 })();
 </script>
 
