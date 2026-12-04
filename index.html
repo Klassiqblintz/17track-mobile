@@ -355,6 +355,91 @@ ul,ol{list-style:none}
   user-select:none;
   -webkit-user-select:none;
 }
+
+/* ========== POPULAR CARRIERS BADGES ========== */
+.carrier-badge-row{
+  padding:0;
+  background:#fff;
+}
+.carrier-badge-scroll{
+  overflow-x:auto;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+  padding:8px 0;
+}
+.carrier-badge-scroll::-webkit-scrollbar{display:none}
+.carrier-badge-scroll::-webkit-scrollbar:horizontal{display:none}
+.carrier-badge-wrap{
+  display:flex;
+  gap:6px;
+  padding:0 12px;
+  width:100%;
+  max-width:100%;
+}
+.carrier-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:0 10px;
+  height:28px;
+  background:#f5f8fc;
+  border:1px solid #e8ecf0;
+  border-radius:14px;
+  font-size:11px;
+  font-weight:600;
+  color:#333;
+  cursor:pointer;
+  white-space:nowrap;
+  flex-shrink:0;
+  transition:all .15s;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.carrier-badge:hover{
+  background:#e8f0fa;
+  border-color:#c8d8e8;
+}
+.carrier-badge:active{
+  background:#003A9B;
+  color:#fff;
+  border-color:#003A9B;
+  transform:scale(.97);
+}
+.carrier-badge.selected{
+  background:#003A9B;
+  color:#fff;
+  border-color:#003A9B;
+  box-shadow:0 1px 4px rgba(0,58,155,.25);
+}
+.carrier-badge-all{
+  background:#fff;
+  border:1px dashed #ff8c00;
+  color:#ff8c00;
+  min-width:60px;
+  justify-content:center;
+}
+.carrier-badge-all:hover{
+  background:#fff5e6;
+  border-color:#e07800;
+  color:#e07800;
+}
+.carrier-badge-all:active{
+  background:#ff8c00;
+  color:#fff;
+  border-color:#ff8c00;
+}
+.carrier-badge-arrow{
+  width:14px;
+  height:14px;
+  opacity:.6;
+  transition:opacity .15s;
+}
+.carrier-badge-all:active .carrier-badge-arrow{
+  opacity:1;
+}
+
 .btn-track:hover{
   background:#e87e00;
   box-shadow:0 6px 18px 0 rgba(255,112,0,.4);
@@ -646,6 +731,105 @@ ul,ol{list-style:none}
       </div>
     </div>
   </section>
+
+  <!-- POPULAR CARRIERS: Quick-select badge row -->
+  <div id="carrier-badge-row" class="carrier-badge-row" style="display:none;">
+    <div class="carrier-badge-scroll">
+      <div class="carrier-badge-wrap">
+        <div class="carrier-badge" data-key="192210" data-name="FedEx" onclick="selectQuickCarrier(192210,'FedEx')">
+          <span class="carrier-badge-label">FedEx</span>
+        </div>
+        <div class="carrier-badge" data-key="101404" data-name="UPS" onclick="selectQuickCarrier(101404,'UPS')">
+          <span class="carrier-badge-label">UPS</span>
+        </div>
+        <div class="carrier-badge" data-key="7047" data-name="DHL" onclick="selectQuickCarrier(7047,'DHL')">
+          <span class="carrier-badge-label">DHL</span>
+        </div>
+        <div class="carrier-badge" data-key="190092" data-name="USPS" onclick="selectQuickCarrier(190092,'USPS')">
+          <span class="carrier-badge-label">USPS</span>
+        </div>
+        <div class="carrier-badge" data-key="3013" data-name="China Post" onclick="selectQuickCarrier(3013,'China Post')">
+          <span class="carrier-badge-label">China Post</span>
+        </div>
+        <div class="carrier-badge" data-key="100799" data-name="Royal Mail" onclick="selectQuickCarrier(100799,'Royal Mail')">
+          <span class="carrier-badge-label">Royal Mail</span>
+        </div>
+        <div class="carrier-badge" data-key="191032" data-name="DPD" onclick="selectQuickCarrier(191032,'DPD')">
+          <span class="carrier-badge-label">DPD</span>
+        </div>
+        <div class="carrier-badge" data-key="192153" data-name="Cainiao" onclick="selectQuickCarrier(192153,'Cainiao')">
+          <span class="carrier-badge-label">Cainiao</span>
+        </div>
+        <div class="carrier-badge" data-key="100353" data-name="Ninja Van" onclick="selectQuickCarrier(100353,'Ninja Van')">
+          <span class="carrier-badge-label">Ninja Van</span>
+        </div>
+        <div class="carrier-badge" data-key="191875" data-name="J&T Express" onclick="selectQuickCarrier(191875,'J&T Express')">
+          <span class="carrier-badge-label">J&T</span>
+        </div>
+        <div class="carrier-badge" data-key="192205" data-name="YunExpress" onclick="selectQuickCarrier(192205,'YunExpress')">
+          <span class="carrier-badge-label">YunExpress</span>
+        </div>
+        <div class="carrier-badge" data-key="191600" data-name="SF Express" onclick="selectQuickCarrier(191600,'SF Express')">
+          <span class="carrier-badge-label">SF Express</span>
+        </div>
+        <div class="carrier-badge" data-key="191251" data-name="Hong Kong Post" onclick="selectQuickCarrier(191251,'Hong Kong Post')">
+          <span class="carrier-badge-label">HK Post</span>
+        </div>
+        <div class="carrier-badge" data-key="190838" data-name="Yunda" onclick="selectQuickCarrier(190838,'Yunda')">
+          <span class="carrier-badge-label">Yunda</span>
+        </div>
+        <div class="carrier-badge" data-key="191841" data-name="Yanwen" onclick="selectQuickCarrier(191841,'Yanwen')">
+          <span class="carrier-badge-label">Yanwen</span>
+        </div>
+        <div class="carrier-badge" data-key="191171" data-name="ZTO" onclick="selectQuickCarrier(191171,'ZTO')">
+          <span class="carrier-badge-label">ZTO</span>
+        </div>
+        <div class="carrier-badge" data-key="100433" data-name="GLS" onclick="selectQuickCarrier(100433,'GLS')">
+          <span class="carrier-badge-label">GLS</span>
+        </div>
+        <div class="carrier-badge" data-key="101085" data-name="OnTrac" onclick="selectQuickCarrier(101085,'OnTrac')">
+          <span class="carrier-badge-label">OnTrac</span>
+        </div>
+        <div class="carrier-badge" data-key="100492" data-name="J&T Cargo" onclick="selectQuickCarrier(100492,'J&amp;T Cargo')">
+          <span class="carrier-badge-label">J&amp;T Cargo</span>
+        </div>
+        <div class="carrier-badge" data-key="101545" data-name="Aramex" onclick="selectQuickCarrier(101545,'Aramex')">
+          <span class="carrier-badge-label">Aramex</span>
+        </div>
+        <div class="carrier-badge" data-key="100565" data-name="Australia Post" onclick="selectQuickCarrier(100565,'Australia Post')">
+          <span class="carrier-badge-label">Australia Post</span>
+        </div>
+        <div class="carrier-badge" data-key="191086" data-name="Canada Post" onclick="selectQuickCarrier(191086,'Canada Post')">
+          <span class="carrier-badge-label">Canada Post</span>
+        </div>
+        <div class="carrier-badge" data-key="100729" data-name="Ninjavan (ID)" onclick="selectQuickCarrier(100729,'Ninjavan (ID)')">
+          <span class="carrier-badge-label">Ninjavan</span>
+        </div>
+        <div class="carrier-badge" data-key="101405" data-name="YTO" onclick="selectQuickCarrier(101405,'YTO')">
+          <span class="carrier-badge-label">YTO</span>
+        </div>
+        <div class="carrier-badge" data-key="191218" data-name="Yodel" onclick="selectQuickCarrier(191218,'Yodel')">
+          <span class="carrier-badge-label">Yodel</span>
+        </div>
+        <div class="carrier-badge" data-key="101188" data-name="Hermes" onclick="selectQuickCarrier(101188,'Hermes')">
+          <span class="carrier-badge-label">Hermes</span>
+        </div>
+        <div class="carrier-badge" data-key="101396" data-name="Parcelforce" onclick="selectQuickCarrier(101396,'Parcelforce')">
+          <span class="carrier-badge-label">Parcelforce</span>
+        </div>
+        <div class="carrier-badge" data-key="190583" data-name="4PX" onclick="selectQuickCarrier(190583,'4PX')">
+          <span class="carrier-badge-label">4PX</span>
+        </div>
+        <div class="carrier-badge" data-key="101902" data-name="Colissimo" onclick="selectQuickCarrier(101902,'Colissimo')">
+          <span class="carrier-badge-label">Colissimo</span>
+        </div>
+        <div class="carrier-badge carrier-badge-all" onclick="toggleCCDropdown()">
+          <span class="carrier-badge-label">All carriers</span>
+          <svg class="carrier-badge-arrow" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 9.99l-6.6 6.6L4.83 12z"/></svg>
+        </div>
+      </div>
+    </div>
+  </div>
 
 
   <!-- WORLDWIDE: Globe + Countries -->
@@ -1161,6 +1345,8 @@ if ('scrollBehavior' in document.documentElement.style) {
     if (search) {
       search.addEventListener('input', onCCSearchInput);
     }
+    // Show the quick carrier badge row now that data is loaded
+    updateCarrierBadgeVisibility();
   });
 
   // Expose functions globally for HTML onclick
@@ -1169,6 +1355,32 @@ if ('scrollBehavior' in document.documentElement.style) {
   window.closeCCDropdown = closeCCDropdown;
   window.selectCarrier = selectCarrier;
   window.getSelectedCarrierKey = function() { return SELECTED_KEY; };
+
+  // Quick carrier badge selection
+  window.selectQuickCarrier = function(key, name) {
+    // Select the carrier (updates SELECTED_KEY, button state)
+    selectCarrier(key, name);
+    // Update badge visual state
+    var badges = document.querySelectorAll('.carrier-badge');
+    for (var i = 0; i < badges.length; i++) {
+      if (String(badges[i].getAttribute('data-key')) === String(key)) {
+        badges[i].classList.add('selected');
+      } else {
+        badges[i].classList.remove('selected');
+      }
+    }
+  };
+
+  // Show/hide the quick carrier badge row
+  function updateCarrierBadgeVisibility() {
+    var row = document.getElementById('carrier-badge-row');
+    if (!row) return;
+    if (ALL && ALL.length > 0) {
+      row.style.display = '';
+    } else {
+      row.style.display = 'none';
+    }
+  }
 })();
 
 // === LAZY-LOAD (for logos in carrier list) ===
