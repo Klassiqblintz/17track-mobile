@@ -518,7 +518,6 @@ ul,ol{list-style:none}
   color:#1A1A1A;
   margin-bottom:8px;
   letter-spacing:-.01em;
-  text-align:center;
 }
 .hiw-subtitle{
   font-size:13px;
@@ -528,35 +527,51 @@ ul,ol{list-style:none}
   max-width:420px;
   margin-left:auto;
   margin-right:auto;
-  text-align:center;
 }
 .hiw-steps{
   display:grid;
   grid-template-columns:1fr;
-  gap:40px;
+  gap:28px;
 }
 .hiw-step{
   display:flex;
-  gap:20px;
-  align-items:center;
+  gap:16px;
+  align-items:flex-start;
+  padding:16px;
+  background:#FAFAFA;
+  border-radius:12px;
+  border:1px solid #F0F0F0;
+  transition:all .2s;
 }
-.hiw-step-number{
-  font-size:64px;
-  font-weight:800;
+.hiw-step:hover{
+  background:#F8F9FA;
+  border-color:#E8E8E8;
+}
+.hiw-step-num{
+  font-size:28px;
+  font-weight:700;
   color:#003A9B;
   line-height:1;
   flex-shrink:0;
   font-variant-numeric:tabular-nums;
-  min-width:56px;
-  text-align:left;
+  min-width:40px;
+  text-align:right;
 }
-.hiw-step-icon{
-  width:140px;
-  height:140px;
-  flex-shrink:0;
-  object-fit:contain;
-  border-radius:16px;
-  display:block;
+.hiw-step-content{
+  flex:1;
+}
+.hiw-step-title{
+  font-size:15px;
+  font-weight:600;
+  color:#1A1A1A;
+  margin-bottom:4px;
+  letter-spacing:-.005em;
+}
+.hiw-step-desc{
+  font-size:13px;
+  color:#6B7280;
+  line-height:1.6;
+  margin:0;
 }
 
 /* ========== STATS BAR ========== */
@@ -913,16 +928,25 @@ ul,ol{list-style:none}
       <p class="hiw-subtitle">A shipment can change carriers—and tracking numbers—several times before it reaches you. We keep following it across every handoff and bring all updates into one timeline.</p>
       <div class="hiw-steps">
         <div class="hiw-step">
-          <div class="hiw-step-number">1</div>
-          <img src="assets/icons/step-1.png" alt="Step 1" class="hiw-step-icon">
+          <span class="hiw-step-num">01</span>
+          <div class="hiw-step-content">
+            <h3 class="hiw-step-title">Enter your tracking number</h3>
+            <p class="hiw-step-desc">Paste any tracking number above — from postal services, couriers, or e-commerce platforms. No need to guess the carrier.</p>
+          </div>
         </div>
         <div class="hiw-step">
-          <div class="hiw-step-number">2</div>
-          <img src="assets/icons/step-2.png" alt="Step 2" class="hiw-step-icon">
+          <span class="hiw-step-num">02</span>
+          <div class="hiw-step-content">
+            <h3 class="hiw-step-title">We find your carrier automatically</h3>
+            <p class="hiw-step-desc">Our system identifies every carrier in the shipment — from origin to last-mile delivery. You can also pick a carrier manually.</p>
+          </div>
         </div>
         <div class="hiw-step">
-          <div class="hiw-step-number">3</div>
-          <img src="assets/icons/step-3.png" alt="Step 3" class="hiw-step-icon">
+          <span class="hiw-step-num">03</span>
+          <div class="hiw-step-content">
+            <h3 class="hiw-step-title">Get real-time updates</h3>
+            <p class="hiw-step-desc">Every scan, every handoff, every status change — all in one place. Track packages from 3,600+ carriers across 220+ countries.</p>
+          </div>
         </div>
       </div>
     </div>
