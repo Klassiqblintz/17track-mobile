@@ -623,11 +623,11 @@ ul,ol{list-style:none}
   flex-shrink:0;
 }
 
-/* ========== TRUSTED BY: Carrier logos strip ========== */
+/* ========== TRUSTED BY: Carrier logo carousel ========== */
 .trusted-section{
-  padding:48px 16px 40px;
+  padding:48px 0 40px;
   background:#FAFAFA;
-  text-align:center;
+  overflow:hidden;
 }
 .trusted-heading{
   font-size:18px;
@@ -635,39 +635,94 @@ ul,ol{list-style:none}
   color:#1A1A1A;
   margin-bottom:4px;
   letter-spacing:-.01em;
+  text-align:center;
+  padding:0 16px;
 }
 .trusted-sub{
   font-size:12px;
   color:#6B7280;
   margin-bottom:28px;
   line-height:1.5;
+  text-align:center;
+  padding:0 16px;
 }
-.trusted-logos{
+.trusted-carousel{
+  overflow:hidden;
+  position:relative;
+  margin:0 auto;
+  max-width:560px;
+}
+.trusted-carousel::before,
+.trusted-carousel::after{
+  content:'';
+  position:absolute;
+  top:0;
+  bottom:0;
+  width:40px;
+  z-index:10;
+  pointer-events:none;
+}
+.trusted-carousel::before{
+  left:0;
+  background:linear-gradient(90deg,#FAFAFA 0%,transparent 100%);
+}
+.trusted-carousel::after{
+  right:0;
+  background:linear-gradient(270deg,#FAFAFA 0%,transparent 100%);
+}
+.trusted-carousel-track{
   display:flex;
-  flex-wrap:wrap;
+  gap:12px;
+  width:max-content;
+  animation:trustedScroll 40s linear infinite;
+}
+.trusted-carousel-track:hover{
+  animation-play-state:paused;
+}
+@keyframes trustedScroll{
+  0%{transform:translateX(0)}
+  100%{transform:translateX(-50%)}
+}
+.trusted-carousel-item{
+  flex-shrink:0;
+  width:100px;
+  height:100px;
+  background:#fff;
+  border:1px solid #F0F0F0;
+  border-radius:16px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
   justify-content:center;
   gap:8px;
-  max-width:480px;
-  margin:0 auto;
-  padding:0 8px;
+  padding:12px;
+  transition:all .2s;
+  cursor:default;
 }
-.trusted-logo-item{
-  padding:6px 14px;
-  background:#fff;
-  border:1px solid #E8E8E8;
-  border-radius:20px;
-  font-size:12px;
+.trusted-carousel-item:hover{
+  border-color:#003A9B;
+  box-shadow:0 4px 12px rgba(0,58,155,.12);
+  transform:translateY(-2px);
+}
+.trusted-carousel-item img{
+  width:48px;
+  height:48px;
+  object-fit:contain;
+  border-radius:8px;
+}
+.trusted-carousel-item span{
+  font-size:10px;
   font-weight:600;
   color:#6B7280;
-  cursor:default;
+  text-align:center;
+  line-height:1.2;
+  max-width:80px;
+  overflow:hidden;
+  text-overflow:ellipsis;
   white-space:nowrap;
-  transition:all .2s;
-  user-select:none;
 }
-.trusted-logo-item:hover{
+.trusted-carousel-item:hover span{
   color:#003A9B;
-  border-color:#003A9B;
-  background:#F0F4FF;
 }
 
 /* ========== TESTIMONIALS ========== */
@@ -969,27 +1024,47 @@ ul,ol{list-style:none}
   </section>
 
 
-  <!-- TRUSTED BY: Carrier logos strip -->
+  <!-- TRUSTED BY: Carrier logo carousel -->
   <section class="trusted-section">
     <h2 class="trusted-heading">Trusted Carriers</h2>
     <p class="trusted-sub">We integrate with all major global postal and courier services</p>
-    <div class="trusted-logos">
-      <div class="trusted-logo-item">USPS</div>
-      <div class="trusted-logo-item">FedEx</div>
-      <div class="trusted-logo-item">UPS</div>
-      <div class="trusted-logo-item">DHL</div>
-      <div class="trusted-logo-item">Royal Mail</div>
-      <div class="trusted-logo-item">China Post</div>
-      <div class="trusted-logo-item">Canada Post</div>
-      <div class="trusted-logo-item">Australia Post</div>
-      <div class="trusted-logo-item">DPD</div>
-      <div class="trusted-logo-item">GLS</div>
-      <div class="trusted-logo-item">YunExpress</div>
-      <div class="trusted-logo-item">SF Express</div>
-      <div class="trusted-logo-item">Cainiao</div>
-      <div class="trusted-logo-item">4PX</div>
-      <div class="trusted-logo-item">Aramex</div>
-      <div class="trusted-logo-item">Yanwen</div>
+    <div class="trusted-carousel">
+      <div class="trusted-carousel-track">
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/190092.png" alt="USPS"><span>USPS</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/192210.png" alt="FedEx"><span>FedEx</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/101404.png" alt="UPS"><span>UPS</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/7047.png" alt="DHL"><span>DHL</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/100799.png" alt="Royal Mail"><span>Royal Mail</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/3013.png" alt="China Post"><span>China Post</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/191086.png" alt="Canada Post"><span>Canada Post</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/100565.png" alt="Australia Post"><span>Australia Post</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/191032.png" alt="DPD"><span>DPD</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/100433.png" alt="GLS"><span>GLS</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/192205.png" alt="YunExpress"><span>YunExpress</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/191600.png" alt="SF Express"><span>SF Express</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/192153.png" alt="Cainiao"><span>Cainiao</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/190583.png" alt="4PX"><span>4PX</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/101545.png" alt="Aramex"><span>Aramex</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/191841.png" alt="Yanwen"><span>Yanwen</span></div>
+      </div>
+      <div class="trusted-carousel-track">
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/190092.png" alt="USPS"><span>USPS</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/192210.png" alt="FedEx"><span>FedEx</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/101404.png" alt="UPS"><span>UPS</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/7047.png" alt="DHL"><span>DHL</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/100799.png" alt="Royal Mail"><span>Royal Mail</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/3013.png" alt="China Post"><span>China Post</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/191086.png" alt="Canada Post"><span>Canada Post</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/100565.png" alt="Australia Post"><span>Australia Post</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/191032.png" alt="DPD"><span>DPD</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/100433.png" alt="GLS"><span>GLS</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/192205.png" alt="YunExpress"><span>YunExpress</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/191600.png" alt="SF Express"><span>SF Express</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/192153.png" alt="Cainiao"><span>Cainiao</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/190583.png" alt="4PX"><span>4PX</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/101545.png" alt="Aramex"><span>Aramex</span></div>
+        <div class="trusted-carousel-item"><img src="https://res.17track.net/asset/carrier/logo/120x120/191841.png" alt="Yanwen"><span>Yanwen</span></div>
+      </div>
     </div>
   </section>
 
