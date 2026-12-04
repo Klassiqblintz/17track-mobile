@@ -586,6 +586,327 @@ ul,ol{list-style:none}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes slideUp{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
 
+/* ========== HOW IT WORKS: 3 STEPS ========== */
+.how-it-works{
+  padding:56px 16px 48px;
+  background:#fff;
+}
+.hiw-container{
+  max-width:560px;
+  margin:0 auto;
+}
+.hiw-heading{
+  font-size:20px;
+  font-weight:600;
+  color:#1A1A1A;
+  margin-bottom:8px;
+  letter-spacing:-.01em;
+}
+.hiw-subtitle{
+  font-size:13px;
+  color:#6B7280;
+  line-height:1.65;
+  margin-bottom:36px;
+  max-width:420px;
+  margin-left:auto;
+  margin-right:auto;
+}
+.hiw-steps{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:28px;
+}
+.hiw-step{
+  display:flex;
+  gap:16px;
+  align-items:flex-start;
+  padding:16px;
+  background:#FAFAFA;
+  border-radius:12px;
+  border:1px solid #F0F0F0;
+  transition:all .2s;
+}
+.hiw-step:hover{
+  background:#F8F9FA;
+  border-color:#E8E8E8;
+}
+.hiw-step-num{
+  font-size:28px;
+  font-weight:700;
+  color:#003A9B;
+  line-height:1;
+  flex-shrink:0;
+  font-variant-numeric:tabular-nums;
+  min-width:40px;
+  text-align:right;
+}
+.hiw-step-content{
+  flex:1;
+}
+.hiw-step-title{
+  font-size:15px;
+  font-weight:600;
+  color:#1A1A1A;
+  margin-bottom:4px;
+  letter-spacing:-.005em;
+}
+.hiw-step-desc{
+  font-size:13px;
+  color:#6B7280;
+  line-height:1.6;
+  margin:0;
+}
+
+/* ========== STATS BAR ========== */
+.stats-bar{
+  padding:40px 0;
+  background:linear-gradient(135deg,#003A9B 0%,#002d7a 100%);
+}
+.stats-container{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:0;
+  max-width:560px;
+  margin:0 auto;
+  padding:0 16px;
+}
+.stat-item{
+  text-align:center;
+  flex:1;
+}
+.stat-num{
+  display:block;
+  font-size:26px;
+  font-weight:700;
+  color:#fff;
+  line-height:1.2;
+  letter-spacing:-.02em;
+}
+.stat-label{
+  display:block;
+  font-size:11px;
+  font-weight:500;
+  color:rgba(255,255,255,.65);
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  margin-top:2px;
+}
+.stat-divider{
+  width:1px;
+  height:40px;
+  background:rgba(255,255,255,.15);
+  flex-shrink:0;
+}
+
+/* ========== TRUSTED BY: Carrier logos strip ========== */
+.trusted-section{
+  padding:48px 16px 40px;
+  background:#FAFAFA;
+  text-align:center;
+}
+.trusted-heading{
+  font-size:18px;
+  font-weight:600;
+  color:#1A1A1A;
+  margin-bottom:4px;
+  letter-spacing:-.01em;
+}
+.trusted-sub{
+  font-size:12px;
+  color:#6B7280;
+  margin-bottom:28px;
+  line-height:1.5;
+}
+.trusted-logos{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  max-width:480px;
+  margin:0 auto;
+  padding:0 8px;
+}
+.trusted-logo-item{
+  padding:6px 14px;
+  background:#fff;
+  border:1px solid #E8E8E8;
+  border-radius:20px;
+  font-size:12px;
+  font-weight:600;
+  color:#6B7280;
+  cursor:default;
+  white-space:nowrap;
+  transition:all .2s;
+  user-select:none;
+}
+.trusted-logo-item:hover{
+  color:#003A9B;
+  border-color:#003A9B;
+  background:#F0F4FF;
+}
+
+/* ========== TESTIMONIALS ========== */
+.testimonial-section{
+  padding:56px 16px 48px;
+  background:#fff;
+}
+.testimonial-heading{
+  font-size:20px;
+  font-weight:600;
+  color:#1A1A1A;
+  margin-bottom:28px;
+  letter-spacing:-.01em;
+  text-align:center;
+}
+.testimonial-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:20px;
+  max-width:560px;
+  margin:0 auto;
+}
+.testimonial-card{
+  padding:20px;
+  background:#FAFAFA;
+  border-radius:12px;
+  border:1px solid #F0F0F0;
+  transition:all .2s;
+}
+.testimonial-card:hover{
+  background:#F8F9FA;
+  border-color:#E8E8E8;
+}
+.testimonial-stars{
+  font-size:14px;
+  color:#FF8C00;
+  letter-spacing:2px;
+  margin-bottom:8px;
+  line-height:1;
+}
+.testimonial-text{
+  font-size:13px;
+  color:#374151;
+  line-height:1.65;
+  font-style:italic;
+  margin:0 0 10px;
+  border-left:2px solid #FF8C00;
+  padding-left:12px;
+}
+.testimonial-author{
+  font-size:12px;
+  color:#6B7280;
+  font-style:normal;
+  font-weight:500;
+}
+
+/* ========== FAQ: ACCORDION ========== */
+.faq-section{
+  padding:56px 16px 48px;
+  background:#FAFAFA;
+}
+.faq-heading{
+  font-size:20px;
+  font-weight:600;
+  color:#1A1A1A;
+  margin-bottom:24px;
+  letter-spacing:-.01em;
+  text-align:center;
+}
+.faq-list{
+  max-width:560px;
+  margin:0 auto;
+}
+.faq-item{
+  margin-bottom:8px;
+  border-radius:10px;
+  overflow:hidden;
+  border:1px solid #E8E8E8;
+  background:#fff;
+  transition:all .2s;
+}
+.faq-item:hover{
+  border-color:#D1D5DB;
+}
+.faq-question{
+  width:100%;
+  padding:14px 16px;
+  background:none;
+  border:none;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  font-size:13px;
+  font-weight:500;
+  color:#1A1A1A;
+  text-align:left;
+  font-family:Roboto,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;
+  line-height:1.45;
+  transition:background .15s;
+}
+.faq-question:active{
+  background:#F8F9FA;
+}
+.faq-arrow{
+  font-size:18px;
+  font-weight:300;
+  color:#FF8C00;
+  flex-shrink:0;
+  transition:transform .2s, color .15s;
+  line-height:1;
+}
+.faq-item.active .faq-arrow{
+  transform:rotate(45deg);
+  color:#003A9B;
+}
+.faq-answer{
+  padding:0 16px 14px;
+  font-size:12px;
+  color:#6B7280;
+  line-height:1.65;
+  display:none;
+  padding-top:8px;
+}
+.faq-item.active .faq-answer{
+  display:block;
+}
+
+/* ========== COOPERATIVE CARRIERS: GRID LAYOUT ========== */
+.coop-grid{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:10px;
+  max-width:560px;
+  margin:0 auto;
+  padding:0 8px;
+}
+.coop-card{
+  padding:14px 12px;
+  background:#FAFAFA;
+  border:1px solid #F0F0F0;
+  border-radius:10px;
+  transition:all .2s;
+  cursor:default;
+}
+.coop-card:hover{
+  background:#F8F9FA;
+  border-color:#E8E8E8;
+  transform:translateY(-1px);
+}
+.coop-card-name{
+  font-size:13px;
+  font-weight:600;
+  color:#1A1A1A;
+  margin-bottom:4px;
+}
+.coop-card-desc{
+  font-size:11px;
+  color:#6B7280;
+  line-height:1.45;
+}
+
 /* ========== RESPONSIVE ========== */
 @media(min-width:540px){
   .hero{padding:56px 24px 48px}
@@ -595,6 +916,22 @@ ul,ol{list-style:none}
 @media(min-width:768px){
   .main{max-width:560px;margin:0 auto;box-shadow:0 0 16px rgba(0,0,0,.04)}
   .header{max-width:560px;margin:0 auto;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+  .hiw-steps{
+    grid-template-columns:1fr;
+    gap:24px;
+  }
+  .coop-grid{
+    grid-template-columns:repeat(3, 1fr);
+    gap:12px;
+  }
+  .testimonial-grid{
+    grid-template-columns:1fr;
+    gap:20px;
+    max-width:480px;
+  }
+  .stats-container{
+    padding:0 24px;
+  }
 }
 </style>
 </head>
@@ -650,6 +987,89 @@ ul,ol{list-style:none}
   </section>
 
 
+  <!-- HOW IT WORKS: 3 numbered steps -->
+  <section class="how-it-works">
+    <div class="hiw-container">
+      <h2 class="hiw-heading">One number. The whole journey.</h2>
+      <p class="hiw-subtitle">A shipment can change carriers—and tracking numbers—several times before it reaches you. We keep following it across every handoff and bring all updates into one timeline.</p>
+      <div class="hiw-steps">
+        <div class="hiw-step">
+          <span class="hiw-step-num">01</span>
+          <div class="hiw-step-content">
+            <h3 class="hiw-step-title">Enter your tracking number</h3>
+            <p class="hiw-step-desc">Paste any tracking number above — from postal services, couriers, or e-commerce platforms. No need to guess the carrier.</p>
+          </div>
+        </div>
+        <div class="hiw-step">
+          <span class="hiw-step-num">02</span>
+          <div class="hiw-step-content">
+            <h3 class="hiw-step-title">We find your carrier automatically</h3>
+            <p class="hiw-step-desc">Our system identifies every carrier in the shipment — from origin to last-mile delivery. You can also pick a carrier manually.</p>
+          </div>
+        </div>
+        <div class="hiw-step">
+          <span class="hiw-step-num">03</span>
+          <div class="hiw-step-content">
+            <h3 class="hiw-step-title">Get real-time updates</h3>
+            <p class="hiw-step-desc">Every scan, every handoff, every status change — all in one place. Track packages from 3,600+ carriers across 220+ countries.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- STATS BAR: Data-driven credibility -->
+  <section class="stats-bar">
+    <div class="stats-container">
+      <div class="stat-item">
+        <span class="stat-num">3,600+</span>
+        <span class="stat-label">Carriers Worldwide</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">220+</span>
+        <span class="stat-label">Countries &amp; Regions</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">99.9%</span>
+        <span class="stat-label">Tracking Accuracy</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">33</span>
+        <span class="stat-label">Languages Supported</span>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- TRUSTED BY: Carrier logos strip -->
+  <section class="trusted-section">
+    <h2 class="trusted-heading">Trusted Carriers</h2>
+    <p class="trusted-sub">We integrate with all major global postal and courier services</p>
+    <div class="trusted-logos">
+      <div class="trusted-logo-item">USPS</div>
+      <div class="trusted-logo-item">FedEx</div>
+      <div class="trusted-logo-item">UPS</div>
+      <div class="trusted-logo-item">DHL</div>
+      <div class="trusted-logo-item">Royal Mail</div>
+      <div class="trusted-logo-item">China Post</div>
+      <div class="trusted-logo-item">Canada Post</div>
+      <div class="trusted-logo-item">Australia Post</div>
+      <div class="trusted-logo-item">DPD</div>
+      <div class="trusted-logo-item">GLS</div>
+      <div class="trusted-logo-item">YunExpress</div>
+      <div class="trusted-logo-item">SF Express</div>
+      <div class="trusted-logo-item">Cainiao</div>
+      <div class="trusted-logo-item">4PX</div>
+      <div class="trusted-logo-item">Aramex</div>
+      <div class="trusted-logo-item">Yanwen</div>
+    </div>
+  </section>
+
+
   <!-- WORLDWIDE: Globe + Countries -->
   <section class="worldwide-section">
     <h2 class="worldwide-heading">Used in Over 220 countries and Areas</h2>
@@ -668,12 +1088,120 @@ ul,ol{list-style:none}
     </div>
   </section>
 
-  <!-- COOPERATIVE CARRIERS SECTION -->
+
+  <!-- TESTIMONIALS: User reviews -->
+  <section class="testimonial-section">
+    <h2 class="testimonial-heading">What our users say</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <blockquote class="testimonial-text">No more logging in to multiple trackers — I can now track all my shipments from multiple sources and shippers from one app. Serious time saver and unbelievably easy to use.</blockquote>
+        <div class="testimonial-author">— Sarah M., Online Seller</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <blockquote class="testimonial-text">I ordered from China and the package went through 5 different carriers. This tracker followed every single one. Best package tracking tool I have ever used.</blockquote>
+        <div class="testimonial-author">— James K., Freelancer</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <blockquote class="testimonial-text">As a small business owner, tracking hundreds of packages daily is essential. This tool saves me hours every week. The multi-carrier tracking is a game changer.</blockquote>
+        <div class="testimonial-author">— Priya R., Business Owner</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FAQ: Frequently Asked Questions -->
+  <section class="faq-section">
+    <h2 class="faq-heading">Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">How do I track a package? <span class="faq-arrow">+</span></button>
+        <div class="faq-answer">Simply enter your tracking number in the input field above and click TRACK. Our system automatically detects the carrier and pulls real-time updates from all carriers in the delivery chain — from origin to last-mile delivery.</div>
+      </div>
+      <div class="testimonial-card">
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">Can I track international packages? <span class="faq-arrow">+</span></button>
+        <div class="faq-answer">Yes! We support tracking from 3,600+ global carriers including postal services, express couriers, and e-commerce logistics. A package may change carriers several times during its journey, and we follow every handoff automatically.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">What if I don't know the carrier? <span class="faq-arrow">+</span></button>
+        <div class="faq-answer">No problem. Our system auto-detects the carrier from your tracking number. You can also click "Pick Carrier" to manually select from 3,600+ options organized by country.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">How does multi-carrier tracking work? <span class="faq-arrow">+</span></button>
+        <div class="faq-answer">When a package changes hands between carriers, each carrier assigns its own tracking number. We follow the entire chain — from origin postal service through customs, international courier, and last-mile delivery — and present everything in one unified timeline.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">Is the service free? <span class="faq-arrow">+</span></button>
+        <div class="faq-answer">Yes, our web-based tracking is completely free. You can track unlimited packages without signing up. We also offer a mobile app with push notifications and a desktop widget for your website.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">What does "Sent to airline" mean? <span class="faq-arrow">+</span></button>
+        <div class="faq-answer">It means the origin postal service has handed the package to the airline carrier. The package may take several days to reach its destination country, after which a local carrier will handle the final delivery.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question" onclick="toggleFAQ(this)">My package arrived in my country but hasn't been delivered yet. Why? <span class="faq-arrow">+</span></button>
+        <div class="faq-answer">This usually means the package is with the local postal service or a local courier for final delivery. Customs clearance may also be in progress. You can continue tracking for the most up-to-date status.</div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- COOPERATIVE CARRIERS: Updated with grid layout -->
   <section class="coop-section">
     <h2 class="coop-heading">Cooperative carriers</h2>
     <p class="coop-subtitle">More timely, detailed and accurate tracking information</p>
-    <div class="coop-illustration">
-      <img src="assets/illustration_carrier.webp" alt="Cooperative carriers illustration" style="width:100%;max-width:340px;height:auto;display:block;margin:0 auto;">
+    <div class="coop-grid">
+      <div class="coop-card">
+        <div class="coop-card-name">USPS</div>
+        <div class="coop-card-desc">United States Postal Service — domestic and international mail delivery, priority and express shipping.</div>
+      </div>
+      <div class="coop-card">
+        <div class="coop-card-name">FedEx</div>
+        <div class="coop-card-desc">Global express delivery — packages, documents, freight, and supply chain solutions worldwide.</div>
+      </div>
+      <div class="coop-card">
+        <div class="coop-card-name">UPS</div>
+        <div class="coop-card-desc">Package and freight delivery, supply chain management, and logistics services across 200+ countries.</div>
+      </div>
+      <div class="coop-card">
+        <div class="coop-card-name">DHL Express</div>
+        <div class="coop-card-desc">International express shipping, global freight, and e-commerce delivery with real-time tracking.</div>
+      </div>
+      <div class="coop-card">
+        <div class="coop-card-name">Royal Mail</div>
+        <div class="coop-card-desc">The United Kingdom's postal service — domestic and international mail with tracked delivery options.</div>
+      </div>
+      <div class="coop-card">
+        <div class="coop-card-name">China Post</div>
+        <div class="coop-card-desc">China's national postal service — ePacket, registered air mail, and economy shipping from China.</div>
+      </div>
+      <div class="coop-card">
+        <div class="coop-card-name">Cainiao</div>
+        <div class="coop-card-desc">Alibaba's logistics network — cross-border and domestic delivery for e-commerce shipments.</div>
+      </div>
+      <div class="coop-card">
+        <div class="coop-card-name">YunExpress</div>
+        <div class="coop-card-desc">Chinese logistics provider specializing in cross-border e-commerce delivery to Europe and the Americas.</div>
+      </div>
+      <div class="coop-card">
+        <div class="coop-card-name">4PX</div>
+        <div class="coop-card-desc">China-based global logistics — express, standard, and economy shipping for cross-border commerce.</div>
+      </div>
+      <div class="coop-card">
+        <div class="coop-card-name">Canada Post</div>
+        <div class="coop-card-desc">Canada's national postal carrier — domestic delivery and international shipping services.</div>
+      </div>
+      <div class="coop-card">
+        <div class="coop-card-name">Aramex</div>
+        <div class="coop-card-desc">Middle East-based global express and freight — regional expertise across MENA and beyond.</div>
+      </div>
+      <div class="coop-card">
+        <div class="coop-card-name">Yanwen</div>
+        <div class="coop-card-desc">Chinese logistics specialist — economy and express shipping for cross-border e-commerce.</div>
+      </div>
     </div>
   </section>
 
@@ -1190,6 +1718,23 @@ window.addEventListener('DOMContentLoaded', function() {
     })(imgs[i]);
   }
 });
+
+// === FAQ TOGGLER ===
+function toggleFAQ(btn) {
+  var item = btn.parentElement;
+  var wasActive = item.classList.contains('active');
+  // Close all
+  var allItems = document.querySelectorAll('.faq-item');
+  for (var i = 0; i < allItems.length; i++) {
+    allItems[i].classList.remove('active');
+    allItems[i].querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+  }
+  // Toggle clicked
+  if (!wasActive) {
+    item.classList.add('active');
+    btn.setAttribute('aria-expanded', 'true');
+  }
+}
 
 // === PREVENT ZOOM ON DOUBLE TAP (mobile) ===
 (function() {
