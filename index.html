@@ -153,12 +153,12 @@ ul,ol{list-style:none}
   letter-spacing:.5px;
 }
 .btn-track{
-  width:100%;
+  flex:1;
   height:48px;
   background:#ff8c00;
   color:#fff;
   border:none;
-  border-radius:4px;
+  border-radius:0 4px 4px 0;
   font-size:18px;
   font-weight:600;
   cursor:pointer;
@@ -166,6 +166,181 @@ ul,ol{list-style:none}
   transition:background .15s,box-shadow .15s;
   letter-spacing:1px;
   box-shadow:0 5px 16px 0 rgba(255,112,0,.32);
+}
+.btn-track:first-child{
+  border-radius:4px;
+}
+.btn-track:hover{
+  background:#e87e00;
+  box-shadow:0 6px 18px 0 rgba(255,112,0,.4);
+}
+.btn-track:active{
+  background:#cc7100;
+  transform:scale(.99);
+}
+.btn-track svg{
+  width:22px;height:22px;fill:#fff;
+}
+
+/* ── Pick Carrier button ── */
+.btn-pick-carrier{
+  height:48px;
+  min-width:48px;
+  padding:0 14px;
+  background:#fff;
+  border:2px solid #ff8c00;
+  border-radius:4px 0 0 4px;
+  font-size:13px;
+  font-weight:600;
+  color:#ff8c00;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  transition:background .15s,color .15s,border-color .15s;
+  font-family:Roboto,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;
+  white-space:nowrap;
+  outline:none;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.btn-pick-carrier:hover{
+  background:#ff8c00;
+  color:#fff;
+}
+.btn-pick-carrier:active{
+  background:#e87e00;
+}
+.btn-pick-carrier .pc-arrow{
+  width:18px;height:18px;
+  transition:transform .2s;
+}
+.btn-pick-carrier .pc-arrow.down{
+  transform:rotate(180deg);
+}
+.btn-pick-carrier .pc-label{
+  font-size:13px;font-weight:600;color:#ff8c00;
+}
+.btn-pick-carrier:hover .pc-label,
+.btn-pick-carrier:active .pc-label{
+  color:#fff;
+}
+.btn-pick-carrier .pc-selected{
+  font-size:12px;font-weight:400;color:#ff8c00;margin-left:2px;
+  max-width:80px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  display:inline-block;
+}
+.btn-pick-carrier:hover .pc-selected,
+.btn-pick-carrier:active .pc-selected{
+  color:#fff;
+}
+
+/* ── Carrier dropdown (toggled by Pick Carrier) ── */
+#cc-wrap{
+  position:absolute;
+  top:100%;
+  left:0;
+  width:100%;
+  z-index:1000;
+  display:none;
+}
+#cc-wrap.show{
+  display:block;
+}
+#cc-dd-inner{
+  background:#fff;
+  border-radius:8px;
+  box-shadow:0 4px 20px rgba(0,0,0,.15);
+  max-height:260px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  font-family:Roboto,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif;
+}
+#cc-search{
+  width:100%;
+  padding:10px 12px;
+  font-size:14px;
+  color:#222;
+  background:#fafafa;
+  border:none;
+  border-bottom:1px solid #e0e0e0;
+  outline:none;
+  font-family:Roboto,sans-serif;
+  box-sizing:border-box;
+}
+#cc-search:focus{
+  background:#fff;
+}
+#cc-search::placeholder{
+  color:#888;
+}
+#cc-list{
+  flex:1;
+  overflow-y:auto;
+  -webkit-overflow-scrolling:touch;
+}
+.cc-item{
+  padding:10px 14px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:14px;
+  color:#222;
+  border-bottom:1px solid #f0f0f0;
+  transition:background .1s;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.cc-item:last-child{
+  border-bottom:none;
+}
+.cc-item:hover,.cc-item:active{
+  background:#f5f8fc;
+}
+.cc-item.selected{
+  background:#f0f4fa;
+  color:#0645A5;
+  font-weight:600;
+}
+.cc-item .cc-icon{
+  width:28px;height:28px;
+  background:#f5f5f5;
+  border-radius:4px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+  font-weight:700;
+  color:#bbb;
+  flex-shrink:0;
+  overflow:hidden;
+  position:relative;
+}
+.cc-item .cc-icon img{
+  width:28px;height:28px;
+  object-fit:contain;
+  position:absolute;
+  top:0;left:0;
+  opacity:0;
+}
+.cc-item .cc-name{
+  flex:1;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.cc-item .cc-check{
+  width:18px;height:18px;
+  flex-shrink:0;
+  fill:transparent;
+  transition:fill .15s;
+}
+.cc-item.selected .cc-check{
+  fill:#0645A5;
 }
 .btn-track:hover{
   background:#e87e00;
@@ -434,14 +609,29 @@ ul,ol{list-style:none}
   </section>
 
   <!-- TRACK INPUT -->
-  <section class="track-section">
+  <section class="track-section" style="position:relative;">
     <div class="track-input-wrap">
       <input type="text" class="track-input" id="trackInput" placeholder="Enter tracking number (e.g. YT2623400706209603)" spellcheck="false" autocomplete="off">
     </div>
-    <button class="btn-track" id="btnTrack" onclick="doTrack()">
-      <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.98 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14.5z"/></svg>
-      TRACK
-    </button>
+    <div style="display:flex;gap:0;align-items:stretch;position:relative;">
+      <!-- Pick Carrier button -->
+      <button class="btn-pick-carrier" id="btnPickCarrier" onclick="toggleCCDropdown()">
+        <svg class="pc-arrow" viewBox="0 0 24 24" fill="currentColor"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 9.99l-6.6 6.6L4.83 12z"/></svg>
+        <span class="pc-label">Pick Carrier</span>
+      </button>
+      <!-- TRACK button -->
+      <button class="btn-track" id="btnTrack" onclick="doTrack()">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.98 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14.5z"/></svg>
+        TRACK
+      </button>
+      <!-- Carrier dropdown -->
+      <div id="cc-wrap">
+        <div id="cc-dd-inner">
+          <input type="text" id="cc-search" placeholder="Search carrier..." autocomplete="off">
+          <div id="cc-list"></div>
+        </div>
+      </div>
+    </div>
   </section>
 
 
@@ -667,6 +857,253 @@ document.getElementById('trackInput').addEventListener('keydown', (e) => {
 if ('scrollBehavior' in document.documentElement.style) {
   document.documentElement.style.scrollBehavior = 'smooth';
 }
+
+// === PICK CARRIER BUTTON ===
+(function() {
+  var ALL = [];
+  var SELECTED_KEY = null;
+  var SELECTED_NAME = null;
+  var IS_OPEN = false;
+  var CC_LIST = null;
+  var CC_SEARCH = null;
+  var CC_WRAP = null;
+  var BTN_PICK = null;
+
+  // Load carrier data from 17TRACK CDN
+  function loadCarriers(callback) {
+    // Try CDN first
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', 'https://res.17track.net/asset/carrier/info/carrier.all.js', true);
+    xhr.onload = function() {
+      try {
+        var txt = xhr.responseText;
+        var ri = txt.indexOf('return [');
+        if (ri < 0) { throw new Error('No return [ found]'); }
+        var depth = 0;
+        var end = ri;
+        for (var i = ri; i < txt.length; i++) {
+          if (txt[i] === '[') depth++;
+          if (txt[i] === ']') { depth--; if (depth === 0) { end = i; break; } }
+        }
+        var jsonStr = txt.substring(ri + 7, end + 1);
+        // Fix unescaped single quotes
+        jsonStr = jsonStr.replace(/'/g, '\u0027');
+        ALL = JSON.parse(jsonStr);
+        callback(null);
+      } catch(e) {
+        // Fallback to local JSON
+        loadLocalCarriers(callback);
+      }
+    };
+    xhr.onerror = function() { loadLocalCarriers(callback); };
+    xhr.timeout = 8000;
+    xhr.ontimeout = function() { loadLocalCarriers(callback); };
+    xhr.send();
+  }
+
+  function loadLocalCarriers(callback) {
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', 'carriers.json', true);
+    xhr.onload = function() {
+      try {
+        ALL = JSON.parse(xhr.responseText);
+        callback(null);
+      } catch(e) {
+        callback(e);
+      }
+    };
+    xhr.onerror = function() { callback(new Error('Failed to load carriers')); };
+    xhr.send();
+  }
+
+  function esc(s) {
+    return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  function toggleCCDropdown() {
+    if (IS_OPEN) {
+      closeCCDropdown();
+      return;
+    }
+    openCCDropdown();
+  }
+
+  function openCCDropdown() {
+    IS_OPEN = true;
+    var wrap = document.getElementById('cc-wrap');
+    var search = document.getElementById('cc-search');
+    var list = document.getElementById('cc-list');
+    var btn = document.getElementById('btnPickCarrier');
+    if (!wrap || !search || !list || !btn) return;
+
+    CC_WRAP = wrap;
+    CC_SEARCH = search;
+    CC_LIST = list;
+    BTN_PICK = btn;
+
+    wrap.classList.add('show');
+    search.value = SELECTED_NAME || '';
+    search.focus();
+
+    // Update button appearance
+    var label = btn.querySelector('.pc-label');
+    if (label) label.style.display = 'none';
+
+    // Render all carriers
+    renderCCList(ALL);
+
+    // Close on outside click
+    document.addEventListener('click', onCCOutsideClick);
+    document.addEventListener('keydown', onCCKeydown);
+  }
+
+  function closeCCDropdown() {
+    IS_OPEN = false;
+    if (CC_WRAP) CC_WRAP.classList.remove('show');
+    if (BTN_PICK) {
+      var label = BTN_PICK.querySelector('.pc-label');
+      if (label) label.style.display = '';
+    }
+    document.removeEventListener('click', onCCOutsideClick);
+    document.removeEventListener('keydown', onCCKeydown);
+  }
+
+  function onCCOutsideClick(e) {
+    if (CC_WRAP && !CC_WRAP.contains(e.target) && !BTN_PICK.contains(e.target)) {
+      closeCCDropdown();
+    }
+  }
+
+  function onCCKeydown(e) {
+    if (e.key === 'Escape') {
+      closeCCDropdown();
+    }
+  }
+
+  function renderCCList(carriers) {
+    var list = CC_LIST;
+    if (!list) return;
+
+    var html = '';
+    for (var i = 0; i < carriers.length; i++) {
+      var c = carriers[i];
+      var name = c._name || ('Carrier ' + c.key);
+      var isSelected = String(c.key) === SELECTED_KEY;
+      var cls = isSelected ? ' cc-item selected' : ' cc-item';
+
+      // Initial for fallback
+      var ini = name.charAt(0).toUpperCase();
+      // Logo URL
+      var logoUrl = 'https://res.17track.net/asset/carrier/logo/120x120/' + String(c.key) + '.png';
+
+      html += '<div class="' + cls + '" data-key="' + esc(String(c.key)) + '" onclick="selectCarrier(' + String(c.key) + ',\'' + esc(name).replace(/'/g, "\\'") + '\')">';
+      html += '<div class="cc-icon"><img src="about:blank" alt="" data-lz="' + esc(logoUrl) + '" style="width:28px;height:28px;object-fit:contain;position:absolute;top:0;left:0;opacity:0;"><span>' + esc(ini) + '</span></div>';
+      html += '<span class="cc-name">' + esc(name) + '</span>';
+      html += '<svg class="cc-check" viewBox="0 0 24 24" width="18" height="18"><path d="M9 16.17L4.83 12l-1.41 1.41L9 19 21 6.99 19.59 5.58 9 16.17z"/></svg>';
+      html += '</div>';
+    }
+    list.innerHTML = html;
+
+    // Lazy load logos
+    var imgs = list.querySelectorAll('[data-lz]');
+    for (var i = 0; i < imgs.length; i++) {
+      (function(img) {
+        var url = img.getAttribute('data-lz');
+        if (!url) return;
+        var testImg = new Image();
+        testImg.onload = function() {
+          img.src = url;
+          img.style.opacity = '1';
+        };
+        testImg.onerror = function() {
+          // Keep the initial fallback
+        };
+        testImg.src = url;
+      })(imgs[i]);
+    }
+  }
+
+  // Global function for onclick
+  window.selectCarrier = function(key, name) {
+    SELECTED_KEY = String(key);
+    SELECTED_NAME = name;
+
+    // Update button
+    var btn = document.getElementById('btnPickCarrier');
+    if (btn) {
+      var label = btn.querySelector('.pc-label');
+      if (label) {
+        label.textContent = name;
+        label.style.display = '';
+      }
+      var arrow = btn.querySelector('.pc-arrow');
+      if (arrow) arrow.classList.add('down');
+    }
+
+    // Highlight selected item
+    var items = CC_LIST ? CC_LIST.querySelectorAll('.cc-item') : [];
+    for (var i = 0; i < items.length; i++) {
+      items[i].classList.remove('selected');
+      if (items[i].getAttribute('data-key') === String(key)) {
+        items[i].classList.add('selected');
+      }
+    }
+
+    // Close dropdown after brief delay so user can see selection
+    setTimeout(function() { closeCCDropdown(); }, 250);
+  };
+
+  // Search input handler
+  function onCCSearchInput() {
+    var q = CC_SEARCH ? CC_SEARCH.value.trim() : '';
+    if (!q) {
+      renderCCList(ALL);
+      return;
+    }
+    var term = q.toLowerCase();
+    var filtered = [];
+    for (var i = 0; i < ALL.length; i++) {
+      var c = ALL[i];
+      var name = (c._name || '').toLowerCase();
+      var key = String(c.key).toLowerCase();
+      if (name.indexOf(term) !== -1 || key.indexOf(term) !== -1) {
+        filtered.push(c);
+      }
+    }
+    renderCCList(filtered);
+  }
+
+  // Initialize after load
+  loadCarriers(function(err) {
+    if (err) {
+      console.error('[PickCarrier] Failed to load carriers:', err.message);
+      return;
+    }
+    // Setup search listener
+    var search = document.getElementById('cc-search');
+    if (search) {
+      search.addEventListener('input', onCCSearchInput);
+    }
+  });
+})();
+
+// === LAZY-LOAD (for logos in carrier list) ===
+window.addEventListener('DOMContentLoaded', function() {
+  var imgs = document.querySelectorAll('[data-lz]');
+  for (var i = 0; i < imgs.length; i++) {
+    (function(img) {
+      var url = img.getAttribute('data-lz');
+      if (!url) return;
+      var testImg = new Image();
+      testImg.onload = function() {
+        img.src = url;
+        img.style.opacity = '1';
+      };
+      testImg.onerror = function() {};
+      testImg.src = url;
+    })(imgs[i]);
+  }
+});
 
 // === PREVENT ZOOM ON DOUBLE TAP (mobile) ===
 (function() {
