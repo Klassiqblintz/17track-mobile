@@ -947,13 +947,45 @@ if ('scrollBehavior' in document.documentElement.style) {
   }
 
   function openCCDropdown() {
-    IS_OPEN = true;
+    if (IS_OPEN) {
+      closeCCDropdown();
+      return;
+    }
     var wrap = document.getElementById('cc-wrap');
     var search = document.getElementById('cc-search');
     var list = document.getElementById('cc-list');
     var btn = document.getElementById('btnPickCarrier');
     if (!wrap || !search || !list || !btn) return;
 
+    // If data hasn't loaded yet, wait for it
+    if (!ALL || ALL.length === 0) {
+      // Show loading state
+      var label = btn.querySelector('.pc-label');
+      if (label) label.textContent = 'Loading...';
+      loadCarriers(function(err) {
+        if (err) {
+          console.error('[PickCarrier] Failed to load:', err.message);
+          if (label) label.textContent = 'Pick Carrier';
+          return;
+        }
+        // Retry opening the dropdown
+        IS_OPEN = true;
+        CC_WRAP = wrap;
+        CC_SEARCH = search;
+        CC_LIST = list;
+        BTN_PICK = btn;
+        wrap.classList.add('show');
+        search.value = SELECTED_NAME || '';
+        search.focus();
+        if (label) label.style.display = 'none';
+        renderCCList(ALL);
+        document.addEventListener('click', onCCOutsideClick);
+        document.addEventListener('keydown', onCCKeydown);
+      });
+      return;
+    }
+
+    IS_OPEN = true;
     CC_WRAP = wrap;
     CC_SEARCH = search;
     CC_LIST = list;
