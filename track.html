@@ -291,7 +291,7 @@ ul,ol{list-style:none}
 // === 1. DYNAMIC TRACKING DATA (from Supabase) ===
 var TRACKING = {
   trackingNo: '',
-  statusName: 'Pending',
+  statusName: 'Label Created',
   statusDays: '',
   statusDaysRaw: 0,
   syncTime: '',
@@ -375,50 +375,50 @@ function buildTrackingData(row) {
   var recipientFull = (recipientCity || '') + (recipientCountry ? ', ' + recipientCountry : '');
 
   // Build milestones — always starts with "Label created", then each stage only shows up to current status
-  var status = (row.status || 'pending').toLowerCase();
+  var status = (row.status || 'label-created').toLowerCase();
   var milestones = [];
   var now = new Date();
-  var shipDate = row.shipping_datetime ? row.shipping_datetime.split('T')[0].replace(/-/g,'-') : '';
+  var shipDate = row.shipping_datetime ? row.shipping_datetime.split('T')[0] : '';
 
   if (status === 'delivered') {
     milestones = [
-      { label: 'Label created', date: shipDate, done: true },
-      { label: 'Picked up', date: shipDate, done: true },
-      { label: 'In transit', date: shipDate, done: true },
-      { label: 'Out for delivery', date: shipDate, done: true },
+      { label: 'Label Created', date: shipDate, done: true },
+      { label: 'Picked Up', date: shipDate, done: true },
+      { label: 'In Transit', date: shipDate, done: true },
+      { label: 'Out for Delivery', date: shipDate, done: true },
       { label: 'Delivered', date: shipDate, done: true }
     ];
   } else if (status === 'out-for-delivery') {
     milestones = [
-      { label: 'Label created', date: shipDate, done: true },
-      { label: 'Picked up', date: shipDate, done: true },
-      { label: 'In transit', date: shipDate, done: true },
-      { label: 'Out for delivery', date: shipDate, done: true },
+      { label: 'Label Created', date: shipDate, done: true },
+      { label: 'Picked Up', date: shipDate, done: true },
+      { label: 'In Transit', date: shipDate, done: true },
+      { label: 'Out for Delivery', date: shipDate, done: true },
       { label: 'Delivered', date: '', done: false }
     ];
   } else if (status === 'in-transit') {
     milestones = [
-      { label: 'Label created', date: shipDate, done: true },
-      { label: 'Picked up', date: shipDate, done: true },
-      { label: 'In transit', date: shipDate, done: true },
-      { label: 'Out for delivery', date: '', done: false },
+      { label: 'Label Created', date: shipDate, done: true },
+      { label: 'Picked Up', date: shipDate, done: true },
+      { label: 'In Transit', date: shipDate, done: true },
+      { label: 'Out for Delivery', date: '', done: false },
       { label: 'Delivered', date: '', done: false }
     ];
-  } else if (status === 'exception') {
+  } else if (status === 'picked-up') {
     milestones = [
-      { label: 'Label created', date: shipDate, done: true },
-      { label: 'Picked up', date: shipDate, done: true },
-      { label: 'In transit', date: shipDate, done: true },
-      { label: 'Out for delivery', date: shipDate, done: true },
-      { label: 'Delivered', date: shipDate, done: true }
+      { label: 'Label Created', date: shipDate, done: true },
+      { label: 'Picked Up', date: shipDate, done: true },
+      { label: 'In Transit', date: '', done: false },
+      { label: 'Out for Delivery', date: '', done: false },
+      { label: 'Delivered', date: '', done: false }
     ];
   } else {
-    // pending or label-created — only show first stage
+    // label-created — only show first stage
     milestones = [
-      { label: 'Label created', date: shipDate, done: false },
-      { label: 'Picked up', date: '', done: false },
-      { label: 'In transit', date: '', done: false },
-      { label: 'Out for delivery', date: '', done: false },
+      { label: 'Label Created', date: shipDate, done: true },
+      { label: 'Picked Up', date: '', done: false },
+      { label: 'In Transit', date: '', done: false },
+      { label: 'Out for Delivery', date: '', done: false },
       { label: 'Delivered', date: '', done: false }
     ];
   }
@@ -454,7 +454,7 @@ function buildTrackingData(row) {
 
   var trackingData = {
     trackingNo: row.tracking_number || '',
-    statusName: row.status || 'pending',
+    statusName: row.status || 'label-created',
     statusDays: days + ' Days',
     statusDaysRaw: days,
     syncTime: row.updated_at || row.created_at || '',
@@ -577,16 +577,30 @@ async function loadTrackingData() {
 }
 
 // === 2. STATUS COLOR MAP ===
+function formatStatusName(s) {
+  var names = {
+    'label-created': 'Label Created',
+    'picked-up': 'Picked Up',
+    'in-transit': 'In Transit',
+    'out-for-delivery': 'Out for Delivery',
+    'delivered': 'Delivered',
+    'exception': 'Exception'
+  };
+  return names[s] || s;
+}
+
 function statusColor(name) {
   var s = (name || '').toLowerCase();
   if (s.indexOf('delivered') !== -1) return '#28B446';
-  if (s.indexOf('transit') !== -1) return '#0645A5';
-  if (s.indexOf('exception') !== -1 || s.indexOf('pending') !== -1 || s.indexOf('hold') !== -1) return '#FF8A00';
+  if (s.indexOf('transit') !== -1 || s.indexOf('in transit') !== -1) return '#0645A5';
+  if (s.indexOf('out for delivery') !== -1) return '#E67E22';
+  if (s.indexOf('exception') !== -1 || s.indexOf('label created') !== -1) return '#777777';
   return '#777777';
 }
 
 // === 3. RENDER: SHIPMENT SUMMARY ===
 function renderSummary(d) {
+  var displayStatus = formatStatusName(d.statusName);
   var c = statusColor(d.statusName);
   return (
     '<div class="t-summary">' +
@@ -597,7 +611,7 @@ function renderSummary(d) {
             '<div class="t-tracking-no">' + esc(d.trackingNo) + '</div>' +
             '<div class="t-copy-btn" onclick="copyTrackingNo()" title="Copy"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#333" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="1.5"/><path d="M5 15V5a1 1 0 0 1 1-1h9"/></svg></div>' +
           '</div>' +
-          '<div class="t-status-text" style="color:' + c + '">' + esc(d.statusName) + ' (' + esc(d.statusDays) + ')</div>' +
+          '<div class="t-status-text" style="color:' + c + '">' + esc(displayStatus) + ' (' + esc(d.statusDays) + ')</div>' +
         '</div>' +
         '<div class="t-carrier-badge">' + esc(d.firstCarrier) + '</div>' +
         '<div class="t-edit-btn" onclick="openModal(\'memo\')" title="Edit memo"><svg viewBox="0 0 24 24" width="22" height="22" fill="#333"><path d="M17 3a2.85 2.85 0 0 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg></div>' +
@@ -681,7 +695,7 @@ function renderTabs(d) {
   // Build shipment info rows from admin portal data
   var infoRows = [
     ['Tracking No.', d.trackingNo],
-    ['Status', d.statusName],
+    ['Status', formatStatusName(d.statusName)],
     ['Service Type', d.serviceType || '—'],
     ['Order ID', d.orderID || '—'],
     ['Reference PO', d.refPONumber || '—'],
