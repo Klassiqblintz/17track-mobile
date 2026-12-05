@@ -139,43 +139,80 @@ input,button,select,textarea{font-family:inherit;outline:none;border:none}
   .form-grid{grid-template-columns:1fr}
 }
 @media(max-width:768px){
-  .admin-sidebar{display:none}
+  .admin-sidebar{
+    display:flex;
+    position:fixed;
+    top:0;left:0;bottom:0;
+    width:280px;
+    transform:translateX(-100%);
+    transition:transform .25s ease;
+    z-index:9999;
+  }
+  .admin-sidebar.open{
+    transform:translateX(0);
+    box-shadow:4px 0 20px rgba(0,0,0,.4);
+  }
   .admin-main{margin-left:0}
   .admin-content{padding:16px}
   .form-section-body{padding:16px}
+  /* Mobile sidebar overlay */
+  .sidebar-overlay{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.5);
+    z-index:9998;
+  }
+  .sidebar-overlay.show{display:block}
+  /* Mobile sidebar toggle */
+  .sidebar-toggle{
+    display:block;
+    background:none;
+    border:none;
+    color:#fff;
+    padding:8px;
+    cursor:pointer;
+  }
+  .sidebar-toggle svg{width:22px;height:22px;stroke:currentColor;stroke-width:2;fill:none}
+  .topbar-title{padding-left:8px}
+}
+@media(min-width:769px){
+  .sidebar-toggle{display:none}
 }
 </style>
 </head>
 <body>
 
 <div class="admin-layout">
+  <!-- SIDEBAR OVERLAY (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
   <!-- SIDEBAR -->
-  <aside class="admin-sidebar">
+  <aside class="admin-sidebar" id="adminSidebar">
     <div class="sidebar-header">
       <div class="sidebar-brand"><span class="orange">GLOBAL</span>TRACK 2017</div>
     </div>
     <nav class="sidebar-nav">
-      <a href="#" onclick="switchPage('dashboard',this)">
+      <a href="#" onclick="switchPage('dashboard',this);toggleSidebar();return false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
         Dashboard
       </a>
-      <a href="#" onclick="switchPage('allShipments',this)">
+      <a href="#" onclick="switchPage('allShipments',this);toggleSidebar();return false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="1.5"/><path d="M16 8h4l1.5 1.5V19.5a1.5 1.5 0 0 1-1.5 1.5H16"/><circle cx="7.5" cy="14.5" r="1.5"/><circle cx="12" cy="14.5" r="1.5"/></svg>
         All Shipments
       </a>
-      <a href="#" onclick="switchPage('create',this)">
+      <a href="#" onclick="switchPage('create',this);toggleSidebar();return false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
         Create Shipment
       </a>
-      <a href="#">
+      <a href="#" onclick="switchPage('trackingHistory',this);toggleSidebar();return false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l3 3"/></svg>
         Tracking History
       </a>
-      <a href="#">
+      <a href="#" onclick="switchPage('carriers',this);toggleSidebar();return false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
         Carriers
       </a>
-      <a href="#">
+      <a href="#" onclick="switchPage('settings',this);toggleSidebar();return false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2.2-.49l-.33-.27a2 2 0 0 0-2.83.14l-.17.17a2 2 0 0 0 .14 2.83l.27.33a2 2 0 0 1 .49 2.2l-.25.43a2 2 0 0 1-1.73 1H2.18a2 2 0 0 0-2 2v.44a2 2 0 0 0 2 2h.18a2 2 0 0 1 1.73 1l.25.43a2 2 0 0 1-.14 2.2l-.33.27a2 2 0 0 0-.14 2.83l.17.17a2 2 0 0 0 2.83-.14l.33-.27a2 2 0 0 1 2.2-.49l.43.25a2 2 0 0 1 1.73 1H19.82a2 2 0 0 0 2-2v-.18a2 2 0 0 1-1.73-1l-.25-.43a2 2 0 0 1 .14-2.2l.33-.27a2 2 0 0 0 .14-2.83l-.17-.17a2 2 0 0 0-2.83.14l-.33.27a2 2 0 0 1-2.2.49l-.43-.25a2 2 0 0 1-1.73-1H4.18a2 2 0 0 0-2-2v-.44a2 2 0 0 0 2-2h.18a2 2 0 0 1 1.73-1l.25-.43a2 2 0 0 1 .14-2.2l-.33-.27a2 2 0 0 0-.14-2.83l.17-.17a2 2 0 0 0 2.83.14l.33.27a2 2 0 0 1 2.2.49l.43-.25a2 2 0 0 1 1.73-1H19.82a2 2 0 0 0 2-2v-.44a2 2 0 0 0-2-2h-.18a2 2 0 0 1-1.73-1l-.25-.43a2 2 0 0 1 .14-2.2l.33-.27a2 2 0 0 0 .14-2.83l-.17-.17a2 2 0 0 0-2.83.14l-.33.27a2 2 0 0 1-2.2-.49l-.43-.25a2 2 0 0 1-1.73-1H4.18a2 2 0 0 1 0-4h15.64z"/><path d="m14.5 14.5 6-6"/></svg>
         Settings
       </a>
@@ -187,6 +224,9 @@ input,button,select,textarea{font-family:inherit;outline:none;border:none}
   <div class="admin-main">
     <!-- TOP BAR -->
     <div class="admin-topbar">
+      <button class="sidebar-toggle" onclick="toggleSidebar()" title="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
       <div class="topbar-title" id="pageTitle">Dashboard</div>
       <div class="topbar-actions">
         <button class="btn btn-outline btn-sm" onclick="goToHome()">
@@ -1223,6 +1263,27 @@ function openModal(id) {
 function closeModal(id) {
   document.getElementById(id).classList.remove('show');
 }
+
+// === MOBILE SIDEBAR ===
+function toggleSidebar() {
+  var sidebar = document.getElementById('adminSidebar');
+  var overlay = document.getElementById('sidebarOverlay');
+  if (sidebar && overlay) {
+    sidebar.classList.toggle('open');
+    overlay.classList.toggle('show');
+    document.body.style.overflow = sidebar.classList.contains('open') ? 'hidden' : '';
+  }
+}
+
+// Close sidebar on escape key
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') {
+    var sidebar = document.getElementById('adminSidebar');
+    if (sidebar && sidebar.classList.contains('open')) {
+      toggleSidebar();
+    }
+  }
+});
 
 // === EDIT / DELETE SHIPMENTS ===
 var currentEditIndex = -1;

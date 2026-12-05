@@ -1243,20 +1243,35 @@ var SUPABASE_URL = 'https://bfhihoqbzqwdntlfgove.supabase.co';
 var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJmaGlob3FienF3ZG50bGZnb3ZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzOTIyNjAsImV4cCI6MjExMTk2ODI2MH0.E1P3Nj-CzfyqBHqQSrD3ko95bKRM5-ArIcL2JLKAf3c';
 var supabaseClient = null;
 
-// Load Supabase client
+// Load Supabase client with multiple CDN fallbacks
 function initSupabase() {
-  var script = document.createElement('script');
-  script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js';
-  script.onload = function() {
-    if (typeof window.supabase !== 'undefined') {
-      supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
-      console.log('Supabase loaded on homepage');
+  var cdnUrls = [
+    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js',
+    'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.min.js',
+    'https://esm.sh/@supabase/supabase-js@2'
+  ];
+  var idx = 0;
+
+  function tryNext() {
+    if (idx >= cdnUrls.length) {
+      console.warn('All Supabase CDNs failed — tracking will still work but without DB lookup');
+      return;
     }
-  };
-  script.onerror = function() {
-    console.warn('Supabase CDN failed — tracking will still work but without DB lookup');
-  };
-  document.head.appendChild(script);
+    var script = document.createElement('script');
+    script.src = cdnUrls[idx];
+    script.onload = function() {
+      if (typeof window.supabase !== 'undefined' || typeof window.Supabase !== 'undefined') {
+        supabaseClient = (window.supabase || window.Supabase).createClient(SUPABASE_URL, SUPABASE_ANON);
+        console.log('Supabase loaded from CDN');
+      }
+    };
+    script.onerror = function() {
+      idx++;
+      tryNext();
+    };
+    document.head.appendChild(script);
+  }
+  tryNext();
 }
 initSupabase();
 
@@ -1321,9 +1336,10 @@ async function doTrack() {
     carrierKey = window.getSelectedCarrierKey ? window.getSelectedCarrierKey() : null;
   }
 
+  var trackingNum = nums[0].trim();
+
   // If we have Supabase, look up the tracking number first
   if (supabaseClient && nums.length === 1) {
-    var trackingNum = nums[0].trim();
     var lookupPromise;
 
     if (carrierKey) {
@@ -1367,15 +1383,24 @@ async function doTrack() {
     return;
   }
 
-  // No Supabase or multiple numbers — navigate directly
-  var numsFiltered = nums.map(function(n) { return n.trim(); }).filter(function(n) { return n.length > 0; });
-  if (numsFiltered.length > 0) {
-    var url = 'track.html?nums=' + encodeURIComponent(numsFiltered[0]);
-    if (typeof window.getSelectedCarrierKey === 'function' && window.getSelectedCarrierKey()) {
-      url += '&carrier=' + encodeURIComponent(window.getSelectedCarrierKey());
+  // No Supabase loaded yet or multiple numbers — show loading then navigate
+  showTrackError('Loading... please wait a moment and try again.');
+  // Wait a bit then try again
+  setTimeout(function() {
+    if (supabaseClient) {
+      doTrack();
+    } else {
+      // Fallback: navigate directly
+      var numsFiltered = nums.map(function(n) { return n.trim(); }).filter(function(n) { return n.length > 0; });
+      if (numsFiltered.length > 0) {
+        var url = 'track.html?nums=' + encodeURIComponent(numsFiltered[0]);
+        if (carrierKey) {
+          url += '&carrier=' + encodeURIComponent(carrierKey);
+        }
+        window.location.href = url;
+      }
     }
-    window.location.href = url;
-  }
+  }, 2000);
 }
 
 // Enter key to track
