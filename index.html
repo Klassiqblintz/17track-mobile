@@ -1346,7 +1346,7 @@ async function doTrack() {
       // Look up by both tracking number AND carrier
       lookupPromise = supabaseClient
         .from('shipments')
-        .select('tracking_number,carrier_key,carrier_name,service_type,order_id,status,notes,title,pkg_length,pkg_width,pkg_height,package_weight,pkg_type,declared_value,currency,shipping_datetime,ref_po_number,signature_required,is_residential,payment_method,media_count')
+        .select('*')
         .eq('tracking_number', trackingNum)
         .eq('carrier_key', carrierKey)
         .limit(1)
@@ -1355,7 +1355,7 @@ async function doTrack() {
       // Look up by tracking number only (first match)
       lookupPromise = supabaseClient
         .from('shipments')
-        .select('tracking_number,carrier_key,carrier_name,service_type,order_id,status,notes,title,pkg_length,pkg_width,pkg_height,package_weight,pkg_type,declared_value,currency,shipping_datetime,ref_po_number,signature_required,is_residential,payment_method,media_count')
+        .select('*')
         .eq('tracking_number', trackingNum)
         .limit(1)
         .single();
