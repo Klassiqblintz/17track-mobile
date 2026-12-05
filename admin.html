@@ -83,8 +83,13 @@ input,button,select,textarea{font-family:inherit;outline:none;border:none}
 .data-table td{padding:10px 12px;border-bottom:1px solid #F0F0F0;color:#1A1A1A}
 .data-table tr:hover td{background:#F8F9FA}
 .badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600}
-.badge-pending{background:#FEF3C7;color:#92400E}
+.badge-label-created{background:#F3F4F6;color:#374151}
+.badge-picked-up{background:#DBEAFE;color:#1E40AF}
+.badge-departed{background:#EDE9FE;color:#5B21B6}
+.badge-customs{background:#FEF3C7;color:#92400E}
 .badge-transit{background:#DBEAFE;color:#1E40AF}
+.badge-arrived{background:#D1FAE5;color:#065F46}
+.badge-out-for-delivery{background:#FEF3C7;color:#92400E}
 .badge-delivered{background:#D1FAE5;color:#065F46}
 .badge-exception{background:#FEE2E2;color:#991B1B}
 .badge-manual{background:#F3F4F6;color:#374151}
@@ -765,11 +770,28 @@ input,button,select,textarea{font-family:inherit;outline:none;border:none}
     <div style="margin-bottom:14px">
       <label class="form-label" style="margin-bottom:4px">Status</label>
       <select class="form-select" id="editStatus" style="width:100%">
-        <option value="pending">Pending</option>
+        <option value="label-created">Label Created</option>
+        <option value="picked-up">Picked Up</option>
+        <option value="departed">Departed Warehouse</option>
+        <option value="customs">Customs</option>
         <option value="in-transit">In Transit</option>
+        <option value="arrived-destination">Arrived Destination</option>
+        <option value="out-for-delivery">Out for Delivery</option>
         <option value="delivered">Delivered</option>
         <option value="exception">Exception</option>
       </select>
+    </div>
+    <div style="margin-bottom:14px">
+      <label class="form-label" style="margin-bottom:4px">Status Date & Time</label>
+      <input class="form-input" id="editStatusDatetime" type="datetime-local" style="width:100%">
+    </div>
+    <div style="margin-bottom:14px">
+      <label class="form-label" style="margin-bottom:4px">Location</label>
+      <input class="form-input" id="editStatusLocation" type="text" placeholder="e.g. Guangzhou, CN" style="width:100%">
+    </div>
+    <div style="margin-bottom:14px">
+      <label class="form-label" style="margin-bottom:4px">Remark / Description</label>
+      <textarea class="form-textarea" id="editStatusRemark" placeholder="e.g. Package picked up, condition good" style="width:100%;min-height:50px"></textarea>
     </div>
     <div style="margin-bottom:14px">
       <label class="form-label" style="margin-bottom:4px">Internal Memo</label>
@@ -1080,16 +1102,18 @@ function switchPage(page, navLink) {
 var SHIPMENTS = [];
 
 function updateDashboard() {
-  // Calculate stats
+  // Calculate stats using carrier-status terminology
   var total = SHIPMENTS.length;
-  var pending = SHIPMENTS.filter(function(s) { return s.status === 'pending'; }).length;
-  var transit = SHIPMENTS.filter(function(s) { return s.status === 'in-transit'; }).length;
+  var labelCreated = SHIPMENTS.filter(function(s) { return s.status === 'label-created'; }).length;
+  var pickedUp = SHIPMENTS.filter(function(s) { return s.status === 'picked-up'; }).length;
+  var inTransit = SHIPMENTS.filter(function(s) { return ['departed','in-transit','customs','arrived-destination','out-for-delivery'].indexOf(s.status) !== -1; }).length;
   var delivered = SHIPMENTS.filter(function(s) { return s.status === 'delivered'; }).length;
   var exception = SHIPMENTS.filter(function(s) { return s.status === 'exception'; }).length;
+  var active = SHIPMENTS.filter(function(s) { return ['label-created','picked-up','departed','in-transit','customs','arrived-destination','out-for-delivery'].indexOf(s.status) !== -1; }).length;
 
   document.getElementById('statTotal').textContent = total;
-  document.getElementById('statPending').textContent = pending;
-  document.getElementById('statTransit').textContent = transit;
+  document.getElementById('statPending').textContent = active;
+  document.getElementById('statTransit').textContent = inTransit;
   document.getElementById('statDelivered').textContent = delivered;
   document.getElementById('statException').textContent = exception;
 
@@ -1212,7 +1236,7 @@ function handleSubmit(e) {
     carrier_key: data.carrier_key || '',
     service_type: data.service_type || '',
     order_id: data.order_id || '',
-    status: 'pending',
+    status: 'label-created',
     origin: (data.sender_city || '') + ', ' + (data.sender_country || ''),
     destination: (data.recipient_city || '') + ', ' + (data.recipient_country || ''),
     created: new Date().toISOString().split('T')[0],
@@ -1294,7 +1318,10 @@ function openEditShipment(btn, index) {
   if (!s) return;
 
   document.getElementById('editTrackingNumber').value = s.tracking_number || '';
-  document.getElementById('editStatus').value = s.status || 'pending';
+  document.getElementById('editStatus').value = s.status || 'label-created';
+  document.getElementById('editStatusDatetime').value = s.status_datetime || '';
+  document.getElementById('editStatusLocation').value = s.status_location || '';
+  document.getElementById('editStatusRemark').value = s.status_remark || '';
   document.getElementById('editMemo').value = s.notes || '';
   openModal('modalEditShipment');
 }
@@ -1305,6 +1332,9 @@ function saveEditShipment() {
   var updates = {
     tracking_number: document.getElementById('editTrackingNumber').value,
     status: document.getElementById('editStatus').value,
+    status_datetime: document.getElementById('editStatusDatetime').value || '',
+    status_location: document.getElementById('editStatusLocation').value || '',
+    status_remark: document.getElementById('editStatusRemark').value || '',
     notes: document.getElementById('editMemo').value
   };
   updateShipmentInDB(shipmentId, updates);
@@ -1504,7 +1534,7 @@ async function loadShipmentsFromDB() {
           carrier_name: row.carrier_name || '',
           service_type: row.service_type || '',
           order_id: row.order_id || '',
-          status: row.status || 'pending',
+          status: row.status || 'label-created',
           origin: (row.sender_city || '') + ', ' + (row.sender_country || ''),
           destination: (row.recipient_city || '') + ', ' + (row.recipient_country || ''),
           created: row.created_at ? row.created_at.split('T')[0] : '',
@@ -1592,7 +1622,7 @@ async function createShipmentInDB(shipmentData) {
         shipping_datetime: shipmentData.shipping_datetime || null,
         signature_required: shipmentData.signature_required || 'N',
         payment_method: shipmentData.payment_method || '',
-        status: 'pending',
+        status: 'label-created',
         notes: shipmentData.notes || '',
         media_count: shipmentData.media_count || 0
       }])
@@ -1618,7 +1648,7 @@ async function createShipmentInDB(shipmentData) {
         carrier_name: data.carrier_name || '',
         service_type: data.service_type || '',
         order_id: data.order_id || '',
-        status: 'pending',
+        status: 'label-created',
         origin: (data.sender_city || '') + ', ' + (data.sender_country || ''),
         destination: (data.recipient_city || '') + ', ' + (data.recipient_country || ''),
         created: data.created_at ? data.created_at.split('T')[0] : '',
