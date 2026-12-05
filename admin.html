@@ -155,9 +155,13 @@ input,button,select,textarea{font-family:inherit;outline:none;border:none}
       <div class="sidebar-brand"><span class="orange">GLOBAL</span>TRACK 2017</div>
     </div>
     <nav class="sidebar-nav">
-      <a href="#" class="active" onclick="switchPage('shipments',this)">
+      <a href="#" onclick="switchPage('dashboard',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+        Dashboard
+      </a>
+      <a href="#" onclick="switchPage('allShipments',this)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="1.5"/><path d="M16 8h4l1.5 1.5V19.5a1.5 1.5 0 0 1-1.5 1.5H16"/><circle cx="7.5" cy="14.5" r="1.5"/><circle cx="12" cy="14.5" r="1.5"/></svg>
-        Shipments
+        All Shipments
       </a>
       <a href="#" onclick="switchPage('create',this)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
@@ -183,7 +187,7 @@ input,button,select,textarea{font-family:inherit;outline:none;border:none}
   <div class="admin-main">
     <!-- TOP BAR -->
     <div class="admin-topbar">
-      <div class="topbar-title" id="pageTitle">Manage Shipments</div>
+      <div class="topbar-title" id="pageTitle">Dashboard</div>
       <div class="topbar-actions">
         <button class="btn btn-outline btn-sm" onclick="goToHome()">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9z"/></svg>
@@ -572,6 +576,115 @@ input,button,select,textarea{font-family:inherit;outline:none;border:none}
         </div>
       </div>
 
+      <!-- === PAGE: DASHBOARD (hidden by default) === -->
+      <div id="pageDashboard" style="display:none">
+
+        <h2 style="font-size:20px;font-weight:600;color:#1A1A1A;margin-bottom:20px">Dashboard</h2>
+
+        <!-- Stats Cards -->
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr);gap:16px;margin-bottom:28px">
+          <div style="background:#fff;border:1px solid #E8E8E8;border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.04)">
+            <div style="font-size:12px;color:#6B7280;margin-bottom:8px;font-weight:500">Total Shipments</div>
+            <div style="font-size:28px;font-weight:700;color:#1A1A1A" id="statTotal">0</div>
+          </div>
+          <div style="background:#fff;border:1px solid #E8E8E8;border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.04)">
+            <div style="font-size:12px;color:#6B7280;margin-bottom:8px;font-weight:500">Pending</div>
+            <div style="font-size:28px;font-weight:700;color:#D97706" id="statPending">0</div>
+          </div>
+          <div style="background:#fff;border:1px solid #E8E8E8;border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.04)">
+            <div style="font-size:12px;color:#6B7280;margin-bottom:8px;font-weight:500">In Transit</div>
+            <div style="font-size:28px;font-weight:700;color:#2563EB" id="statTransit">0</div>
+          </div>
+          <div style="background:#fff;border:1px solid #E8E8E8;border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.04)">
+            <div style="font-size:12px;color:#6B7280;margin-bottom:8px;font-weight:500">Delivered</div>
+            <div style="font-size:28px;font-weight:700;color:#059669" id="statDelivered">0</div>
+          </div>
+          <div style="background:#fff;border:1px solid #E8E8E8;border-radius:12px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.04)">
+            <div style="font-size:12px;color:#6B7280;margin-bottom:8px;font-weight:500">Exceptions</div>
+            <div style="font-size:28px;font-weight:700;color:#DC2626" id="statException">0</div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="form-section" style="margin-bottom:0">
+          <div class="form-section-header">
+            <div class="form-section-title">Recent Shipments</div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tracking #</th>
+                  <th>Carrier</th>
+                  <th>Origin → Destination</th>
+                  <th>Status</th>
+                  <th>Created</th>
+                  <th style="text-align:right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="dashboardTableBody">
+                <tr>
+                  <td style="font-weight:600;font-family:monospace;color:#6B7280">No shipments yet — create your first one</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- === PAGE: ALL SHIPMENTS (hidden by default) === -->
+      <div id="pageAllShipments" style="display:none">
+
+        <h2 style="font-size:20px;font-weight:600;color:#1A1A1A;margin-bottom:20px">All Shipments</h2>
+
+        <!-- Search & Filters -->
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:20px;flex-wrap:wrap">
+          <input class="form-input" type="text" placeholder="Search by tracking number, order ID, or recipient..." style="flex:1;min-width:200px" id="allShipmentsSearch" oninput="filterAllShipments()">
+          <select class="form-select" style="width:160px" id="allShipmentsFilter" onchange="filterAllShipments()">
+            <option value="">All Statuses</option>
+            <option value="pending">Pending</option>
+            <option value="in-transit">In Transit</option>
+            <option value="delivered">Delivered</option>
+            <option value="exception">Exception</option>
+          </select>
+        </div>
+
+        <!-- Table -->
+        <div class="form-section" style="margin-bottom:0">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tracking #</th>
+                  <th>Order ID</th>
+                  <th>Carrier</th>
+                  <th>Origin</th>
+                  <th>Destination</th>
+                  <th>Status</th>
+                  <th>Created</th>
+                  <th style="text-align:right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="allShipmentsBody">
+                <tr>
+                  <td style="font-weight:600;font-family:monospace" id="allTrk">YT2623400706209603</td>
+                  <td id="allOrd">ORD-2026-001</td>
+                  <td><span class="badge badge-manual" id="allCarrier">YunExpress</span></td>
+                  <td id="allOrigin">Guangzhou, CN</td>
+                  <td id="allDest">Colorado Springs, US</td>
+                  <td><span class="badge badge-delivered" id="allStatus">Delivered</span></td>
+                  <td id="allDate">2026-09-08</td>
+                  <td style="text-align:right">
+                    <button class="btn btn-primary btn-sm" onclick="openEditShipment(this)">Edit</button>
+                    <button class="btn btn-danger btn-sm" onclick="openDeleteShipment(this)" style="margin-left:4px">Delete</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
     </div>
   </div>
 </div>
@@ -597,6 +710,34 @@ input,button,select,textarea{font-family:inherit;outline:none;border:none}
     <div class="modal-actions">
       <button class="btn btn-outline btn-sm" onclick="closeModal('modalMemo')">Cancel</button>
       <button class="btn btn-primary btn-sm" onclick="saveMemo()">Save Memo</button>
+    </div>
+  </div>
+</div>
+
+<!-- === EDIT SHIPMENT MODAL === -->
+<div class="modal-overlay" id="modalEditShipment">
+  <div class="modal-box" style="max-width:480px">
+    <h3>Edit Shipment</h3>
+    <div style="margin-bottom:14px">
+      <label class="form-label" style="margin-bottom:4px">Tracking / Waybill Number</label>
+      <input class="form-input" id="editTrackingNumber" type="text" style="width:100%">
+    </div>
+    <div style="margin-bottom:14px">
+      <label class="form-label" style="margin-bottom:4px">Status</label>
+      <select class="form-select" id="editStatus" style="width:100%">
+        <option value="pending">Pending</option>
+        <option value="in-transit">In Transit</option>
+        <option value="delivered">Delivered</option>
+        <option value="exception">Exception</option>
+      </select>
+    </div>
+    <div style="margin-bottom:14px">
+      <label class="form-label" style="margin-bottom:4px">Internal Memo</label>
+      <textarea class="form-textarea" id="editMemo" placeholder="Add or update memo..." style="width:100%;min-height:50px"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('modalEditShipment')">Cancel</button>
+      <button class="btn btn-primary btn-sm" onclick="saveEditShipment()">Save Changes</button>
     </div>
   </div>
 </div>
@@ -871,12 +1012,112 @@ function switchPage(page, navLink) {
   document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
   if(navLink) navLink.classList.add('active');
 
-  document.getElementById('pageCreate').style.display = page === 'create' ? 'block' : 'none';
-  document.getElementById('pageShipments').style.display = page === 'shipments' ? 'block' : 'none';
+  // Hide all pages
+  document.getElementById('pageCreate').style.display = 'none';
+  document.getElementById('pageShipments').style.display = 'none';
+  document.getElementById('pageDashboard').style.display = 'none';
+  document.getElementById('pageAllShipments').style.display = 'none';
 
-  const title = document.getElementById('pageTitle');
-  if(page === 'create') title.textContent = 'Create New Shipment';
-  else title.textContent = 'Manage Shipments';
+  // Show requested page
+  var pageEl = null;
+  if(page === 'create') {
+    pageEl = document.getElementById('pageCreate');
+    document.getElementById('pageTitle').textContent = 'Create New Shipment';
+  } else if(page === 'allShipments' || page === 'shipments') {
+    pageEl = document.getElementById('pageAllShipments');
+    document.getElementById('pageTitle').textContent = 'All Shipments';
+  } else if(page === 'dashboard') {
+    pageEl = document.getElementById('pageDashboard');
+    document.getElementById('pageTitle').textContent = 'Dashboard';
+    updateDashboard();
+  }
+
+  if(pageEl) pageEl.style.display = 'block';
+}
+
+// === DASHBOARD ===
+// In-memory shipments store (will connect to Supabase later)
+var SHIPMENTS = [];
+
+function updateDashboard() {
+  // Calculate stats
+  var total = SHIPMENTS.length;
+  var pending = SHIPMENTS.filter(function(s) { return s.status === 'pending'; }).length;
+  var transit = SHIPMENTS.filter(function(s) { return s.status === 'in-transit'; }).length;
+  var delivered = SHIPMENTS.filter(function(s) { return s.status === 'delivered'; }).length;
+  var exception = SHIPMENTS.filter(function(s) { return s.status === 'exception'; }).length;
+
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statPending').textContent = pending;
+  document.getElementById('statTransit').textContent = transit;
+  document.getElementById('statDelivered').textContent = delivered;
+  document.getElementById('statException').textContent = exception;
+
+  // Populate recent shipments table
+  var tbody = document.getElementById('dashboardTableBody');
+  if (total === 0) {
+    tbody.innerHTML = '<tr><td style="font-weight:600;font-family:monospace;color:#6B7280;text-align:center;padding:28px 12px">No shipments yet — create your first one</td></tr>';
+  } else {
+    var recent = SHIPMENTS.slice(-10).reverse();
+    var html = '';
+    for (var i = 0; i < recent.length; i++) {
+      var s = recent[i];
+      html += '<tr>'
+        + '<td style="font-weight:600;font-family:monospace">' + escHtml(s.tracking_number) + '</td>'
+        + '<td><span class="badge badge-manual">' + escHtml(s.carrier_name || 'Unknown') + '</span></td>'
+        + '<td>' + escHtml(s.origin || '') + ' → ' + escHtml(s.destination || '') + '</td>'
+        + '<td><span class="badge badge-' + s.status + '">' + capitalize(s.status) + '</span></td>'
+        + '<td>' + (s.created || '') + '</td>'
+        + '<td style="text-align:right">'
+        + '<button class="btn btn-primary btn-sm" onclick="openEditShipment(null,' + i + ')">Edit</button>'
+        + '<button class="btn btn-danger btn-sm" onclick="confirmDeleteShipment(' + i + ')" style="margin-left:4px">Delete</button>'
+        + '</td></tr>';
+    }
+    tbody.innerHTML = html;
+  }
+}
+
+function capitalize(s) {
+  return s.charAt(0).toUpperCase() + s.slice(1).replace('-', ' ');
+}
+
+// === ALL SHIPMENTS ===
+function renderAllShipments() {
+  var tbody = document.getElementById('allShipmentsBody');
+  if (SHIPMENTS.length === 0) {
+    tbody.innerHTML = '<tr><td style="font-weight:600;font-family:monospace;color:#6B7280;text-align:center;padding:28px 12px">No shipments yet</td></tr>';
+    return;
+  }
+  var html = '';
+  for (var i = 0; i < SHIPMENTS.length; i++) {
+    var s = SHIPMENTS[i];
+    html += '<tr data-index="' + i + '">'
+      + '<td style="font-weight:600;font-family:monospace">' + escHtml(s.tracking_number) + '</td>'
+      + '<td>' + escHtml(s.order_id || '-') + '</td>'
+      + '<td><span class="badge badge-manual">' + escHtml(s.carrier_name || 'Unknown') + '</span></td>'
+      + '<td>' + escHtml(s.origin || '-') + '</td>'
+      + '<td>' + escHtml(s.destination || '-') + '</td>'
+      + '<td><span class="badge badge-' + s.status + '">' + capitalize(s.status) + '</span></td>'
+      + '<td>' + (s.created || '') + '</td>'
+      + '<td style="text-align:right">'
+      + '<button class="btn btn-primary btn-sm" onclick="openEditShipment(null,' + i + ')">Edit</button>'
+      + '<button class="btn btn-danger btn-sm" onclick="confirmDeleteShipment(' + i + ')" style="margin-left:4px">Delete</button>'
+      + '</td></tr>';
+  }
+  tbody.innerHTML = html;
+}
+
+function filterAllShipments() {
+  var search = document.getElementById('allShipmentsSearch').value.toLowerCase();
+  var status = document.getElementById('allShipmentsFilter').value;
+  var rows = document.querySelectorAll('#allShipmentsBody tr[data-index]');
+  for (var i = 0; i < rows.length; i++) {
+    var row = rows[i];
+    var text = row.textContent.toLowerCase();
+    var matchSearch = !search || text.indexOf(search) !== -1;
+    var matchStatus = !status || row.textContent.toLowerCase().indexOf(status) !== -1;
+    row.style.display = (matchSearch && matchStatus) ? '' : 'none';
+  }
 }
 
 // === FORM SUBMIT ===
@@ -926,7 +1167,50 @@ function handleSubmit(e) {
   }
 
   alert('Shipment "' + data.tracking_number + '" created successfully!\n\nThis will connect to Supabase next.\n\nData collected: ' + Object.keys(data).length + ' fields');
+
+  // Store shipment in memory for dashboard and All Shipments
+  var shipment = {
+    tracking_number: data.tracking_number || '',
+    carrier_name: data.carrier_name || '',
+    carrier_key: data.carrier_key || '',
+    service_type: data.service_type || '',
+    order_id: data.order_id || '',
+    status: 'pending',
+    origin: (data.sender_city || '') + ', ' + (data.sender_country || ''),
+    destination: (data.recipient_city || '') + ', ' + (data.recipient_country || ''),
+    created: new Date().toISOString().split('T')[0],
+    sender_name: data.sender_name || '',
+    recipient_name: data.recipient_name || '',
+    notes: data.notes || '',
+    package_type: data.package_type || '',
+    package_weight: data.package_weight || '',
+    pkg_length: data.pkg_length || '',
+    pkg_width: data.pkg_width || '',
+    pkg_height: data.pkg_height || '',
+    declared_value: data.declared_value || '',
+    currency: data.currency || '',
+    shipping_datetime: data.shipping_datetime || '',
+    ref_po_number: data.ref_po_number || '',
+    signature_required: data.signature_required || 'N',
+    is_residential: data.is_residential || 'N',
+    title: data.title || '',
+    media_count: data.media_count || 0
+  };
+  SHIPMENTS.push(shipment);
   form.reset();
+
+  // Reset carrier and service type
+  document.getElementById('carrierValue').style.display = 'none';
+  document.getElementById('carrierPlaceholder').style.display = '';
+  document.getElementById('carrierInput').value = '';
+  document.getElementById('serviceTypeSelect').disabled = true;
+  document.getElementById('serviceTypeSelect').innerHTML = '<option value="">Select a carrier first…</option>';
+  document.getElementById('serviceTypeHint').textContent = 'Service options will appear after carrier selection';
+
+  // Reset media
+  uploadedMedia = [];
+  document.getElementById('mediaPreview').innerHTML = '';
+
   return false;
 }
 
@@ -936,6 +1220,68 @@ function openModal(id) {
 }
 function closeModal(id) {
   document.getElementById(id).classList.remove('show');
+}
+
+// === EDIT / DELETE SHIPMENTS ===
+var currentEditIndex = -1;
+
+function openEditShipment(btn, index) {
+  currentEditIndex = index;
+  var s = SHIPMENTS[index];
+  if (!s) return;
+
+  document.getElementById('editTrackingNumber').value = s.tracking_number || '';
+  document.getElementById('editStatus').value = s.status || 'pending';
+  document.getElementById('editMemo').value = s.notes || '';
+  openModal('modalEditShipment');
+}
+
+function saveEditShipment() {
+  if (currentEditIndex < 0 || !SHIPMENTS[currentEditIndex]) return;
+  SHIPMENTS[currentEditIndex].tracking_number = document.getElementById('editTrackingNumber').value || SHIPMENTS[currentEditIndex].tracking_number;
+  SHIPMENTS[currentEditIndex].status = document.getElementById('editStatus').value || SHIPMENTS[currentEditIndex].status;
+  SHIPMENTS[currentEditIndex].notes = document.getElementById('editMemo').value || SHIPMENTS[currentEditIndex].notes;
+
+  closeModal('modalEditShipment');
+
+  // Refresh both views
+  updateDashboard();
+  renderAllShipments();
+  alert('Shipment updated successfully.');
+}
+
+function confirmDeleteShipment(index) {
+  currentEditIndex = index; // reuse as delete index
+  openModal('modalDelete');
+}
+
+function confirmDelete() {
+  if (currentEditIndex >= 0 && SHIPMENTS[currentEditIndex]) {
+    var tk = SHIPMENTS[currentEditIndex].tracking_number;
+    SHIPMENTS.splice(currentEditIndex, 1);
+    closeModal('modalDelete');
+    updateDashboard();
+    renderAllShipments();
+    alert('Shipment "' + tk + '" deleted.');
+  }
+  currentEditIndex = -1;
+}
+
+// === SHIPMENTS LIST (legacy) ===
+function filterTable() {
+  var search = document.getElementById('searchInput').value.toLowerCase();
+  var status = document.getElementById('filterStatus').value;
+  var rows = document.querySelectorAll('#shipmentsBody tr');
+  for (var i = 0; i < rows.length; i++) {
+    var row = rows[i];
+    var text = row.textContent.toLowerCase();
+    var matchSearch = !search || text.indexOf(search) !== -1;
+    var matchStatus = true;
+    if (status) {
+      matchStatus = row.querySelector('.badge')?.textContent.toLowerCase().replace(' ', '-') === status;
+    }
+    row.style.display = (matchSearch && matchStatus) ? '' : 'none';
+  }
 }
 
 // === CLEAR FORM ===
