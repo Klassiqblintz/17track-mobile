@@ -676,7 +676,7 @@ function renderCarrierList(carrList) {
     for (var i = 0; i < carriers.length; i++) {
       var c = carriers[i];
       var logoUrl = 'https://res.17track.net/asset/carrier/logo/120x120/' + c.key + '.png';
-      html += '<div class="carrier-option" data-key="' + c.key + '" data-name="' + (c._name||'').toLowerCase() + '" onclick="selectCarrier(' + c.key + ',\'' + (c._name||'').replace(/'/g,"\\'") + '\')">';
+      html += '<div class="carrier-option" data-key="' + c.key + '" data-name="' + (c._name||'').toLowerCase() + '" onclick="selectCarrier(' + c.key + ',\'' + (c._name||'').replace(/'/g,"\\'") + '\',this)">';
       html += '<img src="' + logoUrl + '" onerror="this.style.display=\'none\'" alt="">';
       html += '<span class="carrier-option-name">' + escHtml(c._name || '') + '</span>';
       html += '</div>';
@@ -696,17 +696,48 @@ function escHtml(s) {
 function filterCarriers(query) {
   if (!ALL_CARRIERS.length) { loadCarriers(); return; }
   var q = (query || '').toLowerCase().trim();
-  var items = document.querySelectorAll('.carrier-option');
-  var groups = document.querySelectorAll('.carrier-group-title');
-  var groupVisible = {};
-  for (var i = 0; i < items.length; i++) {
-    var el = items[i];
-    var name = el.getAttribute('data-name') || '';
-    var match = !q || name.indexOf(q) !== -1;
-    el.style.display = match ? '' : 'none';
-    if (match) {
-      var groupId = el.parentElement?.className;
-      if (groupId) groupVisible[groupId] = true;
+
+  if (!q) {
+    // No search term: show everything
+    document.querySelectorAll('.carrier-option').forEach(function(el) {
+      el.style.display = '';
+    });
+    document.querySelectorAll('.carrier-group-title').forEach(function(el) {
+      el.style.display = '';
+    });
+    return;
+  }
+
+  // We need to find matches across the entire scroll container
+  var scroll = document.getElementById('carrierScroll');
+  var allNodes = scroll.childNodes;
+  var currentGroupMatches = {};
+  var currentGroup = null;
+
+  for (var i = 0; i < allNodes.length; i++) {
+    var node = allNodes[i];
+    if (node.nodeType !== 1) continue; // skip text nodes
+    if (node.classList && node.classList.contains('carrier-group-title')) {
+      // This is a country header — mark as start of new group
+      currentGroup = node;
+      currentGroupMatches[currentGroup] = false;
+      node.style.display = 'none'; // hide by default, show if match found
+      continue;
+    }
+    if (node.classList && node.classList.contains('carrier-option')) {
+      var name = node.getAttribute('data-name') || '';
+      var match = name.indexOf(q) !== -1;
+      node.style.display = match ? '' : 'none';
+      if (match) {
+        currentGroupMatches[currentGroup] = true;
+      }
+    }
+  }
+
+  // Show group headers that have matches
+  for (var grp in currentGroupMatches) {
+    if (currentGroupMatches[grp]) {
+      grp.style.display = '';
     }
   }
 }
@@ -738,7 +769,7 @@ function closeCarrierDropdown() {
 }
 
 // Select a carrier
-function selectCarrier(key, name) {
+function selectCarrier(key, name, el) {
   document.getElementById('carrierInput').value = String(key);
   document.getElementById('carrierValue').textContent = name;
   document.getElementById('carrierValue').style.display = 'inline';
@@ -749,10 +780,12 @@ function selectCarrier(key, name) {
   populateServiceType(key);
 
   // Highlight selected
-  document.querySelectorAll('.carrier-option').forEach(function(el) {
-    el.classList.remove('selected');
+  document.querySelectorAll('.carrier-option').forEach(function(opt) {
+    opt.classList.remove('selected');
   });
-  event.target?.closest('.carrier-option')?.classList.add('selected');
+  if (el) {
+    el.classList.add('selected');
+  }
 }
 
 // Populate service type dropdown based on selected carrier
