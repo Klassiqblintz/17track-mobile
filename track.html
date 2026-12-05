@@ -374,28 +374,49 @@ function buildTrackingData(row) {
   var senderFull = (senderCity || '') + (senderCountry ? ', ' + senderCountry : '');
   var recipientFull = (recipientCity || '') + (recipientCountry ? ', ' + recipientCountry : '');
 
-  // Build milestones based on status
+  // Build milestones — always starts with "Label created", then each stage only shows up to current status
   var status = (row.status || 'pending').toLowerCase();
   var milestones = [];
   var now = new Date();
+  var shipDate = row.shipping_datetime ? row.shipping_datetime.split('T')[0].replace(/-/g,'-') : '';
 
   if (status === 'delivered') {
     milestones = [
-      { label: 'Picked up', date: row.shipping_datetime || now.toISOString().split('T')[0], done: true },
-      { label: 'In transit', date: now.toISOString().split('T')[0], done: true },
-      { label: 'Out for delivery', date: now.toISOString().split('T')[0], done: true },
-      { label: 'Delivered', date: now.toISOString().split('T')[0], done: true }
+      { label: 'Label created', date: shipDate, done: true },
+      { label: 'Picked up', date: shipDate, done: true },
+      { label: 'In transit', date: shipDate, done: true },
+      { label: 'Out for delivery', date: shipDate, done: true },
+      { label: 'Delivered', date: shipDate, done: true }
+    ];
+  } else if (status === 'out-for-delivery') {
+    milestones = [
+      { label: 'Label created', date: shipDate, done: true },
+      { label: 'Picked up', date: shipDate, done: true },
+      { label: 'In transit', date: shipDate, done: true },
+      { label: 'Out for delivery', date: shipDate, done: true },
+      { label: 'Delivered', date: '', done: false }
     ];
   } else if (status === 'in-transit') {
     milestones = [
-      { label: 'Picked up', date: row.shipping_datetime || now.toISOString().split('T')[0], done: true },
-      { label: 'In transit', date: now.toISOString().split('T')[0], done: true },
+      { label: 'Label created', date: shipDate, done: true },
+      { label: 'Picked up', date: shipDate, done: true },
+      { label: 'In transit', date: shipDate, done: true },
       { label: 'Out for delivery', date: '', done: false },
       { label: 'Delivered', date: '', done: false }
     ];
-  } else {
+  } else if (status === 'exception') {
     milestones = [
-      { label: 'Picked up', date: row.shipping_datetime || now.toISOString().split('T')[0], done: false },
+      { label: 'Label created', date: shipDate, done: true },
+      { label: 'Picked up', date: shipDate, done: true },
+      { label: 'In transit', date: shipDate, done: true },
+      { label: 'Out for delivery', date: shipDate, done: true },
+      { label: 'Delivered', date: shipDate, done: true }
+    ];
+  } else {
+    // pending or label-created — only show first stage
+    milestones = [
+      { label: 'Label created', date: shipDate, done: false },
+      { label: 'Picked up', date: '', done: false },
       { label: 'In transit', date: '', done: false },
       { label: 'Out for delivery', date: '', done: false },
       { label: 'Delivered', date: '', done: false }
