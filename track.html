@@ -288,36 +288,272 @@ ul,ol{list-style:none}
 // Clean, modular, single-file architecture
 // =============================================
 
-// === 1. TRACKING DATA (from API / mock) ===
-const TRACKING = {
-  trackingNo: 'YT2623400706209603',
-  statusName: 'Delivered',
-  statusDays: '10 Days',
-  statusDaysRaw: 10,
-  syncTime: '2026-12-01 05:15:19 (GMT+01:00)',
-  firstCountry: 'China',
-  firstCountryCode: 'CN',
-  firstCarrier: 'YunExpress',
-  firstCarrierURL: 'https://www.yunexpress.com',
-  secondCountry: 'United States',
-  secondCountryCode: 'US',
-  secondCarrier: 'USPS',
-  secondCarrierURL: 'https://www.usps.com',
-  milestones: [
-    { label: 'Picked up', date: '2026-08-30', done: true },
-    { label: 'In transit', date: '2026-09-06', done: true },
-    { label: 'Out for delivery', date: '2026-09-07', done: true },
-    { label: 'Delivered', date: '2026-09-08', done: true }
-  ],
-  events: [
-    { desc: 'Delivered, Front Desk/Reception. Contact GOFO at +1 949 688-6032', time: '2026-09-08 14:03', location: 'Colorado Springs, CO' },
-    { desc: 'Arrived at local facility', time: '2026-09-07 22:15', location: 'COLORADO SPRINGS, CO' },
-    { desc: 'Departed from sort facility', time: '2026-09-07 15:30', location: 'DALLAS, TX' },
-    { desc: 'Arrived at sort facility', time: '2026-09-07 09:18', location: 'DALLAS, TX' },
-    { desc: 'In transit', time: '2026-09-06 18:45', location: 'CHONGQING, CHINA' },
-    { desc: 'Picked up by carrier', time: '2026-08-30 10:20', location: 'GUANGZHOU, CHINA' }
-  ]
+// === 1. DYNAMIC TRACKING DATA (from Supabase) ===
+var TRACKING = {
+  trackingNo: '',
+  statusName: 'Pending',
+  statusDays: '',
+  statusDaysRaw: 0,
+  syncTime: '',
+  firstCountry: '',
+  firstCountryCode: '',
+  firstCarrier: '',
+  firstCarrierURL: '',
+  secondCountry: '',
+  secondCountryCode: '',
+  secondCarrier: '',
+  secondCarrierURL: '',
+  milestones: [],
+  events: [],
+  // Extra fields from admin portal
+  senderName: '', senderPhone: '', senderEmail: '',
+  senderCountry: '', senderCity: '', senderPostalCode: '', senderAddress: '',
+  recipientName: '', recipientPhone: '', recipientEmail: '',
+  recipientCountry: '', recipientCity: '', recipientPostalCode: '', recipientAddress: '',
+  packageType: '', packageWeight: '', pkgLength: '', pkgWidth: '', pkgHeight: '',
+  declaredValue: '', currency: '', shippingDatetime: '',
+  orderID: '', refPONumber: '', title: '',
+  serviceType: '', paymentMethod: '', isResidential: 'N',
+  signatureRequired: 'N', mediaCount: 0, notes: ''
 };
+
+// Supabase config
+var SUPABASE_URL = 'https://bfhihoqbzqwdntlfgove.supabase.co';
+var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJmaGlob3FienF3ZG50bGZnb3ZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzOTIyNjAsImV4cCI6MjExMTk2ODI2MH0.E1P3Nj-CzfyqBHqQSrD3ko95bKRM5-ArIcL2JLKAf3c';
+var supabaseClient = null;
+
+// Load Supabase client
+function initSupabaseForTrack() {
+  if (typeof window.supabase !== 'undefined') {
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+    console.log('Supabase loaded on track page');
+    return true;
+  }
+  var script = document.createElement('script');
+  script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js';
+  script.onload = function() {
+    if (typeof window.supabase !== 'undefined') {
+      supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+      console.log('Supabase loaded on track page (lazy)');
+      loadTrackingData();
+    }
+  };
+  script.onerror = function() {
+    console.warn('Supabase CDN failed on track page — using fallback data');
+    renderPage(TRACKING);
+  };
+  document.head.appendChild(script);
+  return false;
+}
+
+// Get tracking number from URL params or sessionStorage
+function getTrackingNumbers() {
+  // First try URL params
+  var params = new URLSearchParams(window.location.search);
+  var nums = params.get('nums');
+  if (nums) return nums.split(',').map(function(n) { return n.trim(); }).filter(Boolean);
+
+  // Then try sessionStorage (set by homepage doTrack())
+  var stored = sessionStorage.getItem('trackShipment');
+  if (stored) {
+    try {
+      var data = JSON.parse(stored);
+      if (data && data.tracking_number) return [data.tracking_number];
+    } catch(e) {}
+  }
+
+  return [];
+}
+
+// Build tracking data object from Supabase row
+function buildTrackingData(row) {
+  var senderCity = row.sender_city || '';
+  var senderCountry = row.sender_country || '';
+  var recipientCity = row.recipient_city || '';
+  var recipientCountry = row.recipient_country || '';
+  var senderFull = (senderCity || '') + (senderCountry ? ', ' + senderCountry : '');
+  var recipientFull = (recipientCity || '') + (recipientCountry ? ', ' + recipientCountry : '');
+
+  // Build milestones based on status
+  var status = (row.status || 'pending').toLowerCase();
+  var milestones = [];
+  var now = new Date();
+
+  if (status === 'delivered') {
+    milestones = [
+      { label: 'Picked up', date: row.shipping_datetime || now.toISOString().split('T')[0], done: true },
+      { label: 'In transit', date: now.toISOString().split('T')[0], done: true },
+      { label: 'Out for delivery', date: now.toISOString().split('T')[0], done: true },
+      { label: 'Delivered', date: now.toISOString().split('T')[0], done: true }
+    ];
+  } else if (status === 'in-transit') {
+    milestones = [
+      { label: 'Picked up', date: row.shipping_datetime || now.toISOString().split('T')[0], done: true },
+      { label: 'In transit', date: now.toISOString().split('T')[0], done: true },
+      { label: 'Out for delivery', date: '', done: false },
+      { label: 'Delivered', date: '', done: false }
+    ];
+  } else {
+    milestones = [
+      { label: 'Picked up', date: row.shipping_datetime || now.toISOString().split('T')[0], done: false },
+      { label: 'In transit', date: '', done: false },
+      { label: 'Out for delivery', date: '', done: false },
+      { label: 'Delivered', date: '', done: false }
+    ];
+  }
+
+  // Build events from stored data
+  var events = [];
+  if (row.shipping_datetime) {
+    events.push({ desc: 'Shipment created, awaiting pickup', time: row.shipping_datetime || '', location: senderFull || '' });
+  }
+  if (status === 'in-transit') {
+    events.push({ desc: 'Package picked up by carrier', time: row.shipping_datetime || '', location: senderFull || '' });
+    events.push({ desc: 'In transit — package is on its way', time: now.toISOString().split('T')[0].replace(/-/g,'-'), location: 'In transit' });
+  }
+  if (status === 'delivered') {
+    events.push({ desc: 'Delivered successfully', time: now.toISOString().split('T')[0].replace(/-/g,'-') + ' ' + now.toTimeString().split(' ')[0], location: recipientFull || '' });
+    events.push({ desc: 'In transit', time: row.shipping_datetime || '', location: senderFull || '' });
+  }
+
+  // Calculate days since shipping
+  var days = 0;
+  if (row.shipping_datetime) {
+    var shipDate = new Date(row.shipping_datetime);
+    if (!isNaN(shipDate.getTime())) {
+      days = Math.floor((now - shipDate) / (1000 * 60 * 60 * 24));
+    }
+  }
+
+  // Map carrier name to URL
+  var carrierURL = '';
+  if (row.carrier_key) {
+    carrierURL = 'https://www.17track.net/carrier/' + row.carrier_key;
+  }
+
+  var trackingData = {
+    trackingNo: row.tracking_number || '',
+    statusName: row.status || 'pending',
+    statusDays: days + ' Days',
+    statusDaysRaw: days,
+    syncTime: row.updated_at || row.created_at || '',
+    firstCountry: senderCountry || '',
+    firstCountryCode: senderCountry === 'China' ? 'CN' : senderCountry === 'United States' ? 'US' : '',
+    firstCarrier: row.carrier_name || '',
+    firstCarrierURL: carrierURL,
+    secondCountry: recipientCountry || '',
+    secondCountryCode: recipientCountry === 'China' ? 'CN' : recipientCountry === 'United States' ? 'US' : '',
+    secondCarrier: '',
+    secondCarrierURL: '',
+    milestones: milestones,
+    events: events,
+    // Extra fields
+    senderName: row.sender_name || '',
+    senderPhone: row.sender_phone || '',
+    senderEmail: row.sender_email || '',
+    senderCountry: row.sender_country || '',
+    senderCity: row.sender_city || '',
+    senderPostalCode: row.sender_postal_code || '',
+    senderAddress: row.sender_address || '',
+    recipientName: row.recipient_name || '',
+    recipientPhone: row.recipient_phone || '',
+    recipientEmail: row.recipient_email || '',
+    recipientCountry: row.recipient_country || '',
+    recipientCity: row.recipient_city || '',
+    recipientPostalCode: row.recipient_postal_code || '',
+    recipientAddress: row.recipient_address || '',
+    packageType: row.package_type || '',
+    packageWeight: row.package_weight || '',
+    pkgLength: row.pkg_length || '',
+    pkgWidth: row.pkg_width || '',
+    pkgHeight: row.pkg_height || '',
+    declaredValue: row.declared_value || '',
+    currency: row.currency || '',
+    shippingDatetime: row.shipping_datetime || '',
+    orderID: row.order_id || '',
+    refPONumber: row.ref_po_number || '',
+    title: row.title || '',
+    serviceType: row.service_type || '',
+    paymentMethod: row.payment_method || '',
+    isResidential: row.is_residential || 'N',
+    signatureRequired: row.signature_required || 'N',
+    mediaCount: row.media_count || 0,
+    notes: row.notes || '',
+    // Raw row for extra rendering
+    _row: row
+  };
+
+  return trackingData;
+}
+
+// Show "Track not found" message on the track page
+function showTrackNotFound() {
+  var el = document.getElementById('tPage');
+  if (!el) return;
+  el.innerHTML = (
+    '<div style="min-height:60vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;">' +
+      '<svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="#FCA5A5" stroke-width="1.5" style="margin-bottom:16px;"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9.5" y2="14.5"/><line x1="9.5" y1="9" x2="15" y2="14.5"/></svg>' +
+      '<h2 style="color:#DC2626;font-size:18px;font-weight:600;margin-bottom:8px;">Track not found!</h2>' +
+      '<p style="color:#777;font-size:14px;max-width:360px;">No information. We seem can\'t identify this number.</p>' +
+      '<a href="index.html" style="margin-top:20px;display:inline-block;padding:10px 24px;background:#0645A5;color:#fff;border-radius:8px;font-size:14px;font-weight:500;">Go back</a>' +
+    '</div>'
+  );
+}
+
+// Load tracking data from Supabase or sessionStorage
+async function loadTrackingData() {
+  var nums = getTrackingNumbers();
+  if (!nums || nums.length === 0) {
+    // No tracking number — show not found
+    showTrackNotFound();
+    return;
+  }
+
+  var trackingNum = nums[0];
+  var carrier = new URLSearchParams(window.location.search).get('carrier') || null;
+
+  // First try sessionStorage (set by homepage doTrack())
+  var stored = sessionStorage.getItem('trackShipment');
+  if (stored) {
+    try {
+      var shipment = JSON.parse(stored);
+      if (shipment && shipment.tracking_number === trackingNum) {
+        TRACKING = buildTrackingData(shipment);
+        renderPage(TRACKING);
+        return;
+      }
+    } catch(e) {}
+  }
+
+  // Fall back to Supabase query
+  if (!supabaseClient) {
+    initSupabaseForTrack();
+    return;
+  }
+
+  var query = supabaseClient
+    .from('shipments')
+    .select('*')
+    .eq('tracking_number', trackingNum);
+
+  if (carrier) {
+    query = query.eq('carrier_key', carrier);
+  }
+
+  var { data: rows, error } = await query.limit(1).single();
+
+  if (error || !rows || !rows.tracking_number) {
+    showTrackNotFound();
+    return;
+  }
+
+  TRACKING = buildTrackingData(rows);
+
+  // Also save to sessionStorage for consistency
+  try { sessionStorage.setItem('trackShipment', JSON.stringify(rows)); } catch(e) {}
+
+  renderPage(TRACKING);
+}
 
 // === 2. STATUS COLOR MAP ===
 function statusColor(name) {
@@ -421,33 +657,56 @@ function renderTabs(d) {
     );
   }
 
-  // Build shipment info rows
+  // Build shipment info rows from admin portal data
   var infoRows = [
     ['Tracking No.', d.trackingNo],
-    ['Origin', d.firstCountry + ' (' + d.firstCountryCode + ')'],
-    ['Destination', d.secondCountry + ' (' + d.secondCountryCode + ')'],
-    ['Carrier', d.firstCarrier],
     ['Status', d.statusName],
-    ['Sync Time', d.syncTime]
+    ['Service Type', d.serviceType || '—'],
+    ['Order ID', d.orderID || '—'],
+    ['Reference PO', d.refPONumber || '—'],
+    ['Title', d.title || '—'],
+    ['Shipping Date', d.shippingDatetime || '—'],
+    ['Package Type', d.packageType || '—'],
+    ['Weight (kg)', d.packageWeight || '—'],
+    ['Dimensions (cm)', (d.pkgLength ? d.pkgLength+'×'+d.pkgWidth+'×'+d.pkgHeight : '—')],
+    ['Declared Value', (d.declaredValue ? d.declaredValue + ' ' + (d.currency||'') : '—')],
+    ['Is Residential', d.isResidential === 'Y' ? 'Yes' : 'No'],
+    ['Signature Required', d.signatureRequired === 'Y' ? 'Yes' : 'No'],
+    ['Payment Method', d.paymentMethod || '—'],
+    ['Notes', d.notes || '—'],
+    ['', ''],
+    ['Sender Name', d.senderName || '—'],
+    ['Sender Phone', d.senderPhone || '—'],
+    ['Sender Email', d.senderEmail || '—'],
+    ['Sender Address', (d.senderAddress ? d.senderAddress + (d.senderCity ? ', '+d.senderCity : '') + (d.senderCountry ? ', '+d.senderCountry : '') : '—')],
+    ['Recipient Name', d.recipientName || '—'],
+    ['Recipient Phone', d.recipientPhone || '—'],
+    ['Recipient Email', d.recipientEmail || '—'],
+    ['Recipient Address', (d.recipientAddress ? d.recipientAddress + (d.recipientCity ? ', '+d.recipientCity : '') + (d.recipientCountry ? ', '+d.recipientCountry : '') : '—')]
   ];
   var infoHtml = '';
   var j;
   for (j = 0; j < infoRows.length; j++) {
-    infoHtml += '<div class="t-info-row"><div class="t-info-label">' + esc(infoRows[j][0]) + '</div><div class="t-info-value">' + esc(infoRows[j][1]) + '</div></div>';
+    if (infoRows[j][0] === '' && infoRows[j][1] === '') {
+      infoHtml += '<div style="height:8px;"></div>';
+    } else {
+      infoHtml += '<div class="t-info-row"><div class="t-info-label">' + esc(infoRows[j][0]) + '</div><div class="t-info-value">' + esc(infoRows[j][1]) + '</div></div>';
+    }
   }
 
   // Build carrier info
   var carrierHtml = '';
   var carrierItems = [
-    ['Carrier Name', d.firstCarrier],
-    ['Carrier Tracking', d.trackingNo],
+    ['Carrier Name', d.firstCarrier || '—'],
+    ['Service Type', d.serviceType || '—'],
+    ['Tracking Number', d.trackingNo],
     ['Support Email', 'support@17track.net'],
-    ['Carrier Website', d.firstCarrierURL]
+    ['Carrier Website', d.firstCarrierURL || '—']
   ];
   var k;
   for (k = 0; k < carrierItems.length; k++) {
-    var isLink = (k === 3);
-    carrierHtml += '<div class="t-carrier-item"><div class="t-carrier-label">' + esc(carrierItems[k][0]) + '</div><div class="t-carrier-value">' + (isLink ? '<a href="' + esc(carrierItems[k][1]) + '" target="_blank" rel="noopener">' + esc(carrierItems[k][1]) + '</a>' : esc(carrierItems[k][1])) + '</div></div>';
+    var isLink = (k === 4);
+    carrierHtml += '<div class="t-carrier-item"><div class="t-carrier-label">' + esc(carrierItems[k][0]) + '</div><div class="t-carrier-value">' + (isLink && carrierItems[k][1] !== '—' ? '<a href="' + esc(carrierItems[k][1]) + '" target="_blank" rel="noopener">' + esc(carrierItems[k][1]) + '</a>' : esc(carrierItems[k][1])) + '</div></div>';
   }
 
   return (
@@ -617,9 +876,13 @@ function esc(s) {
 // === 17. INITIALIZATION ===
 document.addEventListener('DOMContentLoaded', function() {
   try {
-    // Render tracking page
-    renderPage(TRACKING);
-    console.log('Track page rendered OK');
+    // Load tracking data from Supabase/sessionStorage then render
+    if (typeof loadTrackingData === 'function') {
+      loadTrackingData();
+    } else {
+      renderPage(TRACKING);
+    }
+    console.log('Track page init OK');
 
     // Font scaling
     var vw = document.documentElement.clientWidth;

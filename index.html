@@ -1238,7 +1238,72 @@ document.addEventListener('keydown', (e) => {
 });
 
 // === TRACK INPUT LOGIC ===
-function doTrack() {
+// Supabase config
+var SUPABASE_URL = 'https://bfhihoqbzqwdntlfgove.supabase.co';
+var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJmaGlob3FienF3ZG50bGZnb3ZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzOTIyNjAsImV4cCI6MjExMTk2ODI2MH0.E1P3Nj-CzfyqBHqQSrD3ko95bKRM5-ArIcL2JLKAf3c';
+var supabaseClient = null;
+
+// Load Supabase client
+function initSupabase() {
+  var script = document.createElement('script');
+  script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js';
+  script.onload = function() {
+    if (typeof window.supabase !== 'undefined') {
+      supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+      console.log('Supabase loaded on homepage');
+    }
+  };
+  script.onerror = function() {
+    console.warn('Supabase CDN failed — tracking will still work but without DB lookup');
+  };
+  document.head.appendChild(script);
+}
+initSupabase();
+
+// Show error message on the homepage
+function showTrackError(msg) {
+  // Remove any existing error
+  var existing = document.getElementById('trackError');
+  if (existing) existing.remove();
+
+  var div = document.createElement('div');
+  div.id = 'trackError';
+  div.style.cssText = 'background:#FEE2E2;border:1px solid #FCA5A5;border-radius:10px;padding:14px 18px;margin-top:16px;font-size:14px;color:#991B1B;font-weight:500;text-align:center;';
+  div.textContent = msg || 'Track not found! No information. We seem can\'t identify this number.';
+
+  var wrap = document.getElementById('trackSectionWrap');
+  if (!wrap) {
+    // Try to find the track section
+    var trackSection = document.querySelector('.track-section');
+    if (trackSection) {
+      wrap = trackSection;
+    } else {
+      // Last resort: insert after track input
+      var input = document.getElementById('trackInput');
+      if (input) input.parentElement.parentElement.insertBefore(div, input.nextElementSibling);
+      else document.body.insertBefore(div, document.body.firstChild);
+      return;
+    }
+  }
+  if (Array.from(wrap.children).length > 1) {
+    // Insert after the input wrap but before the button row
+    var btnRow = document.querySelector('.track-section > div:last-child');
+    if (btnRow) {
+      btnRow.after(div);
+    } else {
+      wrap.appendChild(div);
+    }
+  } else {
+    wrap.appendChild(div);
+  }
+
+  // Auto-hide after 6 seconds
+  setTimeout(function() {
+    if (div && div.parentNode) div.parentNode.removeChild(div);
+  }, 6000);
+}
+
+async function doTrack() {
   var val = document.getElementById('trackInput').value.trim();
   if (!val) {
     document.getElementById('trackInput').focus();
@@ -1249,11 +1314,63 @@ function doTrack() {
     document.getElementById('trackInput').focus();
     return;
   }
-  // Navigate to track page with each tracking number
+
+  // Get the selected carrier
+  var carrierKey = null;
+  if (typeof window.getSelectedCarrierKey === 'function') {
+    carrierKey = window.getSelectedCarrierKey ? window.getSelectedCarrierKey() : null;
+  }
+
+  // If we have Supabase, look up the tracking number first
+  if (supabaseClient && nums.length === 1) {
+    var trackingNum = nums[0].trim();
+    var lookupPromise;
+
+    if (carrierKey) {
+      // Look up by both tracking number AND carrier
+      lookupPromise = supabaseClient
+        .from('shipments')
+        .select('tracking_number,carrier_key,carrier_name,service_type,order_id,status,notes,title,pkg_length,pkg_width,pkg_height,package_weight,pkg_type,declared_value,currency,shipping_datetime,ref_po_number,signature_required,is_residential,payment_method,media_count')
+        .eq('tracking_number', trackingNum)
+        .eq('carrier_key', carrierKey)
+        .limit(1)
+        .single();
+    } else {
+      // Look up by tracking number only (first match)
+      lookupPromise = supabaseClient
+        .from('shipments')
+        .select('tracking_number,carrier_key,carrier_name,service_type,order_id,status,notes,title,pkg_length,pkg_width,pkg_height,package_weight,pkg_type,declared_value,currency,shipping_datetime,ref_po_number,signature_required,is_residential,payment_method,media_count')
+        .eq('tracking_number', trackingNum)
+        .limit(1)
+        .single();
+    }
+
+    var { data: shipment, error } = await lookupPromise;
+
+    if (error || !shipment || !shipment.tracking_number) {
+      // Not found in database
+      showTrackError('Track not found! No information. We seem can\'t identify this number.');
+      return;
+    }
+
+    // Found! Store in session for track page to read
+    try {
+      sessionStorage.setItem('trackShipment', JSON.stringify(shipment));
+    } catch(e) {}
+
+    // Navigate to track page
+    var url = 'track.html?nums=' + encodeURIComponent(trackingNum);
+    if (carrierKey) {
+      url += '&carrier=' + encodeURIComponent(carrierKey);
+    }
+    window.location.href = url;
+    return;
+  }
+
+  // No Supabase or multiple numbers — navigate directly
   var numsFiltered = nums.map(function(n) { return n.trim(); }).filter(function(n) { return n.length > 0; });
   if (numsFiltered.length > 0) {
     var url = 'track.html?nums=' + encodeURIComponent(numsFiltered[0]);
-    // Include selected carrier if available
     if (typeof window.getSelectedCarrierKey === 'function' && window.getSelectedCarrierKey()) {
       url += '&carrier=' + encodeURIComponent(window.getSelectedCarrierKey());
     }
