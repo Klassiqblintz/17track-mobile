@@ -634,6 +634,10 @@ function loadCarriers() {
         try {
           ALL_CARRIERS = JSON.parse(text.slice(start + 7, end + 1));
           // Each entry: {key, _name, _country_iso, _group}
+          // Initialize service mappings (called once)
+          if (!Object.keys(CARRIER_SERVICES).length) {
+            initCarrierServices();
+          }
           renderCarrierList(ALL_CARRIERS);
         } catch(e) {
           console.error('Failed to parse carrier data', e);
@@ -792,7 +796,9 @@ function selectCarrier(key, name, el) {
 function populateServiceType(carrierKey) {
   var select = document.getElementById('serviceTypeSelect');
   var hint = document.getElementById('serviceTypeHint');
-  var services = CARRIER_SERVICES[carrierKey] || [];
+  // Convert to string for consistent lookup
+  var keyStr = String(carrierKey);
+  var services = CARRIER_SERVICES[keyStr] || [];
 
   select.innerHTML = '';
 
@@ -810,8 +816,13 @@ function populateServiceType(carrierKey) {
     }
     if (hint) hint.textContent = services.length + ' service types available for this carrier';
   } else {
-    select.disabled = true;
+    // No specific services defined for this carrier — show generic options
+    select.disabled = false;
     var fallback = ['Express','Standard','Economy','Ground'];
+    var defaultOpt = document.createElement('option');
+    defaultOpt.value = '';
+    defaultOpt.textContent = 'Select a service type...';
+    select.appendChild(defaultOpt);
     for (var j = 0; j < fallback.length; j++) {
       var opt2 = document.createElement('option');
       opt2.value = fallback[j].toLowerCase();
