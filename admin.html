@@ -1166,9 +1166,6 @@ function handleSubmit(e) {
     }
   }
 
-  alert('Shipment "' + data.tracking_number + '" created successfully!\n\nThis will connect to Supabase next.\n\nData collected: ' + Object.keys(data).length + ' fields');
-
-  // Store shipment in memory for dashboard and All Shipments
   var shipment = {
     tracking_number: data.tracking_number || '',
     carrier_name: data.carrier_name || '',
@@ -1196,7 +1193,10 @@ function handleSubmit(e) {
     title: data.title || '',
     media_count: data.media_count || 0
   };
-  SHIPMENTS.push(shipment);
+
+  // Send to Supabase (falls back to in-memory if DB not available)
+  createShipmentInDB(shipment);
+
   form.reset();
 
   // Reset carrier and service type
@@ -1210,6 +1210,8 @@ function handleSubmit(e) {
   // Reset media
   uploadedMedia = [];
   document.getElementById('mediaPreview').innerHTML = '';
+
+  alert('Shipment "' + data.tracking_number + '" created successfully!');
 
   return false;
 }
@@ -1238,30 +1240,28 @@ function openEditShipment(btn, index) {
 
 function saveEditShipment() {
   if (currentEditIndex < 0 || !SHIPMENTS[currentEditIndex]) return;
-  SHIPMENTS[currentEditIndex].tracking_number = document.getElementById('editTrackingNumber').value || SHIPMENTS[currentEditIndex].tracking_number;
-  SHIPMENTS[currentEditIndex].status = document.getElementById('editStatus').value || SHIPMENTS[currentEditIndex].status;
-  SHIPMENTS[currentEditIndex].notes = document.getElementById('editMemo').value || SHIPMENTS[currentEditIndex].notes;
-
+  var shipmentId = SHIPMENTS[currentEditIndex].id;
+  var updates = {
+    tracking_number: document.getElementById('editTrackingNumber').value,
+    status: document.getElementById('editStatus').value,
+    notes: document.getElementById('editMemo').value
+  };
+  updateShipmentInDB(shipmentId, updates);
   closeModal('modalEditShipment');
-
-  // Refresh both views
-  updateDashboard();
-  renderAllShipments();
   alert('Shipment updated successfully.');
 }
 
 function confirmDeleteShipment(index) {
-  currentEditIndex = index; // reuse as delete index
+  currentEditIndex = index;
   openModal('modalDelete');
 }
 
 function confirmDelete() {
   if (currentEditIndex >= 0 && SHIPMENTS[currentEditIndex]) {
+    var shipmentId = SHIPMENTS[currentEditIndex].id;
     var tk = SHIPMENTS[currentEditIndex].tracking_number;
-    SHIPMENTS.splice(currentEditIndex, 1);
+    deleteShipmentFromDB(shipmentId);
     closeModal('modalDelete');
-    updateDashboard();
-    renderAllShipments();
     alert('Shipment "' + tk + '" deleted.');
   }
   currentEditIndex = -1;
@@ -1386,6 +1386,297 @@ document.querySelectorAll('.modal-overlay').forEach(m => {
     if(e.target === this) this.classList.remove('show');
   });
 });
+
+// Initialize Supabase client on page load
+initSupabase();
+
+// ============================================================
+// SUPERBASE INTEGRATION
+// ============================================================
+var SUPABASE_URL = 'https://bfhihoqbzqwdntlfgove.supabase.co';
+var SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJmaGlob3FienF3ZG50bGZnb3ZlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYzOTIyNjAsImV4cCI6MjExMTk2ODI2MH0.E1P3Nj-CzfyqBHqQSrD3ko95bKRM5-ArIcL2JLKAf3c';
+
+// Initialize Supabase client (loads from CDN)
+var supabase = null;
+
+function initSupabase() {
+  // Use fetch to load the Supabase library dynamically
+  var script = document.createElement('script');
+  script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js';
+  script.onload = function() {
+    if (typeof window.supabase !== 'undefined') {
+      supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON);
+      console.log('Supabase client initialized');
+      // Load existing shipments from DB
+      loadShipmentsFromDB();
+    } else {
+      console.error('Supabase library not available, continuing with in-memory mode');
+    }
+  };
+  script.onerror = function() {
+    console.warn('Could not load Supabase library from CDN — using in-memory mode');
+  };
+  document.head.appendChild(script);
+}
+
+// Load all shipments from Supabase
+async function loadShipmentsFromDB() {
+  if (!supabase) return;
+  try {
+    var { data, error } = await supabase
+      .from('shipments')
+      .select('*')
+      .order('created_at', { ascending: false });
+
+    if (error) {
+      console.error('Supabase error loading shipments:', error);
+      return;
+    }
+
+    if (data && data.length > 0) {
+      // Map DB rows to our internal format
+      SHIPMENTS = data.map(function(row) {
+        return {
+          id: row.id,
+          tracking_number: row.tracking_number || '',
+          carrier_key: row.carrier_key || '',
+          carrier_name: row.carrier_name || '',
+          service_type: row.service_type || '',
+          order_id: row.order_id || '',
+          status: row.status || 'pending',
+          origin: (row.sender_city || '') + ', ' + (row.sender_country || ''),
+          destination: (row.recipient_city || '') + ', ' + (row.recipient_country || ''),
+          created: row.created_at ? row.created_at.split('T')[0] : '',
+          sender_name: row.sender_name || '',
+          recipient_name: row.recipient_name || '',
+          notes: row.notes || '',
+          package_type: row.package_type || '',
+          package_weight: row.package_weight || '',
+          pkg_length: row.pkg_length || '',
+          pkg_width: row.pkg_width || '',
+          pkg_height: row.pkg_height || '',
+          declared_value: row.declared_value || '',
+          currency: row.currency || '',
+          shipping_datetime: row.shipping_datetime || '',
+          ref_po_number: row.ref_po_number || '',
+          signature_required: row.signature_required || 'N',
+          is_residential: row.is_residential || 'N',
+          title: row.title || '',
+          media_count: row.media_count || 0,
+          sender_phone: row.sender_phone || '',
+          sender_email: row.sender_email || '',
+          sender_country: row.sender_country || '',
+          sender_city: row.sender_city || '',
+          sender_postal_code: row.sender_postal_code || '',
+          sender_address: row.sender_address || '',
+          recipient_phone: row.recipient_phone || '',
+          recipient_email: row.recipient_email || '',
+          recipient_country: row.recipient_country || '',
+          recipient_city: row.recipient_city || '',
+          recipient_postal_code: row.recipient_postal_code || '',
+          recipient_address: row.recipient_address || '',
+          updated_at: row.updated_at || ''
+        };
+      });
+      updateDashboard();
+      renderAllShipments();
+    }
+  } catch(err) {
+    console.error('Error loading shipments:', err);
+  }
+}
+
+// Create a new shipment in Supabase
+async function createShipmentInDB(shipmentData) {
+  if (!supabase) {
+    // Fallback to in-memory
+    SHIPMENTS.push(shipmentData);
+    updateDashboard();
+    renderAllShipments();
+    return;
+  }
+  try {
+    var { data, error } = await supabase
+      .from('shipments')
+      .insert([{
+        tracking_number: shipmentData.tracking_number,
+        carrier_key: shipmentData.carrier_key || '',
+        carrier_name: shipmentData.carrier_name || '',
+        service_type: shipmentData.service_type || '',
+        sender_name: shipmentData.sender_name || '',
+        sender_phone: shipmentData.sender_phone || '',
+        sender_email: shipmentData.sender_email || '',
+        sender_country: shipmentData.sender_country || '',
+        sender_city: shipmentData.sender_city || '',
+        sender_postal_code: shipmentData.sender_postal_code || '',
+        sender_address: shipmentData.sender_address || '',
+        recipient_name: shipmentData.recipient_name || '',
+        recipient_phone: shipmentData.recipient_phone || '',
+        recipient_email: shipmentData.recipient_email || '',
+        recipient_country: shipmentData.recipient_country || '',
+        recipient_city: shipmentData.recipient_city || '',
+        recipient_postal_code: shipmentData.recipient_postal_code || '',
+        recipient_address: shipmentData.recipient_address || '',
+        is_residential: shipmentData.is_residential || 'N',
+        package_type: shipmentData.package_type || '',
+        package_weight: shipmentData.package_weight || '',
+        pkg_length: shipmentData.pkg_length || '',
+        pkg_width: shipmentData.pkg_width || '',
+        pkg_height: shipmentData.pkg_height || '',
+        declared_value: shipmentData.declared_value || '',
+        currency: shipmentData.currency || '',
+        title: shipmentData.title || '',
+        order_id: shipmentData.order_id || '',
+        ref_po_number: shipmentData.ref_po_number || '',
+        shipping_datetime: shipmentData.shipping_datetime || null,
+        signature_required: shipmentData.signature_required || 'N',
+        payment_method: shipmentData.payment_method || '',
+        status: 'pending',
+        notes: shipmentData.notes || '',
+        media_count: shipmentData.media_count || 0
+      }])
+      .select()
+      .single();
+
+    if (error) {
+      console.error('Supabase insert error:', error);
+      alert('Failed to save shipment to database. It will be saved locally.');
+      // Fallback: add to in-memory
+      SHIPMENTS.push(shipmentData);
+      updateDashboard();
+      renderAllShipments();
+      return;
+    }
+
+    if (data) {
+      // Add the new row from DB to our in-memory store
+      var newShipment = {
+        id: data.id,
+        tracking_number: data.tracking_number || shipmentData.tracking_number,
+        carrier_key: data.carrier_key || '',
+        carrier_name: data.carrier_name || '',
+        service_type: data.service_type || '',
+        order_id: data.order_id || '',
+        status: 'pending',
+        origin: (data.sender_city || '') + ', ' + (data.sender_country || ''),
+        destination: (data.recipient_city || '') + ', ' + (data.recipient_country || ''),
+        created: data.created_at ? data.created_at.split('T')[0] : '',
+        sender_name: data.sender_name || '',
+        recipient_name: data.recipient_name || '',
+        notes: data.notes || '',
+        package_type: data.package_type || '',
+        package_weight: data.package_weight || '',
+        pkg_length: data.pkg_length || '',
+        pkg_width: data.pkg_width || '',
+        pkg_height: data.pkg_height || '',
+        declared_value: data.declared_value || '',
+        currency: data.currency || '',
+        shipping_datetime: data.shipping_datetime || '',
+        ref_po_number: data.ref_po_number || '',
+        signature_required: data.signature_required || 'N',
+        is_residential: data.is_residential || 'N',
+        title: data.title || '',
+        media_count: data.media_count || 0
+      };
+      SHIPMENTS.push(newShipment);
+      updateDashboard();
+      renderAllShipments();
+    }
+  } catch(err) {
+    console.error('Error creating shipment in DB:', err);
+    // Fallback to in-memory
+    SHIPMENTS.push(shipmentData);
+    updateDashboard();
+    renderAllShipments();
+  }
+}
+
+// Update a shipment in Supabase
+async function updateShipmentInDB(shipmentId, updates) {
+  if (!supabase) {
+    // Fallback to in-memory update
+    var idx = -1;
+    for (var i = 0; i < SHIPMENTS.length; i++) {
+      if (SHIPMENTS[i].id === shipmentId) {
+        idx = i;
+        break;
+      }
+    }
+    if (idx >= 0) {
+      Object.assign(SHIPMENTS[idx], updates);
+      updateDashboard();
+      renderAllShipments();
+    }
+    return;
+  }
+  try {
+    var { error } = await supabase
+      .from('shipments')
+      .update(updates)
+      .eq('id', shipmentId);
+
+    if (error) {
+      console.error('Supabase update error:', error);
+      alert('Failed to update shipment in database.');
+      return;
+    }
+
+    // Update in-memory store too
+    var idx2 = -1;
+    for (var j = 0; j < SHIPMENTS.length; j++) {
+      if (SHIPMENTS[j].id === shipmentId) {
+        idx2 = j;
+        break;
+      }
+    }
+    if (idx2 >= 0) {
+      Object.assign(SHIPMENTS[idx2], updates);
+    }
+    updateDashboard();
+    renderAllShipments();
+  } catch(err) {
+    console.error('Error updating shipment in DB:', err);
+  }
+}
+
+// Delete a shipment from Supabase
+async function deleteShipmentFromDB(shipmentId) {
+  if (!supabase) {
+    // Fallback to in-memory delete
+    for (var i = 0; i < SHIPMENTS.length; i++) {
+      if (SHIPMENTS[i].id === shipmentId) {
+        SHIPMENTS.splice(i, 1);
+        updateDashboard();
+        renderAllShipments();
+        return;
+      }
+    }
+    return;
+  }
+  try {
+    var { error } = await supabase
+      .from('shipments')
+      .delete()
+      .eq('id', shipmentId);
+
+    if (error) {
+      console.error('Supabase delete error:', error);
+      alert('Failed to delete shipment from database.');
+      return;
+    }
+
+    for (var i = 0; i < SHIPMENTS.length; i++) {
+      if (SHIPMENTS[i].id === shipmentId) {
+        SHIPMENTS.splice(i, 1);
+        updateDashboard();
+        renderAllShipments();
+        return;
+      }
+    }
+  } catch(err) {
+    console.error('Error deleting shipment from DB:', err);
+  }
+}
 </script>
 
 </body>
