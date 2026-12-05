@@ -120,6 +120,20 @@ input,button,select,textarea{font-family:inherit;outline:none;border:none}
 /* === DYNAMIC SERVICE DROPdown === */
 #serviceTypeSelect:disabled{color:#9CA3AF;background-color:#F9FAFB}
 
+/* === MEDIA UPLOAD ZONE === */
+.media-upload-zone{position:relative;border:2px dashed #D1D5DB;border-radius:10px;padding:28px 20px;text-align:center;cursor:pointer;transition:all .15s;background:#FAFBFC}
+.media-upload-zone:hover,.media-upload-zone.dragover{border-color:#003A9B;background:#F0F4FF}
+.media-upload-input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.media-upload-icon{width:40px;height:40px;color:#9CA3AF;margin:0 auto 8px}
+.media-upload-text{font-size:13px;color:#6B7280;margin-bottom:4px}
+.media-upload-hint{font-size:11px;color:#9CA3AF}
+.media-preview-item{position:relative;width:64px;height:64px;border-radius:6px;overflow:hidden;border:1px solid #E8E8E8}
+.media-preview-item img,.media-preview-item video{width:100%;height:100%;object-fit:cover}
+.media-preview-item .remove-media{position:absolute;top:2px;right:2px;width:18px;height:18px;background:rgba(0,0,0,.6);color:#fff;border:none;border-radius:50%;cursor:pointer;font-size:11px;display:flex;align-items:center;justify-content:center}
+
+/* === TOGGLED CHECKBOX === */
+.toggle-option input[type="checkbox"]{display:none}
+
 /* === RESPONSIVE === */
 @media(max-width:1024px){
   .form-grid{grid-template-columns:1fr}
@@ -417,8 +431,32 @@ input,button,select,textarea{font-family:inherit;outline:none;border:none}
                   <input class="form-input" type="text" name="order_id" placeholder="Your internal order number">
                 </div>
                 <div class="form-group">
-                  <label class="form-label">Shipping Date</label>
-                  <input class="form-input" type="date" name="shipping_date">
+                  <label class="form-label">Reference / PO Number</label>
+                  <input class="form-input" type="text" name="ref_po_number" placeholder="Purchase order or reference number">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Shipping Date &amp; Time</label>
+                  <input class="form-input" type="datetime-local" name="shipping_datetime">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Signature Required</label>
+                  <div class="toggle-option">
+                    <input type="checkbox" name="signature_required" id="sig_required" value="Y">
+                    <label for="sig_required" style="cursor:pointer;display:flex;align-items:center;gap:6px;padding:9px 12px;border:1px solid #D1D5DB;border-radius:8px;font-size:13px;color:#6B7280;transition:all .15s;width:100%;">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><path d="M2 3h20"/><path d="M5 21c0-5 4.5-9 7.5-9s4.5 4 4.5 4"/><path d="M13 15l-2 3.5"/></svg>
+                      Require signature on delivery
+                    </label>
+                  </div>
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label">Package Photo / Video</label>
+                  <div class="media-upload-zone" id="mediaUploadZone">
+                    <input class="media-upload-input" id="mediaUploadInput" type="file" accept="image/*,video/*" multiple onchange="handleMediaUpload(this)">
+                    <svg class="media-upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 16V8m0 8-2.5-2.5M12 8l2.5-2.5M4 18h16a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1Z"/><path d="M7.5 5.5 8.7 4h6.6l1.2 1.5v3.6L14.3 9 12 7.5 9.7 9 7.5 7.6Z"/></svg>
+                    <p class="media-upload-text">Click or drag to upload photos or video of the package</p>
+                    <p class="media-upload-hint">PNG, JPG, MP4 • Max 20 MB per file</p>
+                  </div>
+                  <div id="mediaPreview" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div>
                 </div>
                 <div class="form-group full-width">
                   <label class="form-label">Service Type <span class="required">*</span></label>
@@ -426,14 +464,6 @@ input,button,select,textarea{font-family:inherit;outline:none;border:none}
                     <option value="">Select a carrier first…</option>
                   </select>
                   <span class="form-hint" id="serviceTypeHint">Service options will appear after carrier selection</span>
-                </div>
-                <div class="form-group full-width">
-                  <label class="form-label">Payment Method</label>
-                  <select class="form-select" name="payment_method">
-                    <option value="prepaid">Prepaid (Sender)</option>
-                    <option value="collect">Collect (Recipient)</option>
-                    <option value="third-party">Third Party</option>
-                  </select>
                 </div>
                 <div class="form-group full-width">
                   <label class="form-label">Internal Notes / Memo</label>
@@ -445,7 +475,7 @@ input,button,select,textarea{font-family:inherit;outline:none;border:none}
 
           <!-- SUBMIT -->
           <div style="display:flex;gap:12px;justify-content:flex-end;padding:0 0 32px">
-            <button type="reset" class="btn btn-outline">Clear Form</button>
+            <button type="button" class="btn btn-outline" onclick="clearForm()">Clear Form</button>
             <button type="submit" class="btn btn-primary" style="padding:10px 28px;font-size:14px">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
               Create Shipment
@@ -867,12 +897,22 @@ function handleSubmit(e) {
   const resRadio = document.querySelector('input[name="is_residential"]:checked');
   if(resRadio) data.is_residential = resRadio.value;
 
+  // Collect checkbox values
+  const sigCheck = document.getElementById('sig_required');
+  if(sigCheck && sigCheck.checked) data.signature_required = 'Y';
+
+  // Collect uploaded media files
+  const mediaInput = document.getElementById('mediaUploadInput');
+  if(mediaInput && mediaInput.files.length > 0) {
+    data.media_count = mediaInput.files.length;
+  }
+
   console.log('Shipment data:', data);
 
   // Validate required
   const required = ['sender_name','sender_phone','sender_email','sender_country','sender_city','sender_postal_code','sender_address',
     'recipient_name','recipient_phone','recipient_email','recipient_country','recipient_city','recipient_postal_code','recipient_address',
-    'tracking_number','carrier_slug','package_type','package_weight'];
+    'tracking_number','service_type','package_type','package_weight'];
   for(const field of required) {
     if(!data[field]) {
       const el = form.querySelector('[name="'+field+'"]');
@@ -894,6 +934,81 @@ function openModal(id) {
 function closeModal(id) {
   document.getElementById(id).classList.remove('show');
 }
+
+// === CLEAR FORM ===
+function clearForm() {
+  document.getElementById('shipmentForm').reset();
+  // Reset media
+  uploadedMedia = [];
+  document.getElementById('mediaPreview').innerHTML = '';
+  document.getElementById('carrierValue').style.display = 'none';
+  document.getElementById('carrierPlaceholder').style.display = '';
+  document.getElementById('serviceTypeSelect').disabled = true;
+  document.getElementById('serviceTypeSelect').innerHTML = '<option value="">Select a carrier first…</option>';
+  document.getElementById('serviceTypeHint').textContent = 'Service options will appear after carrier selection';
+}
+
+// === MEDIA UPLOAD (Package Photos/Video) ===
+var uploadedMedia = [];
+
+function handleMediaUpload(input) {
+  var preview = document.getElementById('mediaPreview');
+  var files = input.files;
+  if (!files.length) return;
+
+  for (var i = 0; i < files.length; i++) {
+    var file = files[i];
+    // Validate file size (20MB max)
+    if (file.size > 20 * 1024 * 1024) {
+      alert(file.name + ' exceeds 20MB limit');
+      continue;
+    }
+    var url = URL.createObjectURL(file);
+    uploadedMedia.push({ file: file, url: url });
+    var item = document.createElement('div');
+    item.className = 'media-preview-item';
+    item.dataset.index = uploadedMedia.length - 1;
+    if (file.type.startsWith('image/')) {
+      item.innerHTML = '<img src="' + url + '" alt=""><button class="remove-media" onclick="removeMedia(this)" type="button">&times;</button>';
+    } else {
+      item.innerHTML = '<video src="' + url + '" muted></video><button class="remove-media" onclick="removeMedia(this)" type="button">&times;</button>';
+    }
+    preview.appendChild(item);
+  }
+}
+
+function removeMedia(btn) {
+  var item = btn.closest('.media-preview-item');
+  var idx = parseInt(item.dataset.index);
+  URL.revokeObjectURL(uploadedMedia[idx].url);
+  uploadedMedia[idx] = null;
+  item.remove();
+}
+
+// Drag and drop support
+document.addEventListener('DOMContentLoaded', function() {
+  var zone = document.getElementById('mediaUploadZone');
+  if (!zone) return;
+  ['dragenter','dragover'].forEach(function(evt) {
+    zone.addEventListener(evt, function(e) {
+      e.preventDefault();
+      zone.classList.add('dragover');
+    });
+  });
+  ['dragleave','drop'].forEach(function(evt) {
+    zone.addEventListener(evt, function(e) {
+      e.preventDefault();
+      zone.classList.remove('dragover');
+    });
+  });
+  zone.addEventListener('drop', function(e) {
+    var input = document.getElementById('mediaUploadInput');
+    if (e.dataTransfer.files.length) {
+      input.files = e.dataTransfer.files;
+      handleMediaUpload(input);
+    }
+  });
+});
 
 // === SEARCH / FILTER ===
 function filterTable() {
