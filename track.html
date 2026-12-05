@@ -428,13 +428,17 @@ function buildTrackingData(row) {
   if (row.shipping_datetime) {
     events.push({ desc: 'Shipment created, awaiting pickup', time: row.shipping_datetime || '', location: senderFull || '' });
   }
-  if (status === 'in-transit') {
+  if (status === 'picked-up' || status === 'in-transit' || status === 'out-for-delivery' || status === 'delivered') {
     events.push({ desc: 'Package picked up by carrier', time: row.shipping_datetime || '', location: senderFull || '' });
-    events.push({ desc: 'In transit — package is on its way', time: now.toISOString().split('T')[0].replace(/-/g,'-'), location: 'In transit' });
+  }
+  if (status === 'in-transit' || status === 'out-for-delivery' || status === 'delivered') {
+    events.push({ desc: 'In transit — package is on its way', time: now.toISOString().split('T')[0], location: 'In transit' });
+  }
+  if (status === 'out-for-delivery' || status === 'delivered') {
+    events.push({ desc: 'Out for delivery — driver has the package', time: now.toISOString().split('T')[0], location: recipientFull || '' });
   }
   if (status === 'delivered') {
-    events.push({ desc: 'Delivered successfully', time: now.toISOString().split('T')[0].replace(/-/g,'-') + ' ' + now.toTimeString().split(' ')[0], location: recipientFull || '' });
-    events.push({ desc: 'In transit', time: row.shipping_datetime || '', location: senderFull || '' });
+    events.push({ desc: 'Delivered successfully', time: now.toISOString().split('T')[0] + ' ' + now.toTimeString().split(' ')[0], location: recipientFull || '' });
   }
 
   // Calculate days since shipping
@@ -458,11 +462,12 @@ function buildTrackingData(row) {
     statusDays: days + ' Days',
     statusDaysRaw: days,
     syncTime: row.updated_at || row.created_at || '',
-    firstCountry: senderCountry || '',
+    // FROM/TO route cards use actual sender/recipient locations (city, country)
+    firstCountry: senderFull || '',
     firstCountryCode: senderCountry === 'China' ? 'CN' : senderCountry === 'United States' ? 'US' : '',
     firstCarrier: row.carrier_name || '',
     firstCarrierURL: carrierURL,
-    secondCountry: recipientCountry || '',
+    secondCountry: recipientFull || '',
     secondCountryCode: recipientCountry === 'China' ? 'CN' : recipientCountry === 'United States' ? 'US' : '',
     secondCarrier: '',
     secondCarrierURL: '',
@@ -696,28 +701,28 @@ function renderTabs(d) {
   var infoRows = [
     ['Tracking No.', d.trackingNo],
     ['Status', formatStatusName(d.statusName)],
-    ['Service Type', d.serviceType || '—'],
-    ['Order ID', d.orderID || '—'],
-    ['Reference PO', d.refPONumber || '—'],
-    ['Title', d.title || '—'],
-    ['Shipping Date', d.shippingDatetime || '—'],
-    ['Package Type', d.packageType || '—'],
-    ['Weight (kg)', d.packageWeight || '—'],
-    ['Dimensions (cm)', (d.pkgLength ? d.pkgLength+'×'+d.pkgWidth+'×'+d.pkgHeight : '—')],
-    ['Declared Value', (d.declaredValue ? d.declaredValue + ' ' + (d.currency||'') : '—')],
-    ['Is Residential', d.isResidential === 'Y' ? 'Yes' : 'No'],
-    ['Signature Required', d.signatureRequired === 'Y' ? 'Yes' : 'No'],
-    ['Payment Method', d.paymentMethod || '—'],
-    ['Notes', d.notes || '—'],
+    ['Service Type', d.serviceType],
+    ['Order ID', d.orderID],
+    ['Reference PO', d.refPONumber],
+    ['Title', d.title],
+    ['Shipping Date', d.shippingDatetime],
+    ['Package Type', d.packageType],
+    ['Weight (kg)', d.packageWeight],
+    ['Dimensions (cm)', (d.pkgLength && d.pkgWidth && d.pkgHeight ? d.pkgLength+'×'+d.pkgWidth+'×'+d.pkgHeight : null)],
+    ['Declared Value', (d.declaredValue ? d.declaredValue + ' ' + (d.currency||'') : null)],
+    ['Is Residential', d.isResidential === 'Y' ? 'Yes' : d.isResidential === 'N' ? 'No' : null],
+    ['Signature Required', d.signatureRequired === 'Y' ? 'Yes' : d.signatureRequired === 'N' ? 'No' : null],
+    ['Payment Method', d.paymentMethod],
+    ['Notes', d.notes],
     ['', ''],
-    ['Sender Name', d.senderName || '—'],
-    ['Sender Phone', d.senderPhone || '—'],
-    ['Sender Email', d.senderEmail || '—'],
-    ['Sender Address', (d.senderAddress ? d.senderAddress + (d.senderCity ? ', '+d.senderCity : '') + (d.senderCountry ? ', '+d.senderCountry : '') : '—')],
-    ['Recipient Name', d.recipientName || '—'],
-    ['Recipient Phone', d.recipientPhone || '—'],
-    ['Recipient Email', d.recipientEmail || '—'],
-    ['Recipient Address', (d.recipientAddress ? d.recipientAddress + (d.recipientCity ? ', '+d.recipientCity : '') + (d.recipientCountry ? ', '+d.recipientCountry : '') : '—')]
+    ['Sender Name', d.senderName],
+    ['Sender Phone', d.senderPhone],
+    ['Sender Email', d.senderEmail],
+    ['Sender Address', (d.senderAddress ? d.senderAddress + (d.senderCity ? ', '+d.senderCity : '') + (d.senderCountry ? ', '+d.senderCountry : '') : null)],
+    ['Recipient Name', d.recipientName],
+    ['Recipient Phone', d.recipientPhone],
+    ['Recipient Email', d.recipientEmail],
+    ['Recipient Address', (d.recipientAddress ? d.recipientAddress + (d.recipientCity ? ', '+d.recipientCity : '') + (d.recipientCountry ? ', '+d.recipientCountry : '') : null)]
   ];
   var infoHtml = '';
   var j;
@@ -725,23 +730,29 @@ function renderTabs(d) {
     if (infoRows[j][0] === '' && infoRows[j][1] === '') {
       infoHtml += '<div style="height:8px;"></div>';
     } else {
-      infoHtml += '<div class="t-info-row"><div class="t-info-label">' + esc(infoRows[j][0]) + '</div><div class="t-info-value">' + esc(infoRows[j][1]) + '</div></div>';
+      var val = infoRows[j][1];
+      // Skip rows where value is empty/null/undefined — don't show '—'
+      if (!val && val !== 0) continue;
+      infoHtml += '<div class="t-info-row"><div class="t-info-label">' + esc(infoRows[j][0]) + '</div><div class="t-info-value">' + esc(String(val)) + '</div></div>';
     }
   }
 
   // Build carrier info
   var carrierHtml = '';
   var carrierItems = [
-    ['Carrier Name', d.firstCarrier || '—'],
-    ['Service Type', d.serviceType || '—'],
+    ['Carrier Name', d.firstCarrier],
+    ['Service Type', d.serviceType],
     ['Tracking Number', d.trackingNo],
     ['Support Email', 'support@17track.net'],
-    ['Carrier Website', d.firstCarrierURL || '—']
+    ['Carrier Website', d.firstCarrierURL]
   ];
   var k;
   for (k = 0; k < carrierItems.length; k++) {
+    var val = carrierItems[k][1];
+    // Skip empty values
+    if (!val && val !== 0 && val !== 'support@17track.net') continue;
     var isLink = (k === 4);
-    carrierHtml += '<div class="t-carrier-item"><div class="t-carrier-label">' + esc(carrierItems[k][0]) + '</div><div class="t-carrier-value">' + (isLink && carrierItems[k][1] !== '—' ? '<a href="' + esc(carrierItems[k][1]) + '" target="_blank" rel="noopener">' + esc(carrierItems[k][1]) + '</a>' : esc(carrierItems[k][1])) + '</div></div>';
+    carrierHtml += '<div class="t-carrier-item"><div class="t-carrier-label">' + esc(carrierItems[k][0]) + '</div><div class="t-carrier-value">' + (isLink ? '<a href="' + esc(val) + '" target="_blank" rel="noopener">' + esc(val) + '</a>' : esc(val)) + '</div></div>';
   }
 
   return (
