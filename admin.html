@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#003A9B">
+<title>GLOBALTRACK 2017 — Admin Portal</title>
+<style>
+/* === RESET === */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-text-size-adjust:100%;font-family:Roboto,-apple-system,BlinkMacSystemFont,'Helvetica Neue',Helvetica,Arial,sans-serif}
+body{background:#F5F6F8;color:#1A1A1A;min-height:100vh}
+a{color:inherit;text-decoration:none}
+input,button,select,textarea{font-family:inherit;outline:none;border:none}
+
+/* === LAYOUT === */
+.admin-layout{display:flex;min-height:100vh}
+.admin-sidebar{width:240px;background:#003A9B;color:#fff;flex-shrink:0;display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;z-index:100}
+.admin-main{flex:1;margin-left:240px;min-height:100vh;display:flex;flex-direction:column}
+
+/* === SIDEBAR === */
+.sidebar-header{padding:24px 20px 20px;border-bottom:1px solid rgba(255,255,255,.12)}
+.sidebar-brand{font-size:18px;font-weight:700;letter-spacing:1px}
+.sidebar-brand .orange{color:#FF8C00}
+.sidebar-nav{flex:1;padding:16px 0}
+.sidebar-nav a{display:flex;align-items:center;gap:12px;padding:12px 20px;font-size:14px;font-weight:500;color:rgba(255,255,255,.75);transition:all .15s;border-left:3px solid transparent}
+.sidebar-nav a:hover{background:rgba(255,255,255,.08);color:#fff}
+.sidebar-nav a.active{background:rgba(255,255,255,.12);color:#fff;border-left-color:#FF8C00}
+.sidebar-nav a svg{width:18px;height:18px;flex-shrink:0}
+.sidebar-footer{padding:16px 20px;border-top:1px solid rgba(255,255,255,.12);font-size:11px;color:rgba(255,255,255,.5)}
+
+/* === TOP BAR === */
+.admin-topbar{background:#fff;border-bottom:1px solid #E8E8E8;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:50}
+.topbar-title{font-size:18px;font-weight:600;color:#1A1A1A}
+.topbar-actions{display:flex;gap:12px;align-items:center}
+.btn{padding:8px 18px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;transition:all .15s;display:inline-flex;align-items:center;gap:6px}
+.btn-primary{background:#003A9B;color:#fff;border:none}
+.btn-primary:hover{background:#002d7a}
+.btn-orange{background:#FF8C00;color:#fff;border:none}
+.btn-orange:hover{background:#e07f00}
+.btn-outline{background:#fff;color:#003A9B;border:1px solid #003A9B}
+.btn-outline:hover{background:#F0F4FF}
+.btn-danger{background:#DC2626;color:#fff;border:none}
+.btn-danger:hover{background:#B91C1C}
+.btn-sm{padding:6px 12px;font-size:12px;border-radius:6px}
+
+/* === CONTENT === */
+.admin-content{flex:1;padding:32px}
+
+/* === FORM LAYOUT === */
+.form-section{background:#fff;border-radius:12px;border:1px solid #E8E8E8;overflow:hidden;margin-bottom:24px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.form-section-header{padding:16px 24px;border-bottom:1px solid #F0F0F0;background:#FAFAFA}
+.form-section-title{font-size:15px;font-weight:600;color:#1A1A1A;display:flex;align-items:center;gap:8px}
+.form-section-title .step-num{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;background:#003A9B;color:#fff;border-radius:50%;font-size:12px;font-weight:700;flex-shrink:0}
+.form-section-body{padding:24px}
+
+/* === FORM GRID === */
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 20px}
+.form-group{display:flex;flex-direction:column;gap:5px}
+.form-group.full-width{grid-column:1/-1}
+.form-label{font-size:13px;font-weight:500;color:#374151}
+.form-label .required{color:#DC2626;margin-left:2px}
+.form-input,.form-select,.form-textarea{padding:9px 12px;border:1px solid #D1D5DB;border-radius:8px;font-size:13px;color:#1A1A1A;background:#fff;transition:border-color .15s,box-shadow .15s}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:#003A9B;box-shadow:0 0 0 2px rgba(0,58,155,.1)}
+.form-input::placeholder{color:#9CA3AF}
+.form-input.error{border-color:#DC2626}
+.form-hint{font-size:11px;color:#6B7280;margin-top:1px}
+.form-textarea{resize:vertical;min-height:60px}
+.form-select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;cursor:pointer}
+
+/* === TOGGLE / RADIO CARDS === */
+.toggle-group{display:flex;gap:8px}
+.toggle-option{flex:1}
+.toggle-option input{display:none}
+.toggle-option label{display:flex;align-items:center;justify-content:center;gap:6px;padding:10px 14px;border:1px solid #D1D5DB;border-radius:8px;font-size:13px;font-weight:500;color:#6B7280;cursor:pointer;transition:all .15s;text-align:center}
+.toggle-option input:checked+label{border-color:#003A9B;background:#F0F4FF;color:#003A9B}
+.toggle-option label:hover{border-color:#003A9B}
+
+/* === TABLE === */
+.table-wrap{overflow-x:auto}
+.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table th{text-align:left;padding:10px 12px;background:#FAFAFA;border-bottom:1px solid #E8E8E8;font-weight:600;color:#374151;font-size:12px;text-transform:uppercase;letter-spacing:.4px;white-space:nowrap}
+.data-table td{padding:10px 12px;border-bottom:1px solid #F0F0F0;color:#1A1A1A}
+.data-table tr:hover td{background:#F8F9FA}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600}
+.badge-pending{background:#FEF3C7;color:#92400E}
+.badge-transit{background:#DBEAFE;color:#1E40AF}
+.badge-delivered{background:#D1FAE5;color:#065F46}
+.badge-exception{background:#FEE2E2;color:#991B1B}
+.badge-manual{background:#F3F4F6;color:#374151}
+
+/* === MODal === */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10000;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.show{display:flex}
+.modal-box{background:#fff;border-radius:12px;padding:24px 20px 18px;max-width:400px;width:100%;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+.modal-box h3{font-size:16px;font-weight:600;color:#1A1A1A;margin-bottom:8px}
+.modal-box p{font-size:13px;color:#6B7280;margin-bottom:16px;line-height:1.5}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end}
+
+/* === RESPONSIVE === */
+@media(max-width:1024px){
+  .form-grid{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  .admin-sidebar{display:none}
+  .admin-main{margin-left:0}
+  .admin-content{padding:16px}
+  .form-section-body{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<div class="admin-layout">
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-brand"><span class="orange">GLOBAL</span>TRACK 2017</div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="active" onclick="switchPage('shipments',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="1.5"/><path d="M16 8h4l1.5 1.5V19.5a1.5 1.5 0 0 1-1.5 1.5H16"/><circle cx="7.5" cy="14.5" r="1.5"/><circle cx="12" cy="14.5" r="1.5"/></svg>
+        Shipments
+      </a>
+      <a href="#" onclick="switchPage('create',this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+        Create Shipment
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l3 3"/></svg>
+        Tracking History
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+        Carriers
+      </a>
+      <a href="#">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2.2-.49l-.33-.27a2 2 0 0 0-2.83.14l-.17.17a2 2 0 0 0 .14 2.83l.27.33a2 2 0 0 1 .49 2.2l-.25.43a2 2 0 0 1-1.73 1H2.18a2 2 0 0 0-2 2v.44a2 2 0 0 0 2 2h.18a2 2 0 0 1 1.73 1l.25.43a2 2 0 0 1-.14 2.2l-.33.27a2 2 0 0 0-.14 2.83l.17.17a2 2 0 0 0 2.83-.14l.33-.27a2 2 0 0 1 2.2-.49l.43.25a2 2 0 0 1 1.73 1H19.82a2 2 0 0 0 2-2v-.18a2 2 0 0 1-1.73-1l-.25-.43a2 2 0 0 1 .14-2.2l.33-.27a2 2 0 0 0 .14-2.83l-.17-.17a2 2 0 0 0-2.83.14l-.33.27a2 2 0 0 1-2.2.49l-.43-.25a2 2 0 0 1-1.73-1H4.18a2 2 0 0 0-2-2v-.44a2 2 0 0 0 2-2h.18a2 2 0 0 1 1.73-1l.25-.43a2 2 0 0 1 .14-2.2l-.33-.27a2 2 0 0 0-.14-2.83l.17-.17a2 2 0 0 0 2.83.14l.33.27a2 2 0 0 1 2.2.49l.43-.25a2 2 0 0 1 1.73-1H19.82a2 2 0 0 0 2-2v-.44a2 2 0 0 0-2-2h-.18a2 2 0 0 1-1.73-1l-.25-.43a2 2 0 0 1 .14-2.2l.33-.27a2 2 0 0 0 .14-2.83l-.17-.17a2 2 0 0 0-2.83.14l-.33.27a2 2 0 0 1-2.2-.49l-.43-.25a2 2 0 0 1-1.73-1H4.18a2 2 0 0 1 0-4h15.64z"/><path d="m14.5 14.5 6-6"/></svg>
+        Settings
+      </a>
+    </nav>
+    <div class="sidebar-footer">GLOBALTRACK 2017-2026<br>All rights reserved.</div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <div class="admin-main">
+    <!-- TOP BAR -->
+    <div class="admin-topbar">
+      <div class="topbar-title" id="pageTitle">Manage Shipments</div>
+      <div class="topbar-actions">
+        <button class="btn btn-outline btn-sm" onclick="goToHome()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9z"/></svg>
+          Home
+        </button>
+        <button class="btn btn-orange btn-sm" onclick="switchPage('create',document.querySelector('.sidebar-nav a:nth-child(2)'))">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+          New Shipment
+        </button>
+      </div>
+    </div>
+
+    <!-- CONTENT AREA -->
+    <div class="admin-content">
+
+      <!-- === PAGE: CREATE SHIPMENT FORM === -->
+      <div id="pageCreate">
+
+        <form id="shipmentForm" onsubmit="return handleSubmit(event)">
+
+          <!-- STEP 1: SENDER -->
+          <div class="form-section">
+            <div class="form-section-header">
+              <div class="form-section-title"><span class="step-num">1</span> Sender (Ship From)</div>
+            </div>
+            <div class="form-section-body">
+              <div class="form-grid">
+                <div class="form-group full-width">
+                  <label class="form-label">Full Name or Company <span class="required">*</span></label>
+                  <input class="form-input" type="text" name="sender_name" placeholder="e.g. GLOBALTRACK 2017 Ltd." required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Contact Phone <span class="required">*</span></label>
+                  <input class="form-input" type="tel" name="sender_phone" placeholder="+86 135 0000 0000" required>
+                  <span class="form-hint">Include country code</span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Contact Email <span class="required">*</span></label>
+                  <input class="form-input" type="email" name="sender_email" placeholder="sender@example.com" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Country / Territory <span class="required">*</span></label>
+                  <select class="form-select" name="sender_country" required>
+                    <option value="">Select country...</option>
+                    <option value="CN">China</option>
+                    <option value="US">United States</option>
+                    <option value="GB">United Kingdom</option>
+                    <option value="DE">Germany</option>
+                    <option value="FR">France</option>
+                    <option value="JP">Japan</option>
+                    <option value="AU">Australia</option>
+                    <option value="CA">Canada</option>
+                    <option value="IN">India</option>
+                    <option value="KR">South Korea</option>
+                    <option value="IT">Italy</option>
+                    <option value="ES">Spain</option>
+                    <option value="NL">Netherlands</option>
+                    <option value="SE">Sweden</option>
+                    <option value="CH">Switzerland</option>
+                    <option value="SG">Singapore</option>
+                    <option value="AE">United Arab Emirates</option>
+                    <option value="BR">Brazil</option>
+                    <option value="MX">Mexico</option>
+                    <option value="TH">Thailand</option>
+                    <option value="VN">Vietnam</option>
+                    <option value="PH">Philippines</option>
+                    <option value="ID">Indonesia</option>
+                    <option value="MY">Malaysia</option>
+                    <option value="SA">Saudi Arabia</option>
+                    <option value="OTHER">Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">City <span class="required">*</span></label>
+                  <input class="form-input" type="text" name="sender_city" placeholder="City name" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Postal / ZIP Code <span class="required">*</span></label>
+                  <input class="form-input" type="text" name="sender_postal_code" placeholder="e.g. 510000" required>
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label">Full Street Address <span class="required">*</span></label>
+                  <input class="form-input" type="text" name="sender_address" placeholder="Full street address" required>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2: RECIPIENT -->
+          <div class="form-section">
+            <div class="form-section-header">
+              <div class="form-section-title"><span class="step-num">2</span> Recipient (Ship To)</div>
+            </div>
+            <div class="form-section-body">
+              <div class="form-grid">
+                <div class="form-group full-width">
+                  <label class="form-label">Full Name or Company <span class="required">*</span></label>
+                  <input class="form-input" type="text" name="recipient_name" placeholder="e.g. John Smith" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Contact Phone <span class="required">*</span></label>
+                  <input class="form-input" type="tel" name="recipient_phone" placeholder="+1 949 000 0000" required>
+                  <span class="form-hint">Include country code</span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Contact Email <span class="required">*</span></label>
+                  <input class="form-input" type="email" name="recipient_email" placeholder="recipient@example.com" required>
+                  <span class="form-hint">For delivery notifications</span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Country / Territory <span class="required">*</span></label>
+                  <select class="form-select" name="recipient_country" required>
+                    <option value="">Select country...</option>
+                    <option value="CN">China</option>
+                    <option value="US">United States</option>
+                    <option value="GB">United Kingdom</option>
+                    <option value="DE">Germany</option>
+                    <option value="FR">France</option>
+                    <option value="JP">Japan</option>
+                    <option value="AU">Australia</option>
+                    <option value="CA">Canada</option>
+                    <option value="IN">India</option>
+                    <option value="KR">South Korea</option>
+                    <option value="IT">Italy</option>
+                    <option value="ES">Spain</option>
+                    <option value="NL">Netherlands</option>
+                    <option value="SE">Sweden</option>
+                    <option value="CH">Switzerland</option>
+                    <option value="SG">Singapore</option>
+                    <option value="AE">United Arab Emirates</option>
+                    <option value="BR">Brazil</option>
+                    <option value="MX">Mexico</option>
+                    <option value="TH">Thailand</option>
+                    <option value="VN">Vietnam</option>
+                    <option value="PH">Philippines</option>
+                    <option value="ID">Indonesia</option>
+                    <option value="MY">Malaysia</option>
+                    <option value="SA">Saudi Arabia</option>
+                    <option value="OTHER">Other</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">City <span class="required">*</span></label>
+                  <input class="form-input" type="text" name="recipient_city" placeholder="City name" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Postal / ZIP Code <span class="required">*</span></label>
+                  <input class="form-input" type="text" name="recipient_postal_code" placeholder="e.g. 10001" required>
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label">Full Street Address <span class="required">*</span></label>
+                  <input class="form-input" type="text" name="recipient_address" placeholder="Full street address" required>
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label">Delivery Type</label>
+                  <div class="toggle-group">
+                    <div class="toggle-option">
+                      <input type="radio" name="is_residential" id="res_yes" value="Y">
+                      <label for="res_yes">Residential Address</label>
+                    </div>
+                    <div class="toggle-option">
+                      <input type="radio" name="is_residential" id="res_no" value="N" checked>
+                      <label for="res_no">Business / Commercial</label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 3: PACKAGE DETAILS -->
+          <div class="form-section">
+            <div class="form-section-header">
+              <div class="form-section-title"><span class="step-num">3</span> Package & Shipment Details</div>
+            </div>
+            <div class="form-section-body">
+              <div class="form-grid">
+                <div class="form-group full-width">
+                  <label class="form-label">Tracking / Waybill Number <span class="required">*</span></label>
+                  <input class="form-input" type="text" name="tracking_number" placeholder="e.g. YT2623400706209603" required>
+                  <span class="form-hint">The carrier-assigned tracking number</span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Carrier / Courier <span class="required">*</span></label>
+                  <select class="form-select" name="carrier_slug" required>
+                    <option value="">Select carrier...</option>
+                    <option value="yunexpress">YunExpress</option>
+                    <option value="sf-express">SF Express</option>
+                    <option value="4px">4PX</option>
+                    <option value="cainiao">Cainiao</option>
+                    <option value="yanwen">Yanwen</option>
+                    <option value="usps">USPS</option>
+                    <option value="fedex">FedEx</option>
+                    <option value="ups">UPS</option>
+                    <option value="dhl">DHL Express</option>
+                    <option value="dhl-ecommerce">DHL eCommerce</option>
+                    <option value="royal-mail">Royal Mail</option>
+                    <option value="australia-post">Australia Post</option>
+                    <option value="canada-post">Canada Post</option>
+                    <option value="china-post">China Post</option>
+                    <option value="dpd">DPD</option>
+                    <option value="gls">GLS</option>
+                    <option value="aramex">Aramex</option>
+                    <option value="other">Other / Manual</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Package Type <span class="required">*</span></label>
+                  <select class="form-select" name="package_type" required>
+                    <option value="package">Package / Parcel</option>
+                    <option value="document">Document</option>
+                    <option value="envelope">Envelope</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Weight (grams) <span class="required">*</span></label>
+                  <input class="form-input" type="number" name="package_weight" placeholder="e.g. 500" min="1" required>
+                  <span class="form-hint">Enter weight in grams</span>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Length (cm)</label>
+                  <input class="form-input" type="number" name="pkg_length" placeholder="e.g. 30" min="1">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Width (cm)</label>
+                  <input class="form-input" type="number" name="pkg_width" placeholder="e.g. 20" min="1">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Height (cm)</label>
+                  <input class="form-input" type="number" name="pkg_height" placeholder="e.g. 15" min="1">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Declared Value</label>
+                  <input class="form-input" type="number" name="declared_value" placeholder="e.g. 50" min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Currency</label>
+                  <select class="form-select" name="currency">
+                    <option value="USD">USD — US Dollar</option>
+                    <option value="CNY">CNY — Chinese Yuan</option>
+                    <option value="EUR">EUR — Euro</option>
+                    <option value="GBP">GBP — British Pound</option>
+                    <option value="AUD">AUD — Australian Dollar</option>
+                    <option value="CAD">CAD — Canadian Dollar</option>
+                  </select>
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label">Order Title / Product Description</label>
+                  <input class="form-input" type="text" name="title" placeholder="e.g. Electronics — Bluetooth Headphones">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Order Reference ID</label>
+                  <input class="form-input" type="text" name="order_id" placeholder="Your internal order number">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Shipping Date</label>
+                  <input class="form-input" type="date" name="shipping_date">
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label">Service Type</label>
+                  <div class="toggle-group">
+                    <div class="toggle-option">
+                      <input type="radio" name="service_type" id="svc_express" value="express" checked>
+                      <label for="svc_express">Express</label>
+                    </div>
+                    <div class="toggle-option">
+                      <input type="radio" name="service_type" id="svc_standard" value="standard">
+                      <label for="svc_standard">Standard</label>
+                    </div>
+                    <div class="toggle-option">
+                      <input type="radio" name="service_type" id="svc_economy" value="economy">
+                      <label for="svc_economy">Economy</label>
+                    </div>
+                    <div class="toggle-option">
+                      <input type="radio" name="service_type" id="svc_ground" value="ground">
+                      <label for="svc_ground">Ground</label>
+                    </div>
+                  </div>
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label">Payment Method</label>
+                  <select class="form-select" name="payment_method">
+                    <option value="prepaid">Prepaid (Sender)</option>
+                    <option value="collect">Collect (Recipient)</option>
+                    <option value="third-party">Third Party</option>
+                  </select>
+                </div>
+                <div class="form-group full-width">
+                  <label class="form-label">Internal Notes / Memo</label>
+                  <textarea class="form-textarea" name="notes" placeholder="Add any internal notes about this shipment..."></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SUBMIT -->
+          <div style="display:flex;gap:12px;justify-content:flex-end;padding:0 0 32px">
+            <button type="reset" class="btn btn-outline">Clear Form</button>
+            <button type="submit" class="btn btn-primary" style="padding:10px 28px;font-size:14px">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+              Create Shipment
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- === PAGE: SHIPMENTS LIST (hidden by default) === -->
+      <div id="pageShipments" style="display:none">
+
+        <!-- Search & Filters -->
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:20px;flex-wrap:wrap">
+          <input class="form-input" type="text" placeholder="Search by tracking number, order ID, or recipient..." style="flex:1;min-width:200px" id="searchInput" oninput="filterTable()">
+          <select class="form-select" style="width:160px" id="filterStatus" onchange="filterTable()">
+            <option value="">All Statuses</option>
+            <option value="pending">Pending</option>
+            <option value="in-transit">In Transit</option>
+            <option value="delivered">Delivered</option>
+            <option value="exception">Exception</option>
+          </select>
+          <button class="btn btn-orange btn-sm">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4"/><path d="m12 8-3 3H5l7-8 7 8h-4z"/></svg>
+            Export
+          </button>
+        </div>
+
+        <!-- Table -->
+        <div class="form-section" style="margin-bottom:0">
+          <div class="table-wrap">
+            <table class="data-table" id="shipmentsTable">
+              <thead>
+                <tr>
+                  <th>Tracking #</th>
+                  <th>Order ID</th>
+                  <th>Carrier</th>
+                  <th>Origin</th>
+                  <th>Destination</th>
+                  <th>Status</th>
+                  <th>Created</th>
+                  <th style="text-align:right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="shipmentsBody">
+                <!-- Sample rows -->
+                <tr>
+                  <td style="font-weight:600;font-family:monospace">YT2623400706209603</td>
+                  <td>ORD-2026-001</td>
+                  <td><span class="badge badge-manual">YunExpress</span></td>
+                  <td>Guangzhou, CN</td>
+                  <td>Colorado Springs, US</td>
+                  <td><span class="badge badge-delivered">Delivered</span></td>
+                  <td>2026-09-08</td>
+                  <td style="text-align:right">
+                    <button class="btn btn-outline btn-sm">View</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;font-family:monospace">420212345678901</td>
+                  <td>ORD-2026-002</td>
+                  <td><span class="badge badge-manual">USPS</span></td>
+                  <td>New York, US</td>
+                  <td>London, GB</td>
+                  <td><span class="badge badge-transit">In Transit</span></td>
+                  <td>2026-12-01</td>
+                  <td style="text-align:right">
+                    <button class="btn btn-outline btn-sm">View</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;font-family:monospace">YT2623400706209604</td>
+                  <td>ORD-2026-003</td>
+                  <td><span class="badge badge-manual">4PX</span></td>
+                  <td>Shenzhen, CN</td>
+                  <td>Sydney, AU</td>
+                  <td><span class="badge badge-pending">Pending</span></td>
+                  <td>2026-12-04</td>
+                  <td style="text-align:right">
+                    <button class="btn btn-outline btn-sm">View</button>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="font-weight:600;font-family:monospace">1Z9991234567890123</td>
+                  <td>ORD-2026-004</td>
+                  <td><span class="badge badge-manual">UPS</span></td>
+                  <td>Los Angeles, US</td>
+                  <td>Toronto, CA</td>
+                  <td><span class="badge badge-exception">Exception</span></td>
+                  <td>2026-11-28</td>
+                  <td style="text-align:right">
+                    <button class="btn btn-outline btn-sm">View</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- === DELETE CONFIRMATION MODAL === -->
+<div class="modal-overlay" id="modalDelete">
+  <div class="modal-box">
+    <h3>Delete Shipment</h3>
+    <p>Are you sure you want to delete this shipment? This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('modalDelete')">Cancel</button>
+      <button class="btn btn-danger btn-sm" onclick="confirmDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- === EDIT MEMO MODAL === -->
+<div class="modal-overlay" id="modalMemo">
+  <div class="modal-box">
+    <h3>Edit Memo</h3>
+    <p id="memoTitle">Add a note for this shipment.</p>
+    <textarea class="form-textarea" id="memoInput" placeholder="Enter your memo..." style="margin-bottom:16px"></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-outline btn-sm" onclick="closeModal('modalMemo')">Cancel</button>
+      <button class="btn btn-primary btn-sm" onclick="saveMemo()">Save Memo</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// === NAVIGATION ===
+function switchPage(page, navLink) {
+  document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
+  if(navLink) navLink.classList.add('active');
+
+  document.getElementById('pageCreate').style.display = page === 'create' ? 'block' : 'none';
+  document.getElementById('pageShipments').style.display = page === 'shipments' ? 'block' : 'none';
+
+  const title = document.getElementById('pageTitle');
+  if(page === 'create') title.textContent = 'Create New Shipment';
+  else title.textContent = 'Manage Shipments';
+}
+
+// === FORM SUBMIT ===
+function handleSubmit(e) {
+  e.preventDefault();
+  const form = document.getElementById('shipmentForm');
+  const fd = new FormData(form);
+  const data = {};
+  fd.forEach((v,k) => data[k] = v);
+
+  // Collect toggle values
+  const resRadio = document.querySelector('input[name="is_residential"]:checked');
+  if(resRadio) data.is_residential = resRadio.value;
+  const svcRadio = document.querySelector('input[name="service_type"]:checked');
+  if(svcRadio) data.service_type = svcRadio.value;
+
+  console.log('Shipment data:', data);
+
+  // Validate required
+  const required = ['sender_name','sender_phone','sender_email','sender_country','sender_city','sender_postal_code','sender_address',
+    'recipient_name','recipient_phone','recipient_email','recipient_country','recipient_city','recipient_postal_code','recipient_address',
+    'tracking_number','carrier_slug','package_type','package_weight'];
+  for(const field of required) {
+    if(!data[field]) {
+      const el = form.querySelector('[name="'+field+'"]');
+      if(el) { el.classList.add('error'); setTimeout(()=>el.classList.remove('error'),2000); }
+      alert('Please fill in all required fields.');
+      return false;
+    }
+  }
+
+  alert('Shipment "' + data.tracking_number + '" created successfully!\n\nThis will connect to Supabase next.\n\nData collected: ' + Object.keys(data).length + ' fields');
+  form.reset();
+  return false;
+}
+
+// === MODALS ===
+function openModal(id) {
+  document.getElementById(id).classList.add('show');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('show');
+}
+
+// === SEARCH / FILTER ===
+function filterTable() {
+  const search = document.getElementById('searchInput').value.toLowerCase();
+  const status = document.getElementById('filterStatus').value;
+  const rows = document.querySelectorAll('#shipmentsBody tr');
+  rows.forEach(row => {
+    const text = row.textContent.toLowerCase();
+    const matchSearch = !search || text.includes(search);
+    let matchStatus = true;
+    if(status) {
+      matchStatus = row.querySelector('.badge')?.textContent.toLowerCase().replace(' ','-') === status;
+    }
+    row.style.display = (matchSearch && matchStatus) ? '' : 'none';
+  });
+}
+
+// === EXTERNAL LINKS ===
+function goToHome() {
+  window.location.href = 'index.html';
+}
+
+// === CLOSE MODAL ON OVERLAY CLICK ===
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', function(e) {
+    if(e.target === this) this.classList.remove('show');
+  });
+});
+</script>
+
+</body>
+</html>
