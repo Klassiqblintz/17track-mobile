@@ -374,83 +374,46 @@ function buildTrackingData(row) {
   var senderFull = (senderCity || '') + (senderCountry ? ', ' + senderCountry : '');
   var recipientFull = (recipientCity || '') + (recipientCountry ? ', ' + recipientCountry : '');
 
-  // Build milestones based on status — full lifecycle like FedEx/UPS/DHL
-  var status = (row.status || 'shipment-created').toLowerCase();
+  // Build milestones based on status
+  var status = (row.status || 'pending').toLowerCase();
   var milestones = [];
   var now = new Date();
-  var nowStr = now.toISOString().split('T')[0] + ' ' + now.toTimeString().split(' ')[0];
 
-  // Define the full lifecycle stages
-  var allStages = [
-    { key: 'shipment-created', label: 'Shipment Created', icon: '📦' },
-    { key: 'package-received', label: 'Package Received', icon: '📋' },
-    { key: 'departed', label: 'Departed Warehouse', icon: '🚚' },
-    { key: 'customs', label: 'Customs', icon: '🔍' },
-    { key: 'in-transit', label: 'In Transit', icon: '✈️' },
-    { key: 'arrived', label: 'Arrived Destination', icon: '🏙️' },
-    { key: 'out-for-delivery', label: 'Out for Delivery', icon: '📬' },
-    { key: 'delivered', label: 'Delivered', icon: '✅' },
-    { key: 'pending', label: 'Pending', icon: '⏳' },
-    { key: 'exception', label: 'Exception', icon: '⚠️' }
-  ];
-
-  // Find the current status index and mark all prior stages as done
-  var currentIdx = -1;
-  for (var si = 0; si < allStages.length; si++) {
-    if (allStages[si].key === status) {
-      currentIdx = si;
-    }
+  if (status === 'delivered') {
+    milestones = [
+      { label: 'Picked up', date: row.shipping_datetime || now.toISOString().split('T')[0], done: true },
+      { label: 'In transit', date: now.toISOString().split('T')[0], done: true },
+      { label: 'Out for delivery', date: now.toISOString().split('T')[0], done: true },
+      { label: 'Delivered', date: now.toISOString().split('T')[0], done: true }
+    ];
+  } else if (status === 'in-transit') {
+    milestones = [
+      { label: 'Picked up', date: row.shipping_datetime || now.toISOString().split('T')[0], done: true },
+      { label: 'In transit', date: now.toISOString().split('T')[0], done: true },
+      { label: 'Out for delivery', date: '', done: false },
+      { label: 'Delivered', date: '', done: false }
+    ];
+  } else {
+    milestones = [
+      { label: 'Picked up', date: row.shipping_datetime || now.toISOString().split('T')[0], done: false },
+      { label: 'In transit', date: '', done: false },
+      { label: 'Out for delivery', date: '', done: false },
+      { label: 'Delivered', date: '', done: false }
+    ];
   }
 
-  for (var mi = 0; mi < allStages.length; mi++) {
-    var stage = allStages[mi];
-    var done = mi < currentIdx;
-    var date = '';
-    if (done) {
-      // Use status_date if available, otherwise use shipping_datetime or today
-      date = row.status_date || row.shipping_datetime || now.toISOString().split('T')[0];
-    }
-    var remark = '';
-    if (done && row.status_remark) {
-      remark = row.status_remark;
-    }
-    milestones.push({
-      label: stage.label,
-      date: date,
-      done: done,
-      icon: stage.icon,
-      remark: remark || '',
-      key: stage.key
-    });
-  }
-
-  // Build events from stored data — full lifecycle timeline
+  // Build events from stored data
   var events = [];
-  if (row.shipping_datetime || row.status_date) {
-    var evtTime = row.status_date || row.shipping_datetime || '';
-    var evtRemark = row.status_remark || '';
-    var evtDesc = evtRemark || 'Shipment created, awaiting pickup';
-    events.push({ desc: evtDesc, time: evtTime, location: senderFull || '' });
+  if (row.shipping_datetime) {
+    events.push({ desc: 'Shipment created, awaiting pickup', time: row.shipping_datetime || '', location: senderFull || '' });
   }
-
-  // Add lifecycle events based on current status
-  var statusOrder = ['package-received','departed','customs','in-transit','arrived','out-for-delivery','delivered'];
-  for (var ei = 0; ei < statusOrder.length; ei++) {
-    if (currentIdx > 0) {
-      for (var si2 = 0; si2 <= ei && si2 < statusOrder.length; si2++) {
-        var st = statusOrder[si2];
-        var stLabel = st === 'package-received' ? 'Package received at origin facility' :
-                      st === 'departed' ? 'Departed from origin warehouse' :
-                      st === 'customs' ? 'Processing at customs' :
-                      st === 'in-transit' ? 'In transit — package is on its way' :
-                      st === 'arrived' ? 'Arrived at destination facility' :
-                      st === 'out-for-delivery' ? 'Out for delivery' :
-                      'Delivered successfully';
-        var stLoc = st === 'delivered' ? recipientFull || '' : senderFull || '';
-        var stDate = row.status_date || row.shipping_datetime || now.toISOString().split('T')[0] + ' ' + now.toTimeString().split(' ')[0];
-        events.push({ desc: stLabel, time: stDate, location: stLoc });
-      }
-    }
+  if (status === 'in-transit') {
+    events.push({ desc: 'Package picked up by carrier', time: row.shipping_datetime || '', location: senderFull || '' });
+    events.push({ desc: 'In transit — package is on its way', time: now.toISOString().split('T')[0].replace(/-/g,'-'), location: 'In transit' });
+  }
+  if (status === 'delivered') {
+    events.push({ desc: 'Delivered successfully', time: now.toISOString().split('T')[0].replace(/-/g,'-') + ' ' + now.toTimeString().split(' ')[0], location: recipientFull || '' });
+    events.push({ desc: 'In transit', time: row.shipping_datetime || '', location: senderFull || '' });
   }
 
   // Calculate days since shipping
@@ -595,10 +558,9 @@ async function loadTrackingData() {
 // === 2. STATUS COLOR MAP ===
 function statusColor(name) {
   var s = (name || '').toLowerCase();
-  if (s.indexOf('delivered') !== -1 || s === 'delivered') return '#28B446';
-  if (s.indexOf('transit') !== -1 || s === 'in-transit' || s === 'arrived' || s === 'out-for-delivery' || s === 'departed' || s === 'customs' || s === 'package-received' || s === 'shipment-created') return '#0645A5';
-  if (s.indexOf('exception') !== -1 || s === 'exception') return '#DC2626';
-  if (s === 'pending' || s.indexOf('pending') !== -1) return '#FF8A00';
+  if (s.indexOf('delivered') !== -1) return '#28B446';
+  if (s.indexOf('transit') !== -1) return '#0645A5';
+  if (s.indexOf('exception') !== -1 || s.indexOf('pending') !== -1 || s.indexOf('hold') !== -1) return '#FF8A00';
   return '#777777';
 }
 
@@ -633,16 +595,13 @@ function renderProgress(d) {
     var last = (i === m.length - 1);
     var prevDone = (i === 0) || !(m[i-1] ? !m[i-1].done : true);
     ml = (done && prevDone) ? ' done' : '';
-    var icon = m[i].icon || '';
-    var remark = m[i].remark || '';
     out += (
       '<div class="t-milestone">' +
         '<div class="t-milestone-dot' + (done ? ' done' : '') + '">' +
-          (done ? '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="white" stroke-width="3"><path d="M20 6 9 17 4 12"/></svg>' : (icon ? '<span style="font-size:14px">' + esc(icon) + '</span>' : '')) +
+          (done ? '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="white" stroke-width="3"><path d="M20 6 9 17 4 12"/></svg>' : '') +
         '</div>' +
         '<div class="t-milestone-label' + (done ? ' done' : '') + '">' + esc(m[i].label) + '</div>' +
         '<div class="t-milestone-date">' + esc(m[i].date || '') + '</div>' +
-        (remark ? '<div class="t-milestone-date" style="font-size:11px;color:#FF8A00">' + esc(remark) + '</div>' : '') +
       '</div>'
     );
     if (!last) out += '<div class="t-progress-line"><div class="t-progress-segment' + ml + '"></div></div>';
