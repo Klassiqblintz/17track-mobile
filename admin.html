@@ -105,10 +105,10 @@ input,button,select,textarea{font-family:inherit;outline:none;border:none}
 .carrier-dropdown-display.open{border-color:#003A9B;box-shadow:0 0 0 2px rgba(0,58,155,.1)}
 .carrier-dropdown-arrow{width:16px;height:16px;transition:transform .2s;flex-shrink:0}
 .carrier-dropdown-display.open .carrier-dropdown-arrow{transform:rotate(180deg)}
+.carrier-dropdown-menu{position:absolute;top:100%;left:0;right:0;background:#fff;border:1px solid #D1D5DB;border-radius:0 0 8px 8px;box-shadow:0 4px 12px rgba(0,0,0,.12);z-index:10;overflow:hidden}
 .carrier-search-input{width:100%;padding:8px 10px;border:none;border-bottom:1px solid #F0F0F0;font-size:12px;color:#1A1A1A;outline:none}
 .carrier-search-input::placeholder{color:#9CA3AF}
-.carrier-scroll{max-height:260px;overflow-y:auto;display:none}
-.carrier-scroll.show{display:block}
+.carrier-scroll{max-height:260px;overflow-y:auto}
 .carrier-group-title{padding:6px 12px;font-size:11px;font-weight:600;color:#6B7280;background:#FAFAFA;text-transform:uppercase;letter-spacing:.4px;position:sticky;top:0;z-index:1}
 .carrier-option{display:flex;align-items:center;gap:8px;padding:7px 12px;cursor:pointer;transition:background .1s;font-size:12px;color:#374151}
 .carrier-option:hover{background:#F0F4FF}
@@ -440,13 +440,10 @@ input,button,select,textarea{font-family:inherit;outline:none;border:none}
                 </div>
                 <div class="form-group">
                   <label class="form-label">Signature Required</label>
-                  <div class="toggle-option">
-                    <input type="checkbox" name="signature_required" id="sig_required" value="Y">
-                    <label for="sig_required" style="cursor:pointer;display:flex;align-items:center;gap:6px;padding:9px 12px;border:1px solid #D1D5DB;border-radius:8px;font-size:13px;color:#6B7280;transition:all .15s;width:100%;">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0"><path d="M2 3h20"/><path d="M5 21c0-5 4.5-9 7.5-9s4.5 4 4.5 4"/><path d="M13 15l-2 3.5"/></svg>
-                      Require signature on delivery
-                    </label>
-                  </div>
+                  <label style="display:flex;align-items:center;gap:8px;padding:6px 0;cursor:pointer;font-size:13px;color:#374151">
+                    <input type="checkbox" name="signature_required" id="sig_required" value="Y" style="width:16px;height:16px;accent-color:#003A9B;flex-shrink:0">
+                    <span>Require signature on delivery</span>
+                  </label>
                 </div>
                 <div class="form-group full-width">
                   <label class="form-label">Package Photo / Video</label>
@@ -652,10 +649,14 @@ function initCarrierServices() {
 }
 
 // Fetch carrier.all.js and populate ALL_CARRIERS
+var carriersLoading = false;
 function loadCarriers() {
+  if (ALL_CARRIERS.length > 0 || carriersLoading) return;
+  carriersLoading = true;
   var xhr = new XMLHttpRequest();
   xhr.open('GET', 'https://res.17track.net/asset/carrier/info/carrier.all.js', true);
   xhr.onload = function() {
+    carriersLoading = false;
     if (xhr.status >= 200 && xhr.status < 300) {
       var text = xhr.responseText;
       var start = text.indexOf('return [');
@@ -728,8 +729,13 @@ function escHtml(s) {
 
 // Filter carriers by search term
 function filterCarriers(query) {
-  if (!ALL_CARRIERS.length) { loadCarriers(); return; }
   var q = (query || '').toLowerCase().trim();
+
+  if (!ALL_CARRIERS.length) {
+    // Data not loaded yet — trigger load and return
+    loadCarriers();
+    return;
+  }
 
   if (!q) {
     // No search term: show everything
@@ -780,13 +786,11 @@ function filterCarriers(query) {
 function toggleCarrierDropdown() {
   var menu = document.getElementById('carrierMenu');
   var display = document.getElementById('carrierDisplay');
-  var scroll = document.getElementById('carrierScroll');
   var isOpen = display.classList.contains('open');
 
   if (!isOpen) {
     display.classList.add('open');
     menu.style.display = 'block';
-    scroll.classList.add('show');
     document.getElementById('carrierSearch').focus();
     // Load carriers if not already loaded
     if (!ALL_CARRIERS.length) loadCarriers();
@@ -799,7 +803,6 @@ function toggleCarrierDropdown() {
 function closeCarrierDropdown() {
   document.getElementById('carrierDisplay')?.classList.remove('open');
   document.getElementById('carrierMenu').style.display = 'none';
-  document.getElementById('carrierScroll').classList.remove('show');
 }
 
 // Select a carrier
