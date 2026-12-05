@@ -97,6 +97,29 @@ input,button,select,textarea{font-family:inherit;outline:none;border:none}
 .modal-box p{font-size:13px;color:#6B7280;margin-bottom:16px;line-height:1.5}
 .modal-actions{display:flex;gap:10px;justify-content:flex-end}
 
+/* === CARRIER DROPDOWN === */
+.carrier-dropdown-wrap{position:relative;width:100%}
+.carrier-dropdown-display{display:flex;align-items:center;gap:8px;padding:9px 12px;border:1px solid #D1D5DB;border-radius:8px;font-size:13px;color:#1A1A1A;background:#fff;cursor:pointer;transition:border-color .15s,box-shadow .15s;min-height:38px}
+.carrier-dropdown-display:hover{border-color:#003A9B}
+.carrier-dropdown-display:active{border-color:#003A9B;box-shadow:0 0 0 2px rgba(0,58,155,.1)}
+.carrier-dropdown-display.open{border-color:#003A9B;box-shadow:0 0 0 2px rgba(0,58,155,.1)}
+.carrier-dropdown-arrow{width:16px;height:16px;transition:transform .2s;flex-shrink:0}
+.carrier-dropdown-display.open .carrier-dropdown-arrow{transform:rotate(180deg)}
+.carrier-search-input{width:100%;padding:8px 10px;border:none;border-bottom:1px solid #F0F0F0;font-size:12px;color:#1A1A1A;outline:none}
+.carrier-search-input::placeholder{color:#9CA3AF}
+.carrier-scroll{max-height:260px;overflow-y:auto;display:none}
+.carrier-scroll.show{display:block}
+.carrier-group-title{padding:6px 12px;font-size:11px;font-weight:600;color:#6B7280;background:#FAFAFA;text-transform:uppercase;letter-spacing:.4px;position:sticky;top:0;z-index:1}
+.carrier-option{display:flex;align-items:center;gap:8px;padding:7px 12px;cursor:pointer;transition:background .1s;font-size:12px;color:#374151}
+.carrier-option:hover{background:#F0F4FF}
+.carrier-option.selected{background:#DBEAFE;color:#003A9B;font-weight:600}
+.carrier-option img{width:24px;height:24px;border-radius:4px;object-fit:contain;flex-shrink:0}
+.carrier-option-name{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.carrier-option-country{font-size:10px;color:#9CA3AF;flex-shrink:0}
+
+/* === DYNAMIC SERVICE DROPdown === */
+#serviceTypeSelect:disabled{color:#9CA3AF;background-color:#F9FAFB}
+
 /* === RESPONSIVE === */
 @media(max-width:1024px){
   .form-grid{grid-template-columns:1fr}
@@ -331,27 +354,19 @@ input,button,select,textarea{font-family:inherit;outline:none;border:none}
                 </div>
                 <div class="form-group">
                   <label class="form-label">Carrier / Courier <span class="required">*</span></label>
-                  <select class="form-select" name="carrier_slug" required>
-                    <option value="">Select carrier...</option>
-                    <option value="yunexpress">YunExpress</option>
-                    <option value="sf-express">SF Express</option>
-                    <option value="4px">4PX</option>
-                    <option value="cainiao">Cainiao</option>
-                    <option value="yanwen">Yanwen</option>
-                    <option value="usps">USPS</option>
-                    <option value="fedex">FedEx</option>
-                    <option value="ups">UPS</option>
-                    <option value="dhl">DHL Express</option>
-                    <option value="dhl-ecommerce">DHL eCommerce</option>
-                    <option value="royal-mail">Royal Mail</option>
-                    <option value="australia-post">Australia Post</option>
-                    <option value="canada-post">Canada Post</option>
-                    <option value="china-post">China Post</option>
-                    <option value="dpd">DPD</option>
-                    <option value="gls">GLS</option>
-                    <option value="aramex">Aramex</option>
-                    <option value="other">Other / Manual</option>
-                  </select>
+                  <div class="carrier-dropdown-wrap">
+                    <div class="carrier-dropdown-display" id="carrierDisplay" onclick="toggleCarrierDropdown()" style="cursor:pointer">
+                      <input class="carrier-dropdown-input" id="carrierInput" name="carrier_key" type="hidden" required>
+                      <span class="carrier-dropdown-placeholder" id="carrierPlaceholder">Click to search &amp; select a carrier…</span>
+                      <span class="carrier-dropdown-value" id="carrierValue" style="display:none"></span>
+                      <svg class="carrier-dropdown-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+                    </div>
+                    <div class="carrier-dropdown-menu" id="carrierMenu">
+                      <input class="carrier-search-input" id="carrierSearch" placeholder="Search carriers…" oninput="filterCarriers(this.value)" autofocus>
+                      <div class="carrier-scroll" id="carrierScroll"></div>
+                    </div>
+                  </div>
+                  <span class="form-hint">Search by carrier name, country, or keyword</span>
                 </div>
                 <div class="form-group">
                   <label class="form-label">Package Type <span class="required">*</span></label>
@@ -406,25 +421,11 @@ input,button,select,textarea{font-family:inherit;outline:none;border:none}
                   <input class="form-input" type="date" name="shipping_date">
                 </div>
                 <div class="form-group full-width">
-                  <label class="form-label">Service Type</label>
-                  <div class="toggle-group">
-                    <div class="toggle-option">
-                      <input type="radio" name="service_type" id="svc_express" value="express" checked>
-                      <label for="svc_express">Express</label>
-                    </div>
-                    <div class="toggle-option">
-                      <input type="radio" name="service_type" id="svc_standard" value="standard">
-                      <label for="svc_standard">Standard</label>
-                    </div>
-                    <div class="toggle-option">
-                      <input type="radio" name="service_type" id="svc_economy" value="economy">
-                      <label for="svc_economy">Economy</label>
-                    </div>
-                    <div class="toggle-option">
-                      <input type="radio" name="service_type" id="svc_ground" value="ground">
-                      <label for="svc_ground">Ground</label>
-                    </div>
-                  </div>
+                  <label class="form-label">Service Type <span class="required">*</span></label>
+                  <select class="form-select" id="serviceTypeSelect" name="service_type" required disabled>
+                    <option value="">Select a carrier first…</option>
+                  </select>
+                  <span class="form-hint" id="serviceTypeHint">Service options will appear after carrier selection</span>
                 </div>
                 <div class="form-group full-width">
                   <label class="form-label">Payment Method</label>
@@ -574,6 +575,220 @@ input,button,select,textarea{font-family:inherit;outline:none;border:none}
 </div>
 
 <script>
+// === CARRIER DATA (from carrier.all.js — all 3645+ carriers) ===
+var ALL_CARRIERS = [];
+var CARRIER_SERVICES = {};
+
+// Each carrier entry: {key, _name, _country_iso}
+// Services per carrier key → array of service type strings
+
+function initCarrierServices() {
+  CARRIER_SERVICES = {
+    // FEdEx
+    '100003': ['FedEx Express Saver','FedEx 2Day','FedEx 2Day AM','FedEx Ground','FedEx Express Critical','FedEx Priority Overnight','FedEx Standard Overnight','FedEx First Overnight','FedEx SameDay City','FedEx Critical'],
+    // UPS
+    '100002': ['UPS Next Day Air Early','UPS Next Day Air','UPS Next Day Air Saver','UPS 2nd Day Air AM','UPS 2nd Day Air','UPS 3 Day Select','UPS Ground','UPS 1st Day Air','UPS Worldwide Express','UPS Worldwide Express Plus','UPS Worldwide Express Freight','UPS Worldwide Saver','UPS Worldwide Express 12','UPS Worldwide Express Plus Freight','UPS 2D Air','UPS Standard'],
+    // DHL Express
+    '100001': ['DHL Express 9:00','DHL Express 10:00','DHL Express 12:00','DHL EXPRESS WELCOME','DHL EURO-DAY','Dhl EURO-12','DHL WORLDWIDE FRIEGT','DHL AIRLIFT','DHL WORLDWIDE WHOLE TANK','DHL 12:00','DHL WORLDWIDE EXPRIED','DHL WIDE EXPIRED','DHL EXPRESS 9:30','DHL EXPRESS 10:00','DHL EXPRESS 11:00','DHL EXPRESS 12:00','DHL EXPRESS 12:01','DHL EXPRESS 12:30','DHL EXPRESS 12:59','DHL EXPRESS 13:00','DHL EXPRESS 13:01','DHL EXPRESS 14:00','DHL EXPRESS 14:01','DHL EXPRESS 15:00','DHL EXPRESS 15:01','DHL EXPRESS 16:00','DHL EXPRESS 16:01','DHL EXPRESS 17:00','DHL EXPRESS 17:01','DHL EXPRESS 18:00','DHL EXPRESS 18:01','DHL EXPRESS 19:00','DHL EXPRESS 19:01','DHL EXPRESS 20:00','DHL EXPRESS 20:01','DHL EXPRESS 21:00','DHL EXPRESS 21:01','DHL EXPRESS 22:00','DHL EXPRESS 22:01','DHL EXPRESS 23:00','DHL EXPRESS 23:01'],
+    // DHL eCommerce
+    '7047': ['DHL eCommerce US','DHL eCommerce Express','DHL eCommerce Economy','DHL eCommerce Europe'],
+    // USPS
+    '21051': ['USPS Priority Mail Express','USPS Priority Mail','USPS Ground Advantage','USPS First-Class Mail','USPS Media Mail','USPS Library Mail','USPS Bound Printed Matter','USPS Retail Ground'],
+    // Royal Mail
+    '11031': ['Royal Mail 1st Class','Royal Mail 2nd Class','Royal Mail 2nd Class Large Letter','Royal Mail 1st Class Large Letter','Royal Mail Special G','Royal Mail International Standard','Royal Mail Tracked 24','Royal Mail Tracked 24 Large','Royal Mail Tracked 48','Royal Mail Tracked 48 Large','Royal Mail International Tracked & Signed'],
+    // Australia Post
+    '1151': ['Australia Post Express Delivery','Australia Post Standard','Australia Post Express Int','Australia Post Standard Int','Australia Post Business Logic','Australia Post Express Parcel','Australia Post Standard Parcel'],
+    // Canada Post
+    '3041': ['Canada Post Express','Canada Post Priority','Canada Post Regular','Canada Post Expedited','Canada Post Xpresspost','Canada Post Credit','Canada Post Envelope'],
+    // China Post
+    '3011': ['China Post Registered Air Mail','China Post E-Packet','China Post Ordinary Small Packet','China Post Ordinary Large Packet','China Post EMS','China Post Air Mail'],
+    // YunExpress
+    '190008': ['YunExpress Standard','YunExpress Premium','YunExpress Special Line – US – 1','YunExpress Special Line – US – 2','YunExpress Special Line – US – 3','YunExpress Special Line – EU – 1','YunExpress Special Line – EU – 2','YunExpress Special Line – EU – 3','YunExpress Special Line – Japan – 1','YunExpress Special Line – Japan – 2','YunExpress Special Line – Americas','YunExpress Special Line – Asia'],
+    // SF Express
+    '100012': ['SF Express Standard','SF Express Priority','SF Express International','SF Express Domestic','SF Express Direct'],
+    // 4PX
+    '190094': ['4PX Standard','4PX Priority','4PX Express','4PX Economy','4PX Special Line – US','4PX Special Line – Japan','4PX Special Line – Korea','4PX Special Line – Europe'],
+    // Cainiao
+    '190271': ['Cainiao Super Economy','Cainiao Standard','Cainiao Premium','Cainiao Express','Cainiao Special Line','Cainiao Cross-border Economy','Cainiao Cross-border Standard','Cainiao Cross-border Premium'],
+    // Yanwen
+    '190012': ['Yanwen Economic Air Mail','Yanwen Registered Air Mail','Yanwen Special Line – Water','Yanwen Special Line – Air','Yanwen Special Line – Premium','Yanwen Special Line – Economy','Yanwen Special Line – EU','Yanwen Special Line – US','Yanwen Special Line – Japan','Yanwen Special Line – Korea','Yanwen Special Line – Singapore','Yanwen Special Line – Malaysia','Yanwen Special Line – Thailand','Yanwen Special Line – Vietnam','Yanwen Special Line – Philippines'],
+    // Aramex
+    '100006': ['Aramex Express','Aramex Express Plus','Aramex Business Plus','Aramex Express Easy','Aramex Freight','Aramex Express International','Aramex International Express','Aramex International Priority','Aramex International Economy'],
+    // DPD (UK/DE)
+    '100010': ['DPD Classic','DPD Express','DPD Express 9:00','DPD Express 10:30','DPD Express 12:00','DPD Express 13:00','DPD Express 14:00','DPD Express 16:00','DPD Parcel Force 48','DPD Parcel Force 24','DPD Parcel Force Next','DPD Parcel Force 10:30','DPD Parcel Force 8:30'],
+    // GLS
+    '100005': ['GLS Standard','GLS Express','GLS Express 9:00','GLS Express 12:00','GLS Express 16:00','GLS Express 18:00'],
+  };
+}
+
+// Fetch carrier.all.js and populate ALL_CARRIERS
+function loadCarriers() {
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', 'https://res.17track.net/asset/carrier/info/carrier.all.js', true);
+  xhr.onload = function() {
+    if (xhr.status >= 200 && xhr.status < 300) {
+      var text = xhr.responseText;
+      var start = text.indexOf('return [');
+      var end = text.lastIndexOf(']');
+      if (start !== -1 && end !== -1) {
+        try {
+          ALL_CARRIERS = JSON.parse(text.slice(start + 7, end + 1));
+          // Each entry: {key, _name, _country_iso, _group}
+          renderCarrierList(ALL_CARRIERS);
+        } catch(e) {
+          console.error('Failed to parse carrier data', e);
+        }
+      }
+    }
+  };
+  xhr.send();
+}
+
+// Group carriers by country
+function groupByCountry(carrList) {
+  var groups = {};
+  for (var i = 0; i < carrList.length; i++) {
+    var c = carrList[i];
+    if (!c || !c._name) continue;
+    var iso = c._country_iso || 'ZZ';
+    if (!groups[iso]) groups[iso] = [];
+    groups[iso].push(c);
+  }
+  // Sort countries alphabetically, carriers within each country alphabetically
+  var result = [];
+  var sortedKeys = Object.keys(groups).sort();
+  for (var k = 0; k < sortedKeys.length; k++) {
+    groups[sortedKeys[k]].sort(function(a,b){ return (a._name||'').localeCompare(b._name||''); });
+    result.push({ country: sortedKeys[k], carriers: groups[sortedKeys[k]] });
+  }
+  return result;
+}
+
+// Render carrier list into dropdown
+function renderCarrierList(carrList) {
+  var container = document.getElementById('carrierScroll');
+  if (!container) return;
+  var groups = groupByCountry(carrList);
+  var html = '';
+  for (var g = 0; g < groups.length; g++) {
+    html += '<div class="carrier-group-title">' + groups[g].country + '</div>';
+    var carriers = groups[g].carriers;
+    for (var i = 0; i < carriers.length; i++) {
+      var c = carriers[i];
+      var logoUrl = 'https://res.17track.net/asset/carrier/logo/120x120/' + c.key + '.png';
+      html += '<div class="carrier-option" data-key="' + c.key + '" data-name="' + (c._name||'').toLowerCase() + '" onclick="selectCarrier(' + c.key + ',\'' + (c._name||'').replace(/'/g,"\\'") + '\')">';
+      html += '<img src="' + logoUrl + '" onerror="this.style.display=\'none\'" alt="">';
+      html += '<span class="carrier-option-name">' + escHtml(c._name || '') + '</span>';
+      html += '</div>';
+    }
+  }
+  container.innerHTML = html;
+}
+
+// Escape HTML for safe display
+function escHtml(s) {
+  var div = document.createElement('div');
+  div.appendChild(document.createTextNode(s));
+  return div.innerHTML;
+}
+
+// Filter carriers by search term
+function filterCarriers(query) {
+  if (!ALL_CARRIERS.length) { loadCarriers(); return; }
+  var q = (query || '').toLowerCase().trim();
+  var items = document.querySelectorAll('.carrier-option');
+  var groups = document.querySelectorAll('.carrier-group-title');
+  var groupVisible = {};
+  for (var i = 0; i < items.length; i++) {
+    var el = items[i];
+    var name = el.getAttribute('data-name') || '';
+    var match = !q || name.indexOf(q) !== -1;
+    el.style.display = match ? '' : 'none';
+    if (match) {
+      var groupId = el.parentElement?.className;
+      if (groupId) groupVisible[groupId] = true;
+    }
+  }
+}
+
+// Toggle carrier dropdown
+function toggleCarrierDropdown() {
+  var menu = document.getElementById('carrierMenu');
+  var display = document.getElementById('carrierDisplay');
+  var scroll = document.getElementById('carrierScroll');
+  var isOpen = display.classList.contains('open');
+
+  if (!isOpen) {
+    display.classList.add('open');
+    menu.style.display = 'block';
+    scroll.classList.add('show');
+    document.getElementById('carrierSearch').focus();
+    // Load carriers if not already loaded
+    if (!ALL_CARRIERS.length) loadCarriers();
+  } else {
+    closeCarrierDropdown();
+  }
+}
+
+// Close carrier dropdown
+function closeCarrierDropdown() {
+  document.getElementById('carrierDisplay')?.classList.remove('open');
+  document.getElementById('carrierMenu').style.display = 'none';
+  document.getElementById('carrierScroll').classList.remove('show');
+}
+
+// Select a carrier
+function selectCarrier(key, name) {
+  document.getElementById('carrierInput').value = String(key);
+  document.getElementById('carrierValue').textContent = name;
+  document.getElementById('carrierValue').style.display = 'inline';
+  document.getElementById('carrierPlaceholder').style.display = 'none';
+  closeCarrierDropdown();
+
+  // Update service type dropdown
+  populateServiceType(key);
+
+  // Highlight selected
+  document.querySelectorAll('.carrier-option').forEach(function(el) {
+    el.classList.remove('selected');
+  });
+  event.target?.closest('.carrier-option')?.classList.add('selected');
+}
+
+// Populate service type dropdown based on selected carrier
+function populateServiceType(carrierKey) {
+  var select = document.getElementById('serviceTypeSelect');
+  var hint = document.getElementById('serviceTypeHint');
+  var services = CARRIER_SERVICES[carrierKey] || [];
+
+  select.innerHTML = '';
+
+  if (services.length > 0) {
+    select.disabled = false;
+    var defaultOpt = document.createElement('option');
+    defaultOpt.value = '';
+    defaultOpt.textContent = 'Select a service type...';
+    select.appendChild(defaultOpt);
+    for (var i = 0; i < services.length; i++) {
+      var opt = document.createElement('option');
+      opt.value = services[i];
+      opt.textContent = services[i];
+      select.appendChild(opt);
+    }
+    if (hint) hint.textContent = services.length + ' service types available for this carrier';
+  } else {
+    select.disabled = true;
+    var fallback = ['Express','Standard','Economy','Ground'];
+    for (var j = 0; j < fallback.length; j++) {
+      var opt2 = document.createElement('option');
+      opt2.value = fallback[j].toLowerCase();
+      opt2.textContent = fallback[j];
+      select.appendChild(opt2);
+    }
+    if (hint) hint.textContent = 'No specific services defined — showing generic options';
+  }
+}
+
 // === NAVIGATION ===
 function switchPage(page, navLink) {
   document.querySelectorAll('.sidebar-nav a').forEach(a => a.classList.remove('active'));
@@ -595,11 +810,18 @@ function handleSubmit(e) {
   const data = {};
   fd.forEach((v,k) => data[k] = v);
 
+  // Collect form values
+  var carrierKey = document.getElementById('carrierInput').value;
+  var carrierName = document.getElementById('carrierValue').textContent;
+  var serviceType = document.getElementById('serviceTypeSelect').value;
+
+  data.carrier_key = carrierKey;
+  data.carrier_name = carrierName;
+  data.service_type = serviceType;
+
   // Collect toggle values
   const resRadio = document.querySelector('input[name="is_residential"]:checked');
   if(resRadio) data.is_residential = resRadio.value;
-  const svcRadio = document.querySelector('input[name="service_type"]:checked');
-  if(svcRadio) data.service_type = svcRadio.value;
 
   console.log('Shipment data:', data);
 
